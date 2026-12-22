@@ -153,3 +153,37 @@ showQuestions(science,"science");
 </script>
 </body>
 </html>
+<h2>📝 Online GK Mock Test</h2>
+<div id="quiz"></div>
+<button onclick="checkQuiz()">Submit Test</button>
+<h3 id="result"></h3>
+
+<script>
+const questions = [
+{q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","पुणे","नागपुर"],a:1},
+{q:"भारत का राष्ट्रीय पशु कौन है?",o:["शेर","हाथी","बाघ","घोड़ा"],a:2},
+{q:"पानी का सूत्र क्या है?",o:["CO2","H2O","O2","NaCl"],a:1},
+{q:"सूर्य क्या है?",o:["ग्रह","तारा","उपग्रह","धूमकेतु"],a:1},
+{q:"भारत में कितने राज्य हैं?",o:["27","28","29","30"],a:1}
+];
+
+const quiz=document.getElementById("quiz");
+questions.forEach((q,i)=>{
+let html="<div class='card'><b>"+(i+1)+". "+q.q+"</b>";
+q.o.forEach((option,j)=>{
+html+="<p><label><input type='radio' name='q"+i+"' value='"+j+"'> "+option+"</label></p>";
+});
+html+="</div>";
+quiz.innerHTML+=html;
+});
+
+function checkQuiz(){
+let score=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector("input[name='q"+i+"']:checked");
+if(selected && Number(selected.value)===q.a) score++;
+});
+document.getElementById("result").innerText=
+"आपका स्कोर: "+score+" / "+questions.length;
+}
+</script>
