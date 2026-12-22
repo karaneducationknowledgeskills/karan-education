@@ -73,21 +73,24 @@ footer{text-align:center;padding:25px;color:#65738a}
 </div>
 <script>
 function shareWebsite() {
-    const shareData = {
-        title: 'KARAN EDUCATION',
-        text: 'पढ़ाई, पहाड़े (Tables), और SSC/Railway फॉर्म फोटो साइज टूल के लिए KARAN EDUCATION वेबसाइट देखें:',
-        url: window.location.href
-    };
-    if (navigator.share) {
-        navigator.share(shareData).catch((err) => console.log(err));
-    } else {
-        navigator.clipboard.writeText(shareData.url);
-        alert('वेबसाइट का लिंक कॉपी हो गया है! अब आप इसे कहीं भी पेस्ट करके शेयर कर सकते हैं।');
-    
+  const shareData = {
+    title: 'KARAN EDUCATION',
+    text: 'पढ़ाई, पहाड़े (Tables), और SSC/Railway फॉर्म फोटो साइज टूल के लिए KARAN EDUCATION वेबसाइट देखें:',
+    url: window.location.href
+  };
+  if (navigator.share) {
+    navigator.share(shareData).catch((err) => console.log(err));
+  } else {
+    navigator.clipboard.writeText(shareData.url);
+    alert('वेबसाइट का लिंक कॉपी हो गया है! अब आप इसे कहीं भी पेस्ट करके शेयर कर सकते हैं।');
+  }
+}
 
 function shareWhatsApp() {
   const msg = encodeURIComponent("पढ़ाई, पहाड़े और SSC/Railway तैयारी के लिए KARAN EDUCATION वेबसाइट देखें: " + window.location.href);
-  window.open("https://" + "whatsapp.com" + "/send?text=" + msg, "_blank");
+  window.open("https://" + "api." + "whatsapp.com" + "/send?text=" + msg, "_blank");
+}
+</script>
 }
 </script>
 
