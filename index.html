@@ -59,7 +59,37 @@ footer{text-align:center;padding:25px;color:#65738a}
 <div class="tile">🧩 Reasoning</div>
 <div class="tile">🔤 English</div>
 <div class="tile">📗 Hindi</div>
+    
+<div class="card" style="text-align: center; margin: 15px 0; padding: 15px;">
+    <p style="font-weight: bold; margin-bottom: 10px;">📢 दोस्तों के साथ वेबसाइट शेयर करें:</p>
+    <button onclick="shareWebsite()" style="background-color: #0d6efd; color: white; padding: 10px 18px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin: 4px;">
+        🔗 सभी ऐप्स पर शेयर करें (Share)
+    </button>
+
+   <button onclick="shareWhatsApp()" style="background-color: #25D366; color: white; padding: 10px 18px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin: 4px;">
+        📲 WhatsApp
+    </button>
+    
 </div>
+<script>
+function shareWebsite() {
+    const shareData = {
+        title: 'KARAN EDUCATION',
+        text: 'पढ़ाई, पहाड़े (Tables), और SSC/Railway फॉर्म फोटो साइज टूल के लिए KARAN EDUCATION वेबसाइट देखें:',
+        url: window.location.href
+    };
+    if (navigator.share) {
+        navigator.share(shareData).catch((err) => console.log(err));
+    } else {
+        navigator.clipboard.writeText(shareData.url);
+        alert('वेबसाइट का लिंक कॉपी हो गया है! अब आप इसे कहीं भी पेस्ट करके शेयर कर सकते हैं।');
+    
+
+function shareWhatsApp() {
+  const msg = encodeURIComponent("पढ़ाई, पहाड़े और SSC/Railway तैयारी के लिए KARAN EDUCATION वेबसाइट देखें: " + window.location.href);
+  window.open("https://" + "whatsapp.com" + "/send?text=" + msg, "_blank");
+}
+</script>
 
 <h2>📝 Mock Tests</h2>
 <div class="card">
