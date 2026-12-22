@@ -208,5 +208,43 @@ document.getElementById("content").innerHTML=html;
 document.getElementById("content").scrollIntoView({behavior:"smooth"});
 }
 </script>
+  <!-- Answer Key & Scorecard Pop-up Box -->
+<div id="examModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
+  <div style="background:#fff; padding:20px; border-radius:10px; max-width:420px; width:90%; text-align:left; position:relative; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+    <span onclick="closeExamModal()" style="position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer; font-weight:bold; color:#333;">&times;</span>
+    <h3 id="examModalTitle" style="margin-top:0; color:#1a73e8; border-bottom:1px solid #eee; padding-bottom:10px;"></h3>
+    <ul id="examModalList" style="list-style:none; padding:0; margin:15px 0 0 0; line-height:2.2;"></ul>
+  </div>
+</div>
+
+<script>
+  function openExamLinks(type) {
+    const modal = document.getElementById('examModal');
+    const title = document.getElementById('examModalTitle');
+    const list = document.getElementById('examModalList');
+
+    if (type === 'answerkey') {
+      title.innerText = '🔑 Official Answer Keys';
+      list.innerHTML = `
+        <li>👉 <a href="https://ssc.gov.in" target="_blank" style="text-decoration:none; color:#0b57d0; font-weight:bold;">SSC Official Answer Key (ssc.gov.in)</a></li>
+        <li>👉 <a href="https://rrbcdg.gov.in" target="_blank" style="text-decoration:none; color:#0b57d0; font-weight:bold;">Railway RRB Answer Key</a></li>
+        <li>👉 <a href="https://mahapolice.gov.in" target="_blank" style="text-decoration:none; color:#0b57d0; font-weight:bold;">Maharashtra Police Bharti</a></li>
+        <li>👉 <a href="https://mp.gov.in" target="_blank" style="text-decoration:none; color:#0b57d0; font-weight:bold;">MP Police / ESB Answer Key</a></li>
+      `;
+    } else if (type === 'scorecard') {
+      title.innerText = '📝 Exam Scorecards / Marks';
+      list.innerHTML = `
+        <li>👉 <a href="https://ssc.gov.in" target="_blank" style="text-decoration:none; color:#188038; font-weight:bold;">SSC Result & Scorecard Login</a></li>
+        <li>👉 <a href="https://rrbcdg.gov.in" target="_blank" style="text-decoration:none; color:#188038; font-weight:bold;">Railway RRB Marks & Result</a></li>
+        <li>👉 <a href="https://mahapolice.gov.in" target="_blank" style="text-decoration:none; color:#188038; font-weight:bold;">Maharashtra Police Result</a></li>
+      `;
+    }
+    modal.style.display = 'flex';
+  }
+
+  function closeExamModal() {
+    document.getElementById('examModal').style.display = 'none';
+  }
+</script>
 </body>
 </html>
