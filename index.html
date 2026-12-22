@@ -115,75 +115,68 @@ const science = [
 ["आँखों से हम क्या करते हैं?","What do we do with our eyes?","देखते हैं / See"],
 ["कान का काम क्या है?","What is the function of ears?","सुनना / Hearing"],
 ["किडनी का मुख्य काम क्या है?","Main function of kidneys?","खून छानना / Filter blood"],
-["मस्तिष्क किस अंग का हिस्सा है?","Brain is part of which system?","तंत्रिका तंत्र / Nervous system"],
-["मलेरिया किससे फैलता है?","How does malaria spread?","मादा एनोफिलीज मच्छर से"],
-["दही में कौन से जीवाणु पाए जाते हैं?","Which bacteria are found in curd?","लैक्टोबैसिलस"],
-["रक्त का तरल भाग क्या कहलाता है?","What is the liquid part of blood called?","प्लाज्मा / Plasma"],
-["मनुष्य के शरीर में सामान्यतः कितने फेफड़े होते हैं?","How many lungs do humans normally have?","2"],
-["क्या ध्वनि निर्वात में चल सकती है?","Can sound travel in a vacuum?","नहीं / No"],
-["इंद्रधनुष में कितने रंग होते हैं?","How many colours are in a rainbow?","7"],
-["चुंबक के कितने ध्रुव होते हैं?","How many poles does a magnet have?","2"],
-["अम्ल का स्वाद कैसा होता है?","What is the taste of acids?","खट्टा / Sour"],
-["क्षार का स्वाद सामान्यतः कैसा होता है?","What is the general taste of bases?","कड़वा / Bitter"],
-["मानव शरीर का सामान्य तापमान कितना होता है?","Normal human body temperature?","लगभग 37°C"],
-["कोशिका का नियंत्रण केंद्र क्या है?","Control centre of a cell?","केंद्रक / Nucleus"],
-["सबसे कठोर प्राकृतिक पदार्थ कौन सा है?","Hardest natural substance?","हीरा / Diamond"],
-["गुरुत्वाकर्षण की खोज का श्रेय किसे दिया जाता है?","Who is credited with discovering gravity?","आइज़ैक न्यूटन"],
-["रक्त में ऑक्सीजन कौन ले जाता है?","What carries oxygen in blood?","लाल रक्त कोशिकाएँ"]
-];
-
-function showQuestions(data, id) {
-const box = document.getElementById(id);
-data.forEach((q,i) => {
-const card = document.createElement("div");
-card.className = "card";
-const title = document.createElement("b");
-title.textContent = (i+1)+". "+q[0];
-const english = document.createElement("p");
-english.textContent = q[1];
-const answer = document.createElement("p");
-answer.className = "answer";
-answer.textContent = "उत्तर / Answer: "+q[2];
-card.append(title,english,answer);
-box.appendChild(card);
-});
-}
-showQuestions(gk,"gk");
-showQuestions(science,"science");
-</script>
-</body>
-</html>
-<h2>📝 Online GK Mock Test</h2>
-<div id="quiz"></div>
-<button onclick="checkQuiz()">Submit Test</button>
-<h3 id="result"></h3>
+["मस्तिष्क किस अंग का हिस्सा है?","Brain is part of which system?","तंत्रिका तंत्र / Nervou 
+ <h2>🔥 Hard Maths Mock Test</h2>
+<p>SSC और Police Exam Practice</p>
+<div id="mathQuiz"></div>
+<button onclick="checkMath()">Submit Maths Test</button>
+<h3 id="mathResult"></h3>
 
 <script>
-const questions = [
-{q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","पुणे","नागपुर"],a:1},
-{q:"भारत का राष्ट्रीय पशु कौन है?",o:["शेर","हाथी","बाघ","घोड़ा"],a:2},
-{q:"पानी का सूत्र क्या है?",o:["CO2","H2O","O2","NaCl"],a:1},
-{q:"सूर्य क्या है?",o:["ग्रह","तारा","उपग्रह","धूमकेतु"],a:1},
-{q:"भारत में कितने राज्य हैं?",o:["27","28","29","30"],a:1}
+const mathQuestions = [
+{q:"किसी संख्या का 40% = 240 है। संख्या क्या है?",o:["400","500","600","700"],a:2},
+{q:"एक वस्तु 20% लाभ पर ₹600 में बेची गई। क्रय मूल्य क्या था?",o:["₹450","₹500","₹520","₹550"],a:1},
+{q:"दो संख्याओं का अनुपात 3:5 है और योग 64 है। बड़ी संख्या?",o:["24","32","40","48"],a:2},
+{q:"एक ट्रेन 72 km/h की गति से 25 सेकंड में कितनी दूरी तय करेगी?",o:["400 m","450 m","500 m","550 m"],a:2},
+{q:"₹8000 पर 5% वार्षिक दर से 2 वर्ष का साधारण ब्याज?",o:["₹400","₹600","₹800","₹1000"],a:2},
+{q:"यदि 15 आदमी काम 20 दिन में करते हैं, तो 10 आदमी कितने दिन लेंगे?",o:["25","30","35","40"],a:1},
+{q:"किसी संख्या में 25% वृद्धि और फिर 20% कमी हो, तो कुल परिवर्तन?",o:["5% वृद्धि","5% कमी","कोई परिवर्तन नहीं","10% वृद्धि"],a:2},
+{q:"12, 18 और 30 का LCM क्या है?",o:["90","120","180","240"],a:2},
+{q:"84 और 126 का HCF क्या है?",o:["21","28","42","63"],a:2},
+{q:"एक वस्तु ₹720 में बेचने पर 10% हानि होती है। क्रय मूल्य?",o:["₹750","₹780","₹800","₹820"],a:2},
+{q:"A एक काम 12 दिन में और B 18 दिन में करता है। दोनों मिलकर कितने दिन में करेंगे?",o:["6 दिन","7.2 दिन","8 दिन","9 दिन"],a:1},
+{q:"किसी संख्या का 3/5 भाग 90 है। संख्या क्या है?",o:["120","135","150","180"],a:2},
+{q:"एक आयत की लंबाई 20 cm और चौड़ाई 15 cm है। क्षेत्रफल?",o:["250","280","300","350"],a:2},
+{q:"एक वृत्त की त्रिज्या 7 cm है। परिधि (π=22/7)?",o:["22 cm","44 cm","49 cm","88 cm"],a:1},
+{q:"एक व्यक्ति 5 km/h से 3 घंटे चलता है। दूरी?",o:["10 km","12 km","15 km","20 km"],a:2},
+{q:"यदि 2x + 5 = 25, तो x का मान?",o:["5","10","15","20"],a:1},
+{q:"₹5000 पर 10% वार्षिक दर से 2 वर्ष का चक्रवृद्धि ब्याज?",o:["₹1000","₹1050","₹1100","₹1200"],a:1},
+{q:"एक परीक्षा में 80 में से 60 अंक मिले। प्रतिशत?",o:["65%","70%","75%","80%"],a:2},
+{q:"दो संख्याओं का अनुपात 4:7 है और अंतर 24 है। छोटी संख्या?",o:["24","28","32","36"],a:2},
+{q:"एक ट्रेन 150 मीटर लंबी है और 54 km/h की गति से चलती है। खंभा पार करने में समय?",o:["8 सेकंड","10 सेकंड","12 सेकंड","15 सेकंड"],a:1}
 ];
 
-const quiz=document.getElementById("quiz");
-questions.forEach((q,i)=>{
-let html="<div class='card'><b>"+(i+1)+". "+q.q+"</b>";
+const mathBox=document.getElementById("mathQuiz");
+mathQuestions.forEach((q,i)=>{
+let card=document.createElement("div");
+card.className="card";
+let title=document.createElement("b");
+title.textContent=(i+1)+". "+q.q;
+card.appendChild(title);
 q.o.forEach((option,j)=>{
-html+="<p><label><input type='radio' name='q"+i+"' value='"+j+"'> "+option+"</label></p>";
+let p=document.createElement("p");
+let label=document.createElement("label");
+let radio=document.createElement("input");
+radio.type="radio";
+radio.name="math"+i;
+radio.value=j;
+label.append(radio," "+option);
+p.appendChild(label);
+card.appendChild(p);
 });
-html+="</div>";
-quiz.innerHTML+=html;
+mathBox.appendChild(card);
 });
 
-function checkQuiz(){
+function checkMath(){
 let score=0;
-questions.forEach((q,i)=>{
-let selected=document.querySelector("input[name='q"+i+"']:checked");
+mathQuestions.forEach((q,i)=>{
+let selected=document.querySelector('input[name="math'+i+'"]:checked');
 if(selected && Number(selected.value)===q.a) score++;
 });
-document.getElementById("result").innerText=
-"आपका स्कोर: "+score+" / "+questions.length;
+document.getElementById("mathResult").textContent=
+"आपका स्कोर: "+score+" / "+mathQuestions.length;
 }
 </script>
+ </body>
+
+
