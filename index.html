@@ -69,12 +69,15 @@ footer{text-align:center;padding:25px;color:#65738a}
 
 <h2>📚 Books & Notes</h2>
 <div class="card">
-<p>📘 SSC Study Notes</p>
-<p>📗 Railway Study Notes</p>
-<p>📙 Maths Formula Notes</p>
-<p>📕 GK और Science Notes</p>
-<small>अभी नमूना सूची है। अपनी तैयार की हुई या अनुमति वाली किताबें/नोट्स यहाँ जोड़ें।</small>
+  <ul style="list-style: none; padding: 0; line-height: 2.2;">
+    <li>📘 <a href="javascript:void(0)" onclick="openNotes('ssc')" style="text-decoration:none; color:#1a73e8; font-weight:bold;">SSC Study Notes →</a></li>
+    <li>📗 <a href="javascript:void(0)" onclick="openNotes('railway')" style="text-decoration:none; color:#188038; font-weight:bold;">Railway Study Notes →</a></li>
+    <li>📕 <a href="javascript:void(0)" onclick="openNotes('maths')" style="text-decoration:none; color:#d93025; font-weight:bold;">Maths Formula Notes →</a></li>
+    <li>📙 <a href="javascript:void(0)" onclick="openNotes('gk')" style="text-decoration:none; color:#e37400; font-weight:bold;">GK और Science Notes →</a></li>
+  </ul>
+  <small style="color:#666;">नोट्स पढ़ने या PDF डाउनलोड करने के लिए ऊपर किसी भी विषय पर क्लिक करें।</small>
 </div>
+
 
 
 <h2>👑 Premium Membership (₹49 / Month)</h2>
@@ -244,6 +247,44 @@ document.getElementById("content").scrollIntoView({behavior:"smooth"});
 
   function closeExamModal() {
     document.getElementById('examModal').style.display = 'none';
+  }
+</script>
+  <script>
+  function openNotes(subject) {
+    const modal = document.getElementById('examModal');
+    const title = document.getElementById('examModalTitle');
+    const list = document.getElementById('examModalList');
+
+    if (subject === 'ssc') {
+      title.innerText = '📘 SSC Study Notes';
+      list.innerHTML = `
+        <li>📄 <a href="https://ssc.gov.in" target="_blank" style="text-decoration:none; color:#0b57d0; font-weight:bold;">SSC Syllabus & Exam Pattern</a></li>
+        <li>📄 <a href="https://google.com" target="_blank" style="text-decoration:none; color:#0b57d0; font-weight:bold;">SSC Reasoning & English Notes (यहाँ अपना PDF लिंक डालें)</a></li>
+      `;
+    } else if (subject === 'railway') {
+      title.innerText = '📗 Railway Study Notes';
+      list.innerHTML = `
+        <li>📄 <a href="https://rrbcdg.gov.in" target="_blank" style="text-decoration:none; color:#188038; font-weight:bold;">Railway NTPC & Group D Updates</a></li>
+        <li>📄 <a href="https://google.com" target="_blank" style="text-decoration:none; color:#188038; font-weight:bold;">Railway General Science Notes (यहाँ अपना PDF लिंक डालें)</a></li>
+      `;
+    } else if (subject === 'maths') {
+      title.innerText = '📕 Maths Formula Notes';
+      list.innerHTML = `
+        <li>📐 <b>प्रतिशत (Percentage):</b> (प्राप्तांक / कुल अंक) × 100</li>
+        <li>📐 <b>लाभ (Profit):</b> विक्रय मूल्य - क्रय मूल्य</li>
+        <li>📐 <b>साधारण ब्याज (SI):</b> (मूलधन × दर × समय) / 100</li>
+        <li>📐 <b>चाल (Speed):</b> दूरी / समय</li>
+      `;
+    } else if (subject === 'gk') {
+      title.innerText = '📙 GK और Science Notes';
+      list.innerHTML = `
+        <li>🔬 <b>कोशिका की खोज:</b> रॉबर्ट हुक (1665)</li>
+        <li>🇮🇳 <b>संविधान दिवस:</b> 26 नवंबर</li>
+        <li>🌍 <b>सबसे बड़ा ग्रह:</b> बृहस्पति (Jupiter)</li>
+        <li>⚡ <b>विद्युत धारा का मात्रक:</b> एम्पियर (Ampere)</li>
+      `;
+    }
+    modal.style.display = 'flex';
   }
 </script>
 </body>
