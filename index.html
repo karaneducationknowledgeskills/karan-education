@@ -5,17 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Karan Education Knowledge And Skills</title>
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f7f6; margin: 0; padding: 50px; }
-        .box { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
-        h1 { color: #2c3e50; }
-        p { color: #555; font-size: 18px; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f4f8; color: #333; }
+        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 50px 20px; text-align: center; }
+        header h1 { margin: 0; font-size: 2.2em; }
+        header p { font-size: 1.1em; opacity: 0.9; margin-top: 10px; }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .section-title { text-align: center; color: #1e3c72; margin-bottom: 25px; }
+        .cards { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); width: 250px; text-align: center; }
+        .card h3 { color: #2a5298; margin-top: 0; }
+        .btn-box { text-align: center; margin: 40px 0; }
+        .btn { display: inline-block; background: #ff0000; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; margin: 5px; }
+        .btn-contact { background: #25D366; }
+        footer { background: #1e3c72; color: white; text-align: center; padding: 15px; margin-top: 40px; font-size: 0.9em; }
     </style>
 </head>
 <body>
-    <div class="box">
+
+    <header>
         <h1>Karan Education Knowledge And Skills</h1>
-        <p>हमारे एजुकेशन प्लेटफॉर्म पर आपका स्वागत है!</p>
-        <p>यहाँ आपको पढ़ाई और नई स्किल्स से जुड़ी जानकारी मिलेगी।</p>
+        <p>पढ़ाई, ज्ञान और नई स्किल्स सीखने का भरोसेमंद प्लेटफॉर्म</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">हमारे मुख्य विषय और कोर्सेज</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>कंप्यूटर और टेक्नोलॉजी</h3>
+                <p>बेसिक कंप्यूटर, इंटरनेट और डिजिटल स्किल्स की आसान जानकारी।</p>
+            </div>
+            <div class="card">
+                <h3>सामान्य ज्ञान (GK)</h3>
+                <p>प्रतियोगी परीक्षाओं और रोज़मर्रा के ज्ञान के लिए महत्वपूर्ण नोट्स।</p>
+            </div>
+            <div class="card">
+                <h3>करियर और स्किल्स</h3>
+                <p>खुद को बेहतर बनाने और नई स्किल्स सीखने के लिए खास गाइड।</p>
+            </div>
+        </div>
+
+        <div class="btn-box">
+            <a href="#" class="btn">हमारा YouTube चैनल देखें</a>
+            <a href="#" class="btn btn-contact">WhatsApp पर जुड़ें</a>
+        </div>
     </div>
+
+    <footer>
+        &copy; 2026 Karan Education Knowledge And Skills | All Rights Reserved
+    </footer>
+
 </body>
 </html>
