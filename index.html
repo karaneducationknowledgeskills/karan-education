@@ -1,58 +1,155 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karan Education Knowledge And Skills</title>
-    <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f4f8; color: #333; }
-        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 50px 20px; text-align: center; }
-        header h1 { margin: 0; font-size: 2.2em; }
-        header p { font-size: 1.1em; opacity: 0.9; margin-top: 10px; }
-        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
-        .section-title { text-align: center; color: #1e3c72; margin-bottom: 25px; }
-        .cards { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
-        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); width: 250px; text-align: center; }
-        .card h3 { color: #2a5298; margin-top: 0; }
-        .btn-box { text-align: center; margin: 40px 0; }
-        .btn { display: inline-block; background: #ff0000; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; margin: 5px; }
-        .btn-contact { background: #25D366; }
-        footer { background: #1e3c72; color: white; text-align: center; padding: 15px; margin-top: 40px; font-size: 0.9em; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karan Education Knowledge & Skills</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f4ff;margin:0;color:#222}
+header{background:#123c80;color:white;text-align:center;padding:25px}
+h2{color:#123c80}
+main{max-width:850px;margin:auto;padding:15px}
+.card{background:white;padding:15px;margin:12px 0;border-radius:10px;box-shadow:0 2px 7px #ccc}
+.answer{color:green;font-weight:bold}
+</style>
 </head>
 <body>
+<header>
+<h1>KARAN EDUCATION</h1>
+<p>Knowledge & Skills</p>
+<p>GK और Science सीखें बिल्कुल Free</p>
+</header>
+<main>
+<h2>📚 50 General Knowledge Questions</h2>
+<div id="gk"></div>
+<h2>🔬 50 Science Questions</h2>
+<div id="science"></div>
+</main>
+<script>
+const gk = [
+["भारत की राजधानी क्या है?","What is the capital of India?","नई दिल्ली / New Delhi"],
+["भारत का राष्ट्रीय पशु कौन है?","National animal of India?","बाघ / Tiger"],
+["भारत का राष्ट्रीय पक्षी कौन है?","National bird of India?","मोर / Peacock"],
+["भारत का राष्ट्रीय फूल कौन है?","National flower of India?","कमल / Lotus"],
+["भारत का राष्ट्रीय फल कौन है?","National fruit of India?","आम / Mango"],
+["भारत का संविधान कब लागू हुआ?","When did India's Constitution come into force?","26 जनवरी 1950"],
+["भारत के पहले प्रधानमंत्री कौन थे?","Who was India's first Prime Minister?","जवाहरलाल नेहरू"],
+["भारत के पहले राष्ट्रपति कौन थे?","Who was India's first President?","डॉ. राजेंद्र प्रसाद"],
+["भारत का स्वतंत्रता दिवस कब है?","When is India's Independence Day?","15 अगस्त"],
+["गणतंत्र दिवस कब मनाया जाता है?","When is Republic Day celebrated?","26 जनवरी"],
+["भारत की मुद्रा क्या है?","What is India's currency?","रुपया / Rupee"],
+["भारत का सबसे बड़ा राज्य क्षेत्रफल में कौन सा है?","Largest Indian state by area?","राजस्थान / Rajasthan"],
+["भारत का सबसे छोटा राज्य क्षेत्रफल में कौन सा है?","Smallest Indian state by area?","गोवा / Goa"],
+["भारत की सबसे लंबी नदी कौन सी है?","Which is India's longest river?","गंगा / Ganga"],
+["ताजमहल कहाँ है?","Where is the Taj Mahal?","आगरा / Agra"],
+["गेटवे ऑफ इंडिया कहाँ है?","Where is Gateway of India?","मुंबई / Mumbai"],
+["भारत का राष्ट्रीय गान क्या है?","What is India's national anthem?","जन गण मन"],
+["राष्ट्रीय गीत क्या है?","What is India's national song?","वंदे मातरम्"],
+["भारत में कितने राज्य हैं?","How many states are in India?","28"],
+["भारत में कितने केंद्र शासित प्रदेश हैं?","How many Union Territories are in India?","8"],
+["महाराष्ट्र की राजधानी क्या है?","Capital of Maharashtra?","मुंबई / Mumbai"],
+["महाराष्ट्र का उपराजधानी शहर कौन सा है?","Winter capital of Maharashtra?","नागपुर / Nagpur"],
+["भारत का सर्वोच्च नागरिक सम्मान कौन सा है?","Highest civilian award of India?","भारत रत्न / Bharat Ratna"],
+["विश्व पर्यावरण दिवस कब है?","When is World Environment Day?","5 जून"],
+["शिक्षक दिवस कब मनाया जाता है?","When is Teachers' Day in India?","5 सितंबर"],
+["बाल दिवस कब मनाया जाता है?","When is Children's Day in India?","14 नवंबर"],
+["भारत के लौह पुरुष कौन कहलाते हैं?","Who is called the Iron Man of India?","सरदार वल्लभभाई पटेल"],
+["भारत की सिलिकॉन वैली किस शहर को कहते हैं?","Which city is India's Silicon Valley?","बेंगलुरु / Bengaluru"],
+["भारत का सर्वोच्च न्यायालय कहाँ है?","Where is the Supreme Court of India?","नई दिल्ली / New Delhi"],
+["कुतुब मीनार कहाँ है?","Where is Qutub Minar?","दिल्ली / Delhi"],
+["विश्व का सबसे बड़ा महाद्वीप कौन सा है?","Largest continent?","एशिया / Asia"],
+["विश्व का सबसे छोटा महाद्वीप कौन सा है?","Smallest continent?","ऑस्ट्रेलिया / Australia"],
+["विश्व का सबसे बड़ा महासागर कौन सा है?","Largest ocean?","प्रशांत महासागर / Pacific Ocean"],
+["विश्व का सबसे ऊँचा पर्वत कौन सा है?","Highest mountain?","माउंट एवरेस्ट / Mount Everest"],
+["जापान की राजधानी क्या है?","Capital of Japan?","टोक्यो / Tokyo"],
+["अमेरिका की राजधानी क्या है?","Capital of the USA?","वॉशिंगटन डी.सी."],
+["फ्रांस की राजधानी क्या है?","Capital of France?","पेरिस / Paris"],
+["कंप्यूटर का जनक किसे कहते हैं?","Who is called the father of the computer?","चार्ल्स बैबेज"],
+["टेलीफोन का आविष्कार किसने किया?","Who invented the telephone?","अलेक्जेंडर ग्राहम बेल"],
+["भारत का अंतरिक्ष संगठन कौन सा है?","What is India's space agency?","ISRO"],
+["ISRO का मुख्यालय कहाँ है?","Where is ISRO headquarters?","बेंगलुरु / Bengaluru"],
+["भारत का पहला उपग्रह कौन सा था?","What was India's first satellite?","आर्यभट्ट / Aryabhata"],
+["ओलंपिक खेल कितने वर्ष में होते हैं?","How often are the Olympic Games held?","4 वर्ष"],
+["क्रिकेट टीम में कितने खिलाड़ी होते हैं?","How many players are in a cricket team?","11"],
+["शतरंज की बिसात में कितने खाने होते हैं?","How many squares are on a chessboard?","64"],
+["विश्व साक्षरता दिवस कब है?","When is International Literacy Day?","8 सितंबर"],
+["अंतरराष्ट्रीय योग दिवस कब है?","When is International Yoga Day?","21 जून"],
+["संयुक्त राष्ट्र दिवस कब है?","When is United Nations Day?","24 अक्टूबर"],
+["भारत का राष्ट्रीय जलीय जीव कौन है?","National aquatic animal of India?","गंगा डॉल्फिन"],
+["भारत का राष्ट्रीय वृक्ष कौन सा है?","National tree of India?","बरगद / Banyan"]
+];
 
-    <header>
-        <h1>Karan Education Knowledge And Skills</h1>
-        <p>पढ़ाई, ज्ञान और नई स्किल्स सीखने का भरोसेमंद प्लेटफॉर्म</p>
-    </header>
+const science = [
+["पानी का रासायनिक सूत्र क्या है?","Chemical formula of water?","H₂O"],
+["सूर्य से हमें क्या मिलता है?","What do we get from the Sun?","प्रकाश और ऊष्मा / Light and heat"],
+["मनुष्य सांस लेने में कौन सी गैस लेता है?","Which gas do humans breathe in?","ऑक्सीजन / Oxygen"],
+["पौधे कौन सी गैस लेते हैं?","Which gas do plants absorb?","कार्बन डाइऑक्साइड"],
+["मानव शरीर में कितनी हड्डियाँ होती हैं?","How many bones are in an adult human body?","206"],
+["रक्त का रंग लाल क्यों होता है?","Why is blood red?","हीमोग्लोबिन के कारण"],
+["हृदय का काम क्या है?","What is the function of the heart?","खून पंप करना / Pump blood"],
+["मानव शरीर का सबसे बड़ा अंग कौन सा है?","Largest organ of the human body?","त्वचा / Skin"],
+["मानव शरीर का सबसे बड़ा आंतरिक अंग कौन सा है?","Largest internal organ?","यकृत / Liver"],
+["दांतों की सफाई के लिए क्या उपयोग करते हैं?","What is used to clean teeth?","टूथब्रश और टूथपेस्ट"],
+["सूर्य एक क्या है?","What is the Sun?","तारा / Star"],
+["पृथ्वी का प्राकृतिक उपग्रह कौन है?","Natural satellite of Earth?","चंद्रमा / Moon"],
+["पृथ्वी सूर्य की परिक्रमा कितने समय में करती है?","How long does Earth take to orbit the Sun?","लगभग 365 दिन"],
+["पृथ्वी अपने अक्ष पर घूमने में कितना समय लेती है?","How long does Earth take to rotate once?","लगभग 24 घंटे"],
+["पानी कितने डिग्री पर जमता है?","At what temperature does water freeze?","0°C"],
+["पानी कितने डिग्री पर उबलता है?","At what temperature does water boil at sea level?","100°C"],
+["ध्वनि किसमें सबसे तेज चलती है?","In which does sound travel fastest?","ठोस / Solids"],
+["प्रकाश की गति सबसे अधिक किसमें होती है?","Where is the speed of light greatest?","निर्वात / Vacuum"],
+["बल की SI इकाई क्या है?","SI unit of force?","न्यूटन / Newton"],
+["ऊर्जा की SI इकाई क्या है?","SI unit of energy?","जूल / Joule"],
+["विद्युत धारा की इकाई क्या है?","Unit of electric current?","एम्पियर / Ampere"],
+["तापमान की SI इकाई क्या है?","SI unit of temperature?","केल्विन / Kelvin"],
+["सामान्य नमक का सूत्र क्या है?","Formula of common salt?","NaCl"],
+["ऑक्सीजन का रासायनिक चिन्ह क्या है?","Chemical symbol of oxygen?","O"],
+["सोने का रासायनिक चिन्ह क्या है?","Chemical symbol of gold?","Au"],
+["लोहे का रासायनिक चिन्ह क्या है?","Chemical symbol of iron?","Fe"],
+["सबसे हल्की गैस कौन सी है?","Which is the lightest gas?","हाइड्रोजन / Hydrogen"],
+["पौधे अपना भोजन कैसे बनाते हैं?","How do plants make food?","प्रकाश संश्लेषण / Photosynthesis"],
+["पत्तियों का हरा रंग किसके कारण होता है?","What makes leaves green?","क्लोरोफिल / Chlorophyll"],
+["मानव शरीर में रक्त कौन पंप करता है?","Which organ pumps blood?","हृदय / Heart"],
+["विटामिन C किसमें मिलता है?","Which food contains vitamin C?","आंवला और संतरा"],
+["विटामिन D का मुख्य प्राकृतिक स्रोत क्या है?","Main natural source of vitamin D?","सूर्य का प्रकाश"],
+["आँखों से हम क्या करते हैं?","What do we do with our eyes?","देखते हैं / See"],
+["कान का काम क्या है?","What is the function of ears?","सुनना / Hearing"],
+["किडनी का मुख्य काम क्या है?","Main function of kidneys?","खून छानना / Filter blood"],
+["मस्तिष्क किस अंग का हिस्सा है?","Brain is part of which system?","तंत्रिका तंत्र / Nervous system"],
+["मलेरिया किससे फैलता है?","How does malaria spread?","मादा एनोफिलीज मच्छर से"],
+["दही में कौन से जीवाणु पाए जाते हैं?","Which bacteria are found in curd?","लैक्टोबैसिलस"],
+["रक्त का तरल भाग क्या कहलाता है?","What is the liquid part of blood called?","प्लाज्मा / Plasma"],
+["मनुष्य के शरीर में सामान्यतः कितने फेफड़े होते हैं?","How many lungs do humans normally have?","2"],
+["क्या ध्वनि निर्वात में चल सकती है?","Can sound travel in a vacuum?","नहीं / No"],
+["इंद्रधनुष में कितने रंग होते हैं?","How many colours are in a rainbow?","7"],
+["चुंबक के कितने ध्रुव होते हैं?","How many poles does a magnet have?","2"],
+["अम्ल का स्वाद कैसा होता है?","What is the taste of acids?","खट्टा / Sour"],
+["क्षार का स्वाद सामान्यतः कैसा होता है?","What is the general taste of bases?","कड़वा / Bitter"],
+["मानव शरीर का सामान्य तापमान कितना होता है?","Normal human body temperature?","लगभग 37°C"],
+["कोशिका का नियंत्रण केंद्र क्या है?","Control centre of a cell?","केंद्रक / Nucleus"],
+["सबसे कठोर प्राकृतिक पदार्थ कौन सा है?","Hardest natural substance?","हीरा / Diamond"],
+["गुरुत्वाकर्षण की खोज का श्रेय किसे दिया जाता है?","Who is credited with discovering gravity?","आइज़ैक न्यूटन"],
+["रक्त में ऑक्सीजन कौन ले जाता है?","What carries oxygen in blood?","लाल रक्त कोशिकाएँ"]
+];
 
-    <div class="container">
-        <h2 class="section-title">हमारे मुख्य विषय और कोर्सेज</h2>
-        <div class="cards">
-            <div class="card">
-                <h3>कंप्यूटर और टेक्नोलॉजी</h3>
-                <p>बेसिक कंप्यूटर, इंटरनेट और डिजिटल स्किल्स की आसान जानकारी।</p>
-            </div>
-            <div class="card">
-                <h3>सामान्य ज्ञान (GK)</h3>
-                <p>प्रतियोगी परीक्षाओं और रोज़मर्रा के ज्ञान के लिए महत्वपूर्ण नोट्स।</p>
-            </div>
-            <div class="card">
-                <h3>करियर और स्किल्स</h3>
-                <p>खुद को बेहतर बनाने और नई स्किल्स सीखने के लिए खास गाइड।</p>
-            </div>
-        </div>
-
-        <div class="btn-box">
-            <a href="#" class="btn">हमारा YouTube चैनल देखें</a>
-            <a href="#" class="btn btn-contact">WhatsApp पर जुड़ें</a>
-        </div>
-    </div>
-
-    <footer>
-        &copy; 2026 Karan Education Knowledge And Skills | All Rights Reserved
-    </footer>
-
+function showQuestions(data, id) {
+const box = document.getElementById(id);
+data.forEach((q,i) => {
+const card = document.createElement("div");
+card.className = "card";
+const title = document.createElement("b");
+title.textContent = (i+1)+". "+q[0];
+const english = document.createElement("p");
+english.textContent = q[1];
+const answer = document.createElement("p");
+answer.className = "answer";
+answer.textContent = "उत्तर / Answer: "+q[2];
+card.append(title,english,answer);
+box.appendChild(card);
+});
+}
+showQuestions(gk,"gk");
+showQuestions(science,"science");
+</script>
 </body>
 </html>
