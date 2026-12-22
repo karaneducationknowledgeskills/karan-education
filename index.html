@@ -171,12 +171,474 @@ function checkMath(){
 let score=0;
 mathQuestions.forEach((q,i)=>{
 let selected=document.querySelector('input[name="math'+i+'"]:checked');
-if(selected && Number(selected.value)===q.a) score++;
-});
-document.getElementById("mathResult").textContent=
-"आपका स्कोर: "+score+" / "+mathQuestions.length;
-}
-</script>
- </body>
+if(selected &&vv<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karan Education Knowledge And Skills - GK Mock Test</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f4f8; color: #333; }
+        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 40px 20px; text-align: center; }
+        header h1 { margin: 0; font-size: 2em; }
+        header p { font-size: 1.1em; opacity: 0.9; margin-top: 8px; }
+        .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+        .quiz-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .section-title { text-align: center; color: #1e3c72; margin-top: 0; margin-bottom: 25px; border-bottom: 2px solid #f0f4f8; padding-bottom: 10px; }
+        .question { margin-bottom: 22px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .question p { font-weight: bold; font-size: 1.1em; color: #222; }
+        label { display: block; margin: 8px 0; cursor: pointer; padding: 6px 10px; border-radius: 5px; transition: background 0.2s; }
+        label:hover { background-color: #f4f8fb; }
+        .submit-btn { display: block; width: 100%; background: #ff9800; color: white; border: none; padding: 15px; font-size: 1.15em; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 20px; }
+        .submit-btn:hover { background: #e68900; }
+        #result { margin-top: 25px; padding: 15px; border-radius: 8px; font-size: 1.25em; font-weight: bold; text-align: center; display: none; }
+        .answers-box { margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px; display: none; }
+        .answers-box h3 { margin-top: 0; color: #2e7d32; }
+        footer { background: #1e3c72; color: white; text-align: center; padding: 15px; margin-top: 40px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Karan Education Knowledge And Skills</h1>
+        <p>सामान्य ज्ञान (GK) - फ्री ऑनलाइन Mock Test</p>
+    </header>
+
+    <div class="container">
+        <div class="quiz-box">
+            <h2 class="section-title">GK प्रैक्टिस टेस्ट (कुल प्रश्न: 5)</h2>
+            <form id="quizForm">
+                
+                <div class="question">
+                    <p>1. भारतीय संविधान का जनक (पिता) किसे कहा जाता है?</p>
+                    <label><input type="radio" name="q1" value="0"> महात्मा गांधी</label>
+                    <label><input type="radio" name="q1" value="1"> डॉ. भीमराव अंबेडकर</label>
+                    <label><input type="radio" name="q1" value="0"> जवाहरलाल नेहरू</label>
+                    <label><input type="radio" name="q1" value="0"> डॉ. राजेंद्र प्रसाद</label>
+                </div>
+
+                <div class="question">
+                    <p>2. भारत में सबसे पहले सूर्योदय किस राज्य में होता है?</p>
+                    <label><input type="radio" name="q2" value="0"> असम</label>
+                    <label><input type="radio" name="q2" value="0"> सिक्किम</label>
+                    <label><input type="radio" name="q2" value="1"> अरुणाचल प्रदेश</label>
+                    <label><input type="radio" name="q2" value="0"> गुजरात</label>
+                </div>
+
+                <div class="question">
+                    <p>3. 'इंकलाब जिंदाबाद' का नारा किसने दिया था?</p>
+                    <label><input type="radio" name="q3" value="1"> भगत सिंह</label>
+                    <label><input type="radio" name="q3" value="0"> सुभाष चंद्र बोस</label>
+                    <label><input type="radio" name="q3" value="0"> चंद्रशेखर आजाद</label>
+                    <label><input type="radio" name="q3" value="0"> बाल गंगाधर तिलक</label>
+                </div>
+
+                <div class="question">
+                    <p>4. मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?</p>
+                    <label><input type="radio" name="q4" value="0"> अग्न्याशय (Pancreas)</label>
+                    <label><input type="radio" name="q4" value="1"> यकृत (Liver)</label>
+                    <label><input type="radio" name="q4" value="0"> पीयूष ग्रंथि (Pituitary)</label>
+                    <label><input type="radio" name="q4" value="0"> थायरॉइड (Thyroid)</label>
+                </div>
+
+                <div class="question">
+                    <p>5. पानीपत का प्रथम युद्ध कब लड़ा गया था?</p>
+                    <label><input type="radio" name="q5" value="0"> 1556 ई.</label>
+                    <label><input type="radio" name="q5" value="0"> 1761 ई.</label>
+                    <label><input type="radio" name="q5" value="1"> 1526 ई.</label>
+                    <label><input type="radio" name="q5" value="0"> 1527 ई.</label>
+                </div>
+
+                <button type="button" class="submit-btn" onclick="checkResult()">टेस्ट सबमिट करें और स्कोर देखें</button>
+            </form>
+
+            <div id="result"></div>
+
+            <div id="answersBox" class="answers-box">
+                <h3>सही उत्तर (Answer Key):</h3>
+                <p>1. डॉ. भीमराव अंबेडकर | 2. अरुणाचल प्रदेश | 3. भगत सिंह | 4. यकृत (Liver) | 5. 1526 ई.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Karan Education Knowledge And Skills | All Rights Reserved
+    </footer>
+
+    <script>
+        function checkResult() {
+            let score = 0;
+            let total = 5;
+            for (let i = 1; i <= total; i++) {
+                let options = document.getElementsByName('q' + i);
+                for (let opt of options) {
+                    if (opt.checked && opt.value === "1") {
+                        score++;
+                    }
+                }
+            }
+            let resultDiv = document.getElementById('result');
+            resultDiv.style.display = "block";
+            resultDiv.style.backgroundColor = "#fff3cd";
+            resultDiv.style.color = "#856404";
+            resultDiv.innerText = "आपका कुल स्कोर: " + score + " / " + total;
+            
+            document.getElementById('answersBox').style.display = "block";
+        }
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karan Education Knowledge And Skills - GK Mock Test</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f4f8; color: #333; }
+        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 40px 20px; text-align: center; }
+        header h1 { margin: 0; font-size: 2em; }
+        header p { font-size: 1.1em; opacity: 0.9; margin-top: 8px; }
+        .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+        .quiz-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .section-title { text-align: center; color: #1e3c72; margin-top: 0; margin-bottom: 25px; border-bottom: 2px solid #f0f4f8; padding-bottom: 10px; }
+        .question { margin-bottom: 22px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .question p { font-weight: bold; font-size: 1.1em; color: #222; }
+        label { display: block; margin: 8px 0; cursor: pointer; padding: 6px 10px; border-radius: 5px; transition: background 0.2s; }
+        label:hover { background-color: #f4f8fb; }
+        .submit-btn { display: block; width: 100%; background: #ff9800; color: white; border: none; padding: 15px; font-size: 1.15em; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 20px; }
+        .submit-btn:hover { background: #e68900; }
+        #result { margin-top: 25px; padding: 15px; border-radius: 8px; font-size: 1.25em; font-weight: bold; text-align: center; display: none; }
+        .answers-box { margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px; display: none; }
+        .answers-box h3 { margin-top: 0; color: #2e7d32; }
+        footer { background: #1e3c72; color: white; text-align: center; padding: 15px; margin-top: 40px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Karan Education Knowledge And Skills</h1>
+        <p>सामान्य ज्ञान (GK) - फ्री ऑनलाइन Mock Test</p>
+    </header>
+
+    <div class="container">
+        <div class="quiz-box">
+            <h2 class="section-title">GK प्रैक्टिस टेस्ट (कुल प्रश्न: 5)</h2>
+            <form id="quizForm">
+                
+                <div class="question">
+                    <p>1. भारतीय संविधान का जनक (पिता) किसे कहा जाता है?</p>
+                    <label><input type="radio" name="q1" value="0"> महात्मा गांधी</label>
+                    <label><input type="radio" name="q1" value="1"> डॉ. भीमराव अंबेडकर</label>
+                    <label><input type="radio" name="q1" value="0"> जवाहरलाल नेहरू</label>
+                    <label><input type="radio" name="q1" value="0"> डॉ. राजेंद्र प्रसाद</label>
+                </div>
+
+                <div class="question">
+                    <p>2. भारत में सबसे पहले सूर्योदय किस राज्य में होता है?</p>
+                    <label><input type="radio" name="q2" value="0"> असम</label>
+                    <label><input type="radio" name="q2" value="0"> सिक्किम</label>
+                    <label><input type="radio" name="q2" value="1"> अरुणाचल प्रदेश</label>
+                    <label><input type="radio" name="q2" value="0"> गुजरात</label>
+                </div>
+
+                <div class="question">
+                    <p>3. 'इंकलाब जिंदाबाद' का नारा किसने दिया था?</p>
+                    <label><input type="radio" name="q3" value="1"> भगत सिंह</label>
+                    <label><input type="radio" name="q3" value="0"> सुभाष चंद्र बोस</label>
+                    <label><input type="radio" name="q3" value="0"> चंद्रशेखर आजाद</label>
+                    <label><input type="radio" name="q3" value="0"> बाल गंगाधर तिलक</label>
+                </div>
+
+                <div class="question">
+                    <p>4. मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?</p>
+                    <label><input type="radio" name="q4" value="0"> अग्न्याशय (Pancreas)</label>
+                    <label><input type="radio" name="q4" value="1"> यकृत (Liver)</label>
+                    <label><input type="radio" name="q4" value="0"> पीयूष ग्रंथि (Pituitary)</label>
+                    <label><input type="radio" name="q4" value="0"> थायरॉइड (Thyroid)</label>
+                </div>
+
+                <div class="question">
+                    <p>5. पानीपत का प्रथम युद्ध कब लड़ा गया था?</p>
+                    <label><input type="radio" name="q5" value="0"> 1556 ई.</label>
+                    <label><input type="radio" name="q5" value="0"> 1761 ई.</label>
+                    <label><input type="radio" name="q5" value="1"> 1526 ई.</label>
+                    <label><input type="radio" name="q5" value="0"> 1527 ई.</label>
+                </div>
+
+                <button type="button" class="submit-btn" onclick="checkResult()">टेस्ट सबमिट करें और स्कोर देखें</button>
+            </form>
+
+            <div id="result"></div>
+
+            <div id="answersBox" class="answers-box">
+                <h3>सही उत्तर (Answer Key):</h3>
+                <p>1. डॉ. भीमराव अंबेडकर | 2. अरुणाचल प्रदेश | 3. भगत सिंह | 4. यकृत (Liver) | 5. 1526 ई.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Karan Education Knowledge And Skills | All Rights Reserved
+    </footer>
+
+    <script>
+        function checkResult() {
+            let score = 0;
+            let total = 5;
+            for (let i = 1; i <= total; i++) {
+                let options = document.getElementsByName('q' + i);
+                for (let opt of options) {
+                    if (opt.checked && opt.value === "1") {
+                        score++;
+                    }
+                }
+            }
+            let resultDiv = document.getElementById('result');
+            resultDiv.style.display = "block";
+            resultDiv.style.backgroundColor = "#fff3cd";
+            resultDiv.style.color = "#856404";
+            resultDiv.innerText = "आपका कुल स्कोर: " + score + " / " + total;
+            
+            document.getElementById('answersBox').style.display = "block";
+        }
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karan Education Knowledge And Skills - GK Mock Test</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f4f8; color: #333; }
+        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 40px 20px; text-align: center; }
+        header h1 { margin: 0; font-size: 2em; }
+        header p { font-size: 1.1em; opacity: 0.9; margin-top: 8px; }
+        .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+        .quiz-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .section-title { text-align: center; color: #1e3c72; margin-top: 0; margin-bottom: 25px; border-bottom: 2px solid #f0f4f8; padding-bottom: 10px; }
+        .question { margin-bottom: 22px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .question p { font-weight: bold; font-size: 1.1em; color: #222; }
+        label { display: block; margin: 8px 0; cursor: pointer; padding: 6px 10px; border-radius: 5px; transition: background 0.2s; }
+        label:hover { background-color: #f4f8fb; }
+        .submit-btn { display: block; width: 100%; background: #ff9800; color: white; border: none; padding: 15px; font-size: 1.15em; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 20px; }
+        .submit-btn:hover { background: #e68900; }
+        #result { margin-top: 25px; padding: 15px; border-radius: 8px; font-size: 1.25em; font-weight: bold; text-align: center; display: none; }
+        .answers-box { margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px; display: none; }
+        .answers-box h3 { margin-top: 0; color: #2e7d32; }
+        footer { background: #1e3c72; color: white; text-align: center; padding: 15px; margin-top: 40px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Karan Education Knowledge And Skills</h1>
+        <p>सामान्य ज्ञान (GK) - फ्री ऑनलाइन Mock Test</p>
+    </header>
+
+    <div class="container">
+        <div class="quiz-box">
+            <h2 class="section-title">GK प्रैक्टिस टेस्ट (कुल प्रश्न: 5)</h2>
+            <form id="quizForm">
+                
+                <div class="question">
+                    <p>1. भारतीय संविधान का जनक (पिता) किसे कहा जाता है?</p>
+                    <label><input type="radio" name="q1" value="0"> महात्मा गांधी</label>
+                    <label><input type="radio" name="q1" value="1"> डॉ. भीमराव अंबेडकर</label>
+                    <label><input type="radio" name="q1" value="0"> जवाहरलाल नेहरू</label>
+                    <label><input type="radio" name="q1" value="0"> डॉ. राजेंद्र प्रसाद</label>
+                </div>
+
+                <div class="question">
+                    <p>2. भारत में सबसे पहले सूर्योदय किस राज्य में होता है?</p>
+                    <label><input type="radio" name="q2" value="0"> असम</label>
+                    <label><input type="radio" name="q2" value="0"> सिक्किम</label>
+                    <label><input type="radio" name="q2" value="1"> अरुणाचल प्रदेश</label>
+                    <label><input type="radio" name="q2" value="0"> गुजरात</label>
+                </div>
+
+                <div class="question">
+                    <p>3. 'इंकलाब जिंदाबाद' का नारा किसने दिया था?</p>
+                    <label><input type="radio" name="q3" value="1"> भगत सिंह</label>
+                    <label><input type="radio" name="q3" value="0"> सुभाष चंद्र बोस</label>
+                    <label><input type="radio" name="q3" value="0"> चंद्रशेखर आजाद</label>
+                    <label><input type="radio" name="q3" value="0"> बाल गंगाधर तिलक</label>
+                </div>
+
+                <div class="question">
+                    <p>4. मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?</p>
+                    <label><input type="radio" name="q4" value="0"> अग्न्याशय (Pancreas)</label>
+                    <label><input type="radio" name="q4" value="1"> यकृत (Liver)</label>
+                    <label><input type="radio" name="q4" value="0"> पीयूष ग्रंथि (Pituitary)</label>
+                    <label><input type="radio" name="q4" value="0"> थायरॉइड (Thyroid)</label>
+                </div>
+
+                <div class="question">
+                    <p>5. पानीपत का प्रथम युद्ध कब लड़ा गया था?</p>
+                    <label><input type="radio" name="q5" value="0"> 1556 ई.</label>
+                    <label><input type="radio" name="q5" value="0"> 1761 ई.</label>
+                    <label><input type="radio" name="q5" value="1"> 1526 ई.</label>
+                    <label><input type="radio" name="q5" value="0"> 1527 ई.</label>
+                </div>
+
+                <button type="button" class="submit-btn" onclick="checkResult()">टेस्ट सबमिट करें और स्कोर देखें</button>
+            </form>
+
+            <div id="result"></div>
+
+            <div id="answersBox" class="answers-box">
+                <h3>सही उत्तर (Answer Key):</h3>
+                <p>1. डॉ. भीमराव अंबेडकर | 2. अरुणाचल प्रदेश | 3. भगत सिंह | 4. यकृत (Liver) | 5. 1526 ई.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Karan Education Knowledge And Skills | All Rights Reserved
+    </footer>
+
+    <script>
+        function checkResult() {
+            let score = 0;
+            let total = 5;
+            for (let i = 1; i <= total; i++) {
+                let options = document.getElementsByName('q' + i);
+                for (let opt of options) {
+                    if (opt.checked && opt.value === "1") {
+                        score++;
+                    }
+                }
+            }
+            let resultDiv = document.getElementById('result');
+            resultDiv.style.display = "block";
+            resultDiv.style.backgroundColor = "#fff3cd";
+            resultDiv.style.color = "#856404";
+            resultDiv.innerText = "आपका कुल स्कोर: " + score + " / " + total;
+            
+            document.getElementById('answersBox').style.display = "block";
+        }
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karan Education Knowledge And Skills - GK Mock Test</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f4f8; color: #333; }
+        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 40px 20px; text-align: center; }
+        header h1 { margin: 0; font-size: 2em; }
+        header p { font-size: 1.1em; opacity: 0.9; margin-top: 8px; }
+        .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+        .quiz-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .section-title { text-align: center; color: #1e3c72; margin-top: 0; margin-bottom: 25px; border-bottom: 2px solid #f0f4f8; padding-bottom: 10px; }
+        .question { margin-bottom: 22px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .question p { font-weight: bold; font-size: 1.1em; color: #222; }
+        label { display: block; margin: 8px 0; cursor: pointer; padding: 6px 10px; border-radius: 5px; transition: background 0.2s; }
+        label:hover { background-color: #f4f8fb; }
+        .submit-btn { display: block; width: 100%; background: #ff9800; color: white; border: none; padding: 15px; font-size: 1.15em; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 20px; }
+        .submit-btn:hover { background: #e68900; }
+        #result { margin-top: 25px; padding: 15px; border-radius: 8px; font-size: 1.25em; font-weight: bold; text-align: center; display: none; }
+        .answers-box { margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px; display: none; }
+        .answers-box h3 { margin-top: 0; color: #2e7d32; }
+        footer { background: #1e3c72; color: white; text-align: center; padding: 15px; margin-top: 40px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Karan Education Knowledge And Skills</h1>
+        <p>सामान्य ज्ञान (GK) - फ्री ऑनलाइन Mock Test</p>
+    </header>
+
+    <div class="container">
+        <div class="quiz-box">
+            <h2 class="section-title">GK प्रैक्टिस टेस्ट (कुल प्रश्न: 5)</h2>
+            <form id="quizForm">
+                
+                <div class="question">
+                    <p>1. भारतीय संविधान का जनक (पिता) किसे कहा जाता है?</p>
+                    <label><input type="radio" name="q1" value="0"> महात्मा गांधी</label>
+                    <label><input type="radio" name="q1" value="1"> डॉ. भीमराव अंबेडकर</label>
+                    <label><input type="radio" name="q1" value="0"> जवाहरलाल नेहरू</label>
+                    <label><input type="radio" name="q1" value="0"> डॉ. राजेंद्र प्रसाद</label>
+                </div>
+
+                <div class="question">
+                    <p>2. भारत में सबसे पहले सूर्योदय किस राज्य में होता है?</p>
+                    <label><input type="radio" name="q2" value="0"> असम</label>
+                    <label><input type="radio" name="q2" value="0"> सिक्किम</label>
+                    <label><input type="radio" name="q2" value="1"> अरुणाचल प्रदेश</label>
+                    <label><input type="radio" name="q2" value="0"> गुजरात</label>
+                </div>
+
+                <div class="question">
+                    <p>3. 'इंकलाब जिंदाबाद' का नारा किसने दिया था?</p>
+                    <label><input type="radio" name="q3" value="1"> भगत सिंह</label>
+                    <label><input type="radio" name="q3" value="0"> सुभाष चंद्र बोस</label>
+                    <label><input type="radio" name="q3" value="0"> चंद्रशेखर आजाद</label>
+                    <label><input type="radio" name="q3" value="0"> बाल गंगाधर तिलक</label>
+                </div>
+
+                <div class="question">
+                    <p>4. मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?</p>
+                    <label><input type="radio" name="q4" value="0"> अग्न्याशय (Pancreas)</label>
+                    <label><input type="radio" name="q4" value="1"> यकृत (Liver)</label>
+                    <label><input type="radio" name="q4" value="0"> पीयूष ग्रंथि (Pituitary)</label>
+                    <label><input type="radio" name="q4" value="0"> थायरॉइड (Thyroid)</label>
+                </div>
+
+                <div class="question">
+                    <p>5. पानीपत का प्रथम युद्ध कब लड़ा गया था?</p>
+                    <label><input type="radio" name="q5" value="0"> 1556 ई.</label>
+                    <label><input type="radio" name="q5" value="0"> 1761 ई.</label>
+                    <label><input type="radio" name="q5" value="1"> 1526 ई.</label>
+                    <label><input type="radio" name="q5" value="0"> 1527 ई.</label>
+                </div>
+
+                <button type="button" class="submit-btn" onclick="checkResult()">टेस्ट सबमिट करें और स्कोर देखें</button>
+            </form>
+
+            <div id="result"></div>
+
+            <div id="answersBox" class="answers-box">
+                <h3>सही उत्तर (Answer Key):</h3>
+                <p>1. डॉ. भीमराव अंबेडकर | 2. अरुणाचल प्रदेश | 3. भगत सिंह | 4. यकृत (Liver) | 5. 1526 ई.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Karan Education Knowledge And Skills | All Rights Reserved
+    </footer>
+
+    <script>
+        function checkResult() {
+            let score = 0;
+            let total = 5;
+            for (let i = 1; i <= total; i++) {
+                let options = document.getElementsByName('q' + i);
+                for (let opt of options) {
+                    if (opt.checked && opt.value === "1") {
+                        score++;
+                    }
+                }
+            }
+            let resultDiv = document.getElementById('result');
+            resultDiv.style.display = "block";
+            resultDiv.style.backgroundColor = "#fff3cd";
+            resultDiv.style.color = "#856404";
+            resultDiv.innerText = "आपका कुल स्कोर: " + score + " / " + total;
+            
+            document.getElementById('answersBox').style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
 
 
