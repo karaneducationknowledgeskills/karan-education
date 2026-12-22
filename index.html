@@ -87,8 +87,14 @@ UPI ID: <b>karan95451119@ptaxis</b>
 <a href="upi://pay?pa=karan95451119@ptaxis&pn=KARAN%20EDUCATION&am=49&cu=INR"><button class="orange full">📱 किसी भी UPI ऐप (GPay/PhonePe/Paytm) से ₹49 पे करें</button></a>
 <small style="margin-top:10px">पेमेंट करने के बाद स्क्रीनशॉट हमारी ईमेल (<b>karaneducation59@gmail.com</b>) पर भेजें—आपको 10 मिनट में प्रीमियम नोट्स मिल जाएंगे।</small>
 </div>
-<div id="content"></div><h2>🖼️ Photo & Signature Size Tool</h2>
-<div class="card" style="text-align:center">
+  🖼️ Photo & Signature Size Tool</h2>
+<h2>⚡ Quick Revision & Maths/Reasoning Tricks</h2>
+<div class="grid">
+<div class="tile" onclick="showTrick('tables')"><b>🔢 1 से 30 तक पहाड़े</b><br><small>Tables (1 to 30) &rarr;</small></div>
+<div class="tile" onclick="showTrick('sqcube')"><b>📐 वर्ग और घन</b><br><small>Square & Cube (1-30) &rarr;</small></div>
+<div class="tile" onclick="showTrick('percent')"><b>💯 प्रतिशत टेबल</b><br><small>Fraction to % Table &rarr;</small></div>
+<div class="tile" onclick="showTrick('abcd')"><b>🔤 Reasoning ABCD</b><br><small>Place Value & Opposite &rarr;</small></div>
+</div><div class="card" style="text-align:center">
 <p>SSC और Railway फॉर्म के लिए अपनी फोटो और सिग्नेचर का साइज (KB में) यहाँ से ठीक करें:</p>
 <a href="https://pi7.org" target="_blank"><button class="orange full">📏 फोटो और सिग्नेचर साइज ठीक करें (Open Tool)</button></a>
 </div>
@@ -152,6 +158,48 @@ let selected=document.querySelector('input[name="q'+i+'"]:checked');
 if(selected && Number(selected.value)===q.a)score++;
 });
 document.getElementById("score").innerText="आपका स्कोर: "+score+" / "+test.length;
+}function showTrick(type){
+let html='<div class="card" style="border:2px solid #123c80">';
+if(type==='tables'){
+html+='<h2>🔢 1 से 30 तक पहाड़े (Tables 1 to 30)</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">';
+for(let i=1;i<=30;i++){
+html+='<div style="background:#f8faff;padding:10px;border-radius:8px;border:1px solid #dce5f5;font-size:14px"><b>Table of '+i+'</b><br>';
+for(let j=1;j<=10;j++){ html+=i+' × '+j+' = '+(i*j)+'<br>'; }
+html+='</div>';
+}
+html+='</div>';
+}
+else if(type==='sqcube'){
+html+='<h2>📐 1 से 30 तक वर्ग (Square) और घन (Cube)</h2><table border="1" style="width:100%;border-collapse:collapse;text-align:center;border-color:#dce5f5"><tr style="background:#123c80;color:white"><th>संख्या (N)</th><th>वर्ग (Square)</th><th>घन (Cube)</th></tr>';
+for(let i=1;i<=30;i++){
+html+='<tr><td><b>'+i+'</b></td><td>'+(i*i)+'</td><td>'+(i*i*i)+'</td></tr>';
+}
+html+='</table>';
+}
+else if(type==='percent'){
+html+='<h2>💯 महत्वपूर्ण प्रतिशत टेबल (Fraction to Percentage)</h2><table border="1" style="width:100%;border-collapse:collapse;text-align:center;border-color:#dce5f5"><tr style="background:#123c80;color:white"><th>भिन्न (Fraction)</th><th>प्रतिशत (%)</th><th>भिन्न (Fraction)</th><th>प्रतिशत (%)</th></tr>';
+const pData=[
+["1","100%","1/2","50%"],["1/3","33.33%","1/4","25%"],["1/5","20%","1/6","16.66%"],
+["1/7","14.28%","1/8","12.5%"],["1/9","11.11%","1/10","10%"],["1/11","9.09%","1/12","8.33%"],
+["1/13","7.69%","1/14","7.14%"],["1/15","6.66%","1/16","6.25%"],["1/20","5%","1/25","4%"],
+["2/3","66.66%","3/4","75%"],["3/5","60%","4/5","80%"],["3/8","37.5%","5/8","62.5%"]
+];
+pData.forEach(r=>{ html+='<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td><b>'+r[2]+'</b></td><td>'+r[3]+'</td></tr>'; });
+html+='</table>';
+}
+else if(type==='abcd'){
+html+='<h2>🔤 Reasoning ABCD (अक्षर क्रमांक और विपरीत जोड़े)</h2>';
+html+='<p style="background:#fff3cd;padding:10px;border-radius:8px"><b>EJOTY ट्रिक:</b> E = 5, J = 10, O = 15, T = 20, Y = 25</p>';
+html+='<table border="1" style="width:100%;border-collapse:collapse;text-align:center;border-color:#dce5f5"><tr style="background:#123c80;color:white"><th>अक्षर</th><th>सीधा नंबर</th><th>उल्टा नंबर</th><th>विपरीत अक्षर (Opposite)</th></tr>';
+const alpha="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+for(let i=0;i<26;i++){
+html+='<tr><td><b>'+alpha[i]+'</b></td><td>'+(i+1)+'</td><td>'+(26-i)+'</td><td><b>'+alpha[25-i]+'</b> ('+alpha[i]+'-'+alpha[25-i]+')</td></tr>';
+}
+html+='</table>';
+}
+html+='</div>';
+document.getElementById("content").innerHTML=html;
+document.getElementById("content").scrollIntoView({behavior:"smooth"});
 }
 </script>
 </body>
