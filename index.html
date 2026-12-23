@@ -443,6 +443,54 @@ document.getElementById("content").scrollIntoView({behavior:"smooth"});
     modal.style.display = 'flex';
   }
 </script>
+<!-- Sarkari Exam Age Calculator -->
+<div style="background: #ffffff; border: 2px solid #2a5298; padding: 20px; border-radius: 12px; max-width: 550px; margin: 20px auto; font-family: sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+  <h3 style="margin: 0 0 12px 0; color: #1e3c72; text-align: center;">🎂 सरकारी भर्ती Age Calculator (उम्र निकालें)</h3>
+  
+  <label style="font-size: 14px; font-weight: bold; color: #333;">अपनी जन्मतिथि (Date of Birth):</label><br>
+  <input type="date" id="dobInput" style="width: 100%; padding: 10px; margin: 6px 0 14px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+  
+  <label style="font-size: 14px; font-weight: bold; color: #333;">किस तारीख तक उम्र देखनी है (Target Date):</label><br>
+  <input type="date" id="targetDateInput" style="width: 100%; padding: 10px; margin: 6px 0 14px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+  
+  <button onclick="calculateExactAge()" style="width: 100%; background: #1e3c72; color: white; font-weight: bold; padding: 12px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;">
+    उम्र चेक करें (Calculate Age)
+  </button>
+  
+  <div id="ageOutput" style="margin-top: 15px; padding: 12px; background: #f0f4f8; border-radius: 8px; text-align: center; font-weight: bold; color: #0f172a; display: none;"></div>
+</div>
+
+<script>
+  document.getElementById('targetDateInput').valueAsDate = new Date();
+  function calculateExactAge() {
+    const dob = new Date(document.getElementById('dobInput').value);
+    const target = new Date(document.getElementById('targetDateInput').value);
+    const output = document.getElementById('ageOutput');
+    if (isNaN(dob) || isNaN(target)) {
+      output.style.display = 'block';
+      output.innerHTML = '⚠️ कृपया दोनों तारीखें सही से चुनें!';
+      return;
+    }
+    if (dob > target) {
+      output.style.display = 'block';
+      output.innerHTML = '⚠️ जन्मतिथि, आज की तारीख से पहले की होनी चाहिए!';
+      return;
+    }
+    let years = target.getFullYear() - dob.getFullYear();
+    let months = target.getMonth() - dob.getMonth();
+    let days = target.getDate() - dob.getDate();
+    if (days < 0) {
+      months--;
+      days += new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+    output.style.display = 'block';
+    output.innerHTML = `✅ आपकी कुल उम्र:<br><span style="color: #16a34a; font-size: 18px;">${years} साल, ${months} महीने, ${days} दिन</span>`;
+  }
+</script>    
  <!-- Karan Education Direct App Download Box -->
 <div style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: white; padding: 20px; border-radius: 12px; text-align: center; margin: 20px auto; max-width: 550px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); font-family: sans-serif;">
   <h3 style="margin: 0 0 8px 0; font-size: 22px; color: #ffdd57;">📲 Karan Education ऐप डाउनलोड करें</h3>
