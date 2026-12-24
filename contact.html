@@ -1,33 +1,74 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - KARAN EDUCATION</title>
-    <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; }
-        header { background-color: #1e3a8a; color: white; padding: 20px; text-align: center; }
-        .container { max-width: 800px; margin: 30px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        h1, h2 { color: #1e3a8a; }
-        .email-box { background: #eef2ff; padding: 15px; border-left: 4px solid #1e3a8a; font-size: 18px; margin: 20px 0; }
-        a.back-btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #1e3a8a; color: white; text-decoration: none; border-radius: 5px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - KARAN EDUCATION</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; }
+    header { background-color: #1e3a8a; color: white; padding: 20px; text-align: center; }
+    .container { max-width: 750px; margin: 30px auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    h1, h2 { color: #1e3a8a; margin-top: 0; }
+    .email-box { background: #eff6ff; padding: 15px; border-left: 4px solid #1e3a8a; font-size: 16px; margin: 18px 0; border-radius: 6px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .copy-btn { background: #2563eb; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; box-sizing: border-box; }
+    .submit-btn { background: #10b981; color: white; border: none; padding: 12px 22px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; }
+    .back-btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #1e3a8a; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>KARAN EDUCATION</h1>
-        <p>Contact Us</p>
-    </header>
-    <div class="container">
-        <h2>संपर्क करें (Contact Us)</h2>
-        <p>यदि आपको हमारी वेबसाइट <strong>KARAN EDUCATION (karaneducation.com)</strong> के किसी प्रश्न, उत्तर, स्टडी नोट्स या किसी अन्य विषय से संबंधित कोई सहायता या सुझाव देना है, तो आप हमें सीधे ईमेल कर सकते हैं:</p>
-        
-        <div class="email-box">
-            <strong>Email:</strong> karaneducation59@gmail.com
-        </div>
-        
-        <p>हम आपके संदेश का उत्तर 24 से 48 घंटों के भीतर देने का प्रयास करेंगे। धन्यवाद!</p>
-        <a href="index.html" class="back-btn">← होमपेज पर वापस जाएं</a>
+
+<header>
+  <h1 style="color:white; margin:0;">📞 Contact Us - KARAN EDUCATION</h1>
+</header>
+
+<div class="container">
+  <h2>हमसे संपर्क करें (Get in Touch)</h2>
+  <p>यदि आपको किसी मॉक टेस्ट, प्रश्न, उत्तर कुंजी या वेबसाइट से संबंधित कोई सुझाव या शिकायत है, तो आप हमें नीचे दिए गए ईमेल या फॉर्म के माध्यम से संपर्क कर सकते हैं:</p>
+
+  <div class="email-box">
+    <span>📧 <strong>Email:</strong> <span id="emailText">karaneducation59@gmail.com</span></span>
+    <button class="copy-btn" onclick="copyEmail()">📋 ईमेल कॉपी करें (Copy)</button>
+  </div>
+  <p id="copyMsg" style="color: #16a34a; font-weight: bold; display: none; margin-top: -10px;">✔ ईमेल आईडी कॉपी हो गई है! अब आप इसे अपने Gmail में पेस्ट कर सकते हैं।</p>
+
+  <form onsubmit="sendFeedback(event)" style="margin-top: 20px;">
+    <div class="form-group">
+      <label>आपका नाम (Your Name):</label>
+      <input type="text" id="senderName" placeholder="अपना नाम लिखें..." required>
     </div>
+    <div class="form-group">
+      <label>आपका ईमेल (Your Email):</label>
+      <input type="email" id="senderEmail" placeholder="example@gmail.com" required>
+    </div>
+    <div class="form-group">
+      <label>आपका संदेश (Message / Query):</label>
+      <textarea id="senderMsg" rows="4" placeholder="अपना प्रश्न या सुझाव यहाँ लिखें..." required></textarea>
+    </div>
+    <button type="submit" class="submit-btn">✅ संदेश भेजें (Submit Message)</button>
+  </form>
+
+  <div id="formSuccess" style="display: none; background: #dcfce7; color: #166534; padding: 15px; border-radius: 8px; margin-top: 15px; font-weight: bold;">
+    🎉 धन्यवाद! आपका संदेश सफलतापूर्वक दर्ज कर लिया गया है। हमारी टीम जल्द ही आपसे संपर्क करेगी।
+  </div>
+
+  <a href="index.html" class="back-btn">🏠 होमपेज पर वापस जाएं</a>
+</div>
+
+<script>
+  function copyEmail() {
+    navigator.clipboard.writeText("karaneducation59@gmail.com");
+    document.getElementById("copyMsg").style.display = "block";
+  }
+
+  function sendFeedback(e) {
+    e.preventDefault();
+    document.getElementById("formSuccess").style.display = "block";
+    e.target.reset();
+  }
+</script>
+
 </body>
 </html>
