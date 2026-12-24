@@ -602,40 +602,121 @@
       ]
     }
   };
-
-  const currentTest = testData[exam] || testData['ssc-gd'];
+const currentTest = testData[exam] || testData['ssc-gd'];
   document.getElementById('examTitle').innerText = currentTest.title;
 
-  const quizContainer = document.getElementById('quizContainer');
-  currentTest.questions.forEach((item, index) => {
-    let optionsHTML = '';
-    item.options.forEach((opt, i) => {
-      optionsHTML += `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
-    });
-    quizContainer.innerHTML += `
-      <div class="question" id="qBox${index}">
-        <p style="margin-top:0;"><strong>${item.q}</strong></p>
-        <div class="options">${optionsHTML}</div>
-        <div class="feedback" id="feedback${index}"></div>
-      </div>`;
-  });
+  // जांचें कि परीक्षा SSC की है या Railway की
+  const isSSC = exam.startsWith('ssc-');
+  const totalQ = currentTest.questions.length;
 
-  let timeRemaining = (currentTest.timeMinutes || 60) * 60;
+  let sections = [];
+  if (isSSC) {
+    // SSC के लिए 15-15 मिनट के 4 सेक्शन
+    const perSection = Math.ceil(totalQ / 4) || 1;
+    const sectionNames = [
+      'भाग 1: सामान्य ज्ञान (GK / GS)',
+      'भाग 2: गणित (Mathematics)',
+      'भाग 3: रीजनिंग (Reasoning)',
+      'भाग 4: अंग्रेजी / हिंदी (English / Hindi)'
+    ];
+    for (let i = 0; i < 4; i++) {
+      let slice = currentTest.questions.slice(i * perSection, (i + 1) * perSection);
+      if (slice.length > 0) {
+        sections.push({
+          name: sectionNames[i],
+          questions: slice,
+          startIndex: i * perSection
+        });
+      }
+    }
+  } else {
+    // Railway के लिए सभी 100 प्रश्न एक ही सेक्शन में (90 मिनट)
+    sections.push({
+      name: 'सभी विषय (GK/GS, Science, Maths, Reasoning) — कुल 90 मिनट',
+      questions: currentTest.questions,
+      startIndex: 0
+    });
+  }
+
+  let currentSecIndex = 0;
+  let userAnswers = {};
+  let secTimeRemaining = isSSC ? (15 * 60) : (90 * 60); // SSC में 15 मिनट, Railway में 90 मिनट
   let testSubmitted = false;
+
+  const quizContainer = document.getElementById('quizContainer');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function renderSection(secIdx) {
+    const sec = sections[secIdx];
+    const headerLabel = isSSC ? `(सेक्शन ${secIdx + 1} / ${sections.length})` : `(Railway Full Test)`;
+    let html = `
+      <div style="background:#dbeafe; color:#1e3a8a; padding:10px 15px; border-radius:6px; margin-top:15px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+        <span>📌 ${sec.name} ${headerLabel}</span>
+        <span>कुल प्रश्न: ${sec.questions.length}</span>
+      </div>`;
+
+    sec.questions.forEach((item, idx) => {
+      const globalIdx = sec.startIndex + idx;
+      let optionsHTML = '';
+      item.options.forEach((opt, i) => {
+        const checked = userAnswers[globalIdx] === i ? 'checked' : '';
+        optionsHTML += `<label><input type="radio" name="q${globalIdx}" value="${i}" ${checked} onchange="saveAnswer(${globalIdx}, ${i})"> ${opt}</label>`;
+      });
+      html += `
+        <div class="question" id="qBox${globalIdx}">
+          <p style="margin-top:0;"><strong>${item.q}</strong></p>
+          <div class="options">${optionsHTML}</div>
+        </div>`;
+    });
+
+    quizContainer.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (isSSC && secIdx < sections.length - 1) {
+      submitBtn.innerText = `Next Section (अगले सेक्शन पर जाएं: ${sections[secIdx + 1].name}) ➔`;
+      submitBtn.style.background = '#2563eb';
+      submitBtn.onclick = nextSection;
+    } else {
+      submitBtn.innerText = 'Final Submit Test (अंतिम परिणाम देखें) ✔';
+      submitBtn.style.background = '#16a34a';
+      submitBtn.onclick = submitTest;
+    }
+  }
+
+  function saveAnswer(globalIdx, optionIdx) {
+    userAnswers[globalIdx] = optionIdx;
+  }
+
+  function nextSection() {
+    if (currentSecIndex < sections.length - 1) {
+      currentSecIndex++;
+      secTimeRemaining = 15 * 60;
+      renderSection(currentSecIndex);
+    } else {
+      submitTest();
+    }
+  }
+
+  renderSection(0);
 
   const timerInterval = setInterval(() => {
     if (testSubmitted) return;
-    let minutes = Math.floor(timeRemaining / 60);
-    let seconds = timeRemaining % 60;
-    document.getElementById('timer').innerText = 
+    let minutes = Math.floor(secTimeRemaining / 60);
+    let seconds = secTimeRemaining % 60;
+    document.getElementById('timer').innerText =
       `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-    
-    if (timeRemaining <= 0) {
-      clearInterval(timerInterval);
-      alert('समय समाप्त हो गया है! आपका टेस्ट अपने आप सबमिट हो रहा है।');
-      submitTest();
+
+    if (secTimeRemaining <= 0) {
+      if (isSSC && currentSecIndex < sections.length - 1) {
+        alert(`इस सेक्शन के 15 मिनट पूरे हो गए हैं! अब अगला सेक्शन (${sections[currentSecIndex + 1].name}) शुरू हो रहा है।`);
+        nextSection();
+      } else {
+        clearInterval(timerInterval);
+        alert('समय समाप्त हो गया है! आपका टेस्ट सबमिट हो रहा है।');
+        submitTest();
+      }
     }
-    timeRemaining--;
+    secTimeRemaining--;
   }, 1000);
 
   function submitTest() {
@@ -644,27 +725,33 @@
     clearInterval(timerInterval);
 
     let score = 0;
-    currentTest.questions.forEach((item, index) => {
-      const selected = document.querySelector(`input[name="q${index}"]:checked`);
-      const feedbackEl = document.getElementById(`feedback${index}`);
-      
-      document.querySelectorAll(`input[name="q${index}"]`).forEach(inp => inp.disabled = true);
+    let reviewHTML = `<h3>📋 सभी प्रश्नों की उत्तर कुंजी (Answer Key)</h3>`;
 
-      if (selected && parseInt(selected.value) === item.ans) {
-        score++;
-        feedbackEl.innerHTML = `<span class="correct-ans">✔ सही उत्तर!</span>`;
-      } else {
-        feedbackEl.innerHTML = `<span class="wrong-ans">✘ गलत उत्तर! सही जवाब: ${item.options[item.ans]}</span>`;
-      }
+    currentTest.questions.forEach((item, index) => {
+      const userAns = userAnswers[index];
+      const isCorrect = userAns === item.ans;
+      if (isCorrect) score++;
+
+      const statusText = isCorrect
+        ? `<span class="correct-ans">✔ सही उत्तर (${item.options[item.ans]})</span>`
+        : `<span class="wrong-ans">✘ गलत! आपका जवाब: ${userAns !== undefined ? item.options[userAns] : 'नहीं दिया'} | सही जवाब: ${item.options[item.ans]}</span>`;
+
+      reviewHTML += `
+        <div class="question">
+          <p style="margin-top:0;"><strong>${item.q}</strong></p>
+          <div class="feedback">${statusText}</div>
+        </div>`;
     });
 
-    document.getElementById('submitBtn').style.display = 'none';
+    quizContainer.innerHTML = reviewHTML;
+    submitBtn.style.display = 'none';
     const resultBox = document.getElementById('resultBox');
     resultBox.style.display = 'block';
     resultBox.innerHTML = `🎉 टेस्ट पूरा हुआ! <br> आपका कुल स्कोर: ${score} / ${currentTest.questions.length}`;
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 </script>
+  
 
 </body>
 </html>
