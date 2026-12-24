@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subject Wise Quiz - KARAN EDUCATION</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f3f4f6; margin: 0; padding: 0; color: #1f2937; }
+    header { background: #1e3a8a; color: white; padding: 15px 20px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    header h1 { margin: 0; font-size: 22px; }
+    .container { max-width: 850px; margin: 20px auto; padding: 15px; }
+    .top-bar { background: #2563eb; color: white; padding: 12px 18px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; margin-bottom: 18px; position: sticky; top: 10px; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .timer-badge { background: #ef4444; padding: 6px 12px; border-radius: 6px; font-size: 15px; }
+    .question { background: white; padding: 18px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .question p { font-size: 16px; margin-bottom: 12px; }
+    .option-label { display: block; background: #f9fafb; border: 1px solid #d1d5db; padding: 10px 14px; border-radius: 6px; margin-bottom: 8px; cursor: pointer; transition: 0.2s; }
+    .option-label:hover { background: #eff6ff; border-color: #3b82f6; }
+    .submit-btn { background: #10b981; color: white; border: none; padding: 14px 28px; font-size: 17px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 10px; }
+    .submit-btn:hover { background: #059669; }
+    #resultBox { display: none; background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-top: 5px solid #2563eb; }
+    .correct-ans { color: #166534; font-weight: bold; }
+    .wrong-ans { color: #991b1b; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📚 KARAN EDUCATION - Subject Wise Quiz</h1>
+</header>
+
+<div class="container">
+  <div class="top-bar">
+    <span id="subjectTitle">विषय लोड हो रहा है...</span>
+    <span class="timer-badge" id="timerDisplay">⏱ समय: 15:00</span>
+  </div>
+
+  <div id="resultBox"></div>
+  <div id="quizContainer"></div>
+  <button id="submitBtn" class="submit-btn" onclick="submitQuiz()">✅ क्विज़ सबमिट करें (Submit Quiz)</button>
+</div>
+
+<script>
+  const subjectData = {
+    'gk': {
+      title: '🎯 GK & Current Affairs Quiz',
+      questions: [
+        { q: "1. भारतीय संविधान के किस अनुच्छेद में 'धन विधेयक' की परिभाषा दी गई है?", options: ["अनुच्छेद 108", "अनुच्छेद 110", "अनुच्छेद 112", "अनुच्छेद 123"], ans: 1 },
+        { q: "2. भारत में 'नीति आयोग' की स्थापना किस वर्ष हुई थी?", options: ["2014", "2015", "2016", "2017"], ans: 1 },
+        { q: "3. 'काजीरंगा राष्ट्रीय उद्यान' किस राज्य में स्थित है?", options: ["पश्चिम बंगाल", "असम", "ओडिशा", "बिहार"], ans: 1 },
+        { q: "4. भारत का सबसे बड़ा नागरिक सम्मान कौन-सा है?", options: ["पद्म विभूषण", "भारत रत्न", "पद्म भूषण", "परमवीर चक्र"], ans: 1 },
+        { q: "5. 'विश्व पर्यावरण दिवस' प्रतिवर्ष कब मनाया जाता है?", options: ["5 मई", "5 जून", "16 सितंबर", "22 अप्रैल"], ans: 1 },
+        { q: "6. 'अर्थशास्त्र' नामक प्रसिद्ध ग्रंथ के लेखक कौन हैं?", options: ["मेगस्थनीज", "चाणक्य (कौटिल्य)", "कालिदास", "विशाखदत्त"], ans: 1 },
+        { q: "7. 'संयुक्त राष्ट्र संघ' (UNO) का मुख्यालय कहाँ स्थित है?", options: ["जिनेवा", "न्यूयॉर्क", "पेरिस", "लंदन"], ans: 1 },
+        { q: "8. भारत की सबसे लंबी नदी कौन-सी है?", options: ["यमुना", "गंगा", "गोदावरी", "ब्रह्मपुत्र"], ans: 1 },
+        { q: "9. 'पानीपत का प्रथम युद्ध' किस वर्ष लड़ा गया था?", options: ["1526", "1556", "1761", "1576"], ans: 0 },
+        { q: "10. भारतीय रिजर्व बैंक (RBI) की स्थापना कब हुई थी?", options: ["1930", "1935", "1947", "1949"], ans: 1 },
+        { q: "11. 'करो या मरो' का नारा किसने दिया था?", options: ["सुभाष चंद्र बोस", "महात्मा गांधी", "भगत सिंह", "जवाहरलाल नेहरू"], ans: 1 },
+        { q: "12. 'हीराकुंड बांध' किस नदी पर बनाया गया है?", options: ["गोदावरी", "महानदी", "कृष्णा", "सतलुज"], ans: 1 },
+        { q: "13. संविधान सभा की प्रारूप समिति के अध्यक्ष कौन थे?", options: ["डॉ. राजेंद्र प्रसाद", "डॉ. बी. आर. अंबेडकर", "सरदार पटेल", "जवाहरलाल नेहरू"], ans: 1 },
+        { q: "14. भारत के किस राज्य की तटरेखा सबसे लंबी है?", options: ["महाराष्ट्र", "गुजरात", "आंध्र प्रदेश", "तमिलनाडु"], ans: 1 },
+        { q: "15. 'अंतर्राष्ट्रीय योग दिवस' कब मनाया जाता है?", options: ["5 जून", "21 जून", "11 जुलाई", "29 अगस्त"], ans: 1 }
+      ]
+    },
+    'maths': {
+      title: '➕ Mathematics Quiz',
+      questions: [
+        { q: "1. यदि 15 वस्तुओं का क्रय मूल्य 12 वस्तुओं के विक्रय मूल्य के बराबर है, तो लाभ प्रतिशत क्या होगा?", options: ["20%", "25%", "30%", "15%"], ans: 1 },
+        { q: "2. एक रेलगाड़ी 72 किमी/घंटा की चाल से चल रही है। इसकी चाल मीटर/सेकंड में क्या होगी?", options: ["15 मी/से", "20 मी/से", "25 मी/से", "18 मी/से"], ans: 1 },
+        { q: "3. ₹ 5000 पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना होगा?", options: ["₹ 500", "₹ 800", "₹ 1000", "₹ 1200"], ans: 2 },
+        { q: "4. प्रथम 10 प्राकृतिक संख्याओं का औसत क्या होगा?", options: ["5", "5.5", "6", "4.5"], ans: 1 },
+        { q: "5. A किसी काम को 10 दिन में तथा B उसी काम को 15 दिन में करता है। दोनों मिलकर काम कितने दिन में पूरा करेंगे?", options: ["5 दिन", "6 दिन", "8 दिन", "12 दिन"], ans: 1 },
+        { q: "6. एक वृत्त की त्रिज्या 7 सेमी है, तो उसका क्षेत्रफल क्या होगा? (π = 22/7)", options: ["44 वर्ग सेमी", "88 वर्ग सेमी", "154 वर्ग सेमी", "144 वर्ग सेमी"], ans: 2 },
+        { q: "7. यदि x + 1/x = 5 हो, तो x² + 1/x² का मान क्या होगा?", options: ["25", "23", "27", "21"], ans: 1 },
+        { q: "8. 24, 36 और 60 का महत्तम समापवर्तक (HCF) क्या होगा?", options: ["6", "12", "18", "24"], ans: 1 },
+        { q: "9. किसी संख्या का 35% यदि 105 है, तो वह संख्या क्या होगी?", options: ["250", "300", "350", "400"], ans: 1 },
+        { q: "10. एक वर्ग का परिमाप 48 सेमी है, तो उसका क्षेत्रफल क्या होगा?", options: ["121 वर्ग सेमी", "144 वर्ग सेमी", "169 वर्ग सेमी", "196 वर्ग सेमी"], ans: 1 },
+        { q: "11. 20, 30 और 40 का लघुत्तम समापवर्त्य (LCM) क्या होगा?", options: ["60", "120", "180", "240"], ans: 1 },
+        { q: "12. एक वस्तु को ₹ 480 में बेचने पर 20% का लाभ होता है, तो वस्तु का क्रय मूल्य क्या है?", options: ["₹ 380", "₹ 400", "₹ 420", "₹ 450"], ans: 1 },
+        { q: "13. एक त्रिभुज के दो कोण 50° और 60° हैं, तो तीसरा कोण कितने अंश का होगा?", options: ["60°", "70°", "80°", "90°"], ans: 1 },
+        { q: "14. यदि 3x - 7 = 14 है, तो x का मान क्या होगा?", options: ["5", "6", "7", "8"], ans: 2 },
+        { q: "15. (25)² - (15)² का मान क्या होगा?", options: ["300", "400", "500", "200"], ans: 1 }
+      ]
+    },
+    'science': {
+      title: '🔬 General Science Quiz',
+      questions: [
+        { q: "1. विद्युत धारा (Electric Current) का SI मात्रक क्या है?", options: ["वोल्ट", "ओम", "एम्पियर", "वाट"], ans: 2 },
+        { q: "2. कोशिका का 'पावरहाउस' (Powerhouse) किसे कहा जाता है?", options: ["राइबोसोम", "माइटोकॉन्ड्रिया", "लाइसोसोम", "केंद्रक"], ans: 1 },
+        { q: "3. खाने के सोडा (Baking Soda) का रासायनिक सूत्र क्या है?", options: ["Na2CO3", "NaHCO3", "NaCl", "CaCO3"], ans: 1 },
+        { q: "4. ध्वनि की गति सबसे अधिक किस माध्यम में होती है?", options: ["निर्वात", "वायु", "जल", "इस्पात (ठोस)"], ans: 3 },
+        { q: "5. रक्त का थक्का जमने में कौन-सा विटामिन सहायक होता है?", options: ["विटामिन A", "विटामिन B", "विटामिन C", "विटामिन K"], ans: 3 },
+        { q: "6. लेंस की क्षमता (Power of Lens) का SI मात्रक क्या है?", options: ["मीटर", "डायोप्टर", "हर्ट्ज़", "न्यूटन"], ans: 1 },
+        { q: "7. मनुष्य के शरीर की सबसे बड़ी ग्रंथि कौन-सी है?", options: ["अग्न्याशय", "यकृत (Liver)", "पीयूष ग्रंथि", "थायरॉइड"], ans: 1 },
+        { q: "8. शुद्ध जल का pH मान कितना होता है?", options: ["5", "6", "7", "8"], ans: 2 },
+        { q: "9. मानव हृदय में कितने कक्ष (Chambers) होते हैं?", options: ["2", "3", "4", "5"], ans: 2 },
+        { q: "10. निकट दृष्टि दोष को ठीक करने के लिए किस लेंस का उपयोग होता है?", options: ["उत्तल लेंस", "अवतल लेंस", "बेलनाकार लेंस", "समतल लेंस"], ans: 1 },
+        { q: "11. वायुमंडलीय दाब मापने के लिए किस यंत्र का उपयोग किया जाता है?", options: ["थर्मामीटर", "बैरोमीटर", "हाइड्रोमीटर", "लैक्टोमीटर"], ans: 1 },
+        { q: "12. इंसुलिन की कमी से कौन-सा रोग होता है?", options: ["घेंघा", "मधुमेह (Diabetes)", "रतौंधी", "बेरी-बेरी"], ans: 1 },
+        { q: "13. एक अश्वशक्ति (1 Horsepower) कितने वाट के बराबर होती है?", options: ["746 वाट", "750 वाट", "500 वाट", "1000 वाट"], ans: 0 },
+        { q: "14. मानव शरीर की सबसे छोटी हड्डी 'स्टेपीज' कहाँ पाई जाती है?", options: ["नाक में", "कान में", "उंगली में", "रीढ़ में"], ans: 1 },
+        { q: "15. प्रकाश संश्लेषण के दौरान पौधे कौन-सी गैस छोड़ते हैं?", options: ["कार्बन डाइऑक्साइड", "ऑक्सीजन", "नाइट्रोजन", "हाइड्रोजन"], ans: 1 }
+      ]
+    },
+    'reasoning': {
+      title: '🧩 Reasoning Quiz',
+      questions: [
+        { q: "1. श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?", options: ["38", "40", "42", "44"], ans: 2 },
+        { q: "2. यदि CAT = 24 और DOG = 26 है, तो BAT का मान क्या होगा?", options: ["21", "22", "23", "24"], ans: 2 },
+        { q: "3. भारत : नई दिल्ली :: जापान : ?", options: ["बीजिंग", "टोक्यो", "सियोल", "बैंकॉक"], ans: 1 },
+        { q: "4. अक्षर श्रृंखला पूरी करें: AZ, BY, CX, DW, ?", options: ["EV", "EU", "FU", "VE"], ans: 0 },
+        { q: "5. राम उत्तर की ओर 5 किमी चलता है, फिर दाएं मुड़कर 3 किमी चलता है। अब वह किस दिशा में जा रहा है?", options: ["उत्तर", "दक्षिण", "पूर्व", "पश्चिम"], ans: 2 },
+        { q: "6. एक पंक्ति में मोहन बाएं से 10वें और दाएं से 15वें स्थान पर है। पंक्ति में कुल कितने छात्र हैं?", options: ["24", "25", "26", "23"], ans: 0 },
+        { q: "7. विषम संख्या चुनें: 27, 64, 125, 144", options: ["27", "64", "125", "144"], ans: 3 },
+        { q: "8. डॉक्टर : अस्पताल :: शिक्षक : ?", options: ["न्यायालय", "विद्यालय", "बैंक", "थाना"], ans: 1 },
+        { q: "9. श्रृंखला पूरी करें: 3, 8, 15, 24, 35, ?", options: ["46", "48", "50", "52"], ans: 1 },
+        { q: "10. असंगत शब्द चुनें: (A) तांबा (B) लोहा (C) चांदी (D) पीतल", options: ["तांबा", "लोहा", "चांदी", "पीतल"], ans: 3 },
+        { q: "11. श्रृंखला पूरी करें: Z, X, V, T, R, ?", options: ["O", "P", "Q", "S"], ans: 1 },
+        { q: "12. एक घड़ी में 4:30 बजे घंटे और मिनट की सुई के बीच कितने डिग्री का कोण बनेगा?", options: ["30°", "45°", "60°", "15°"], ans: 1 },
+        { q: "13. यदि '+' का अर्थ '×' है और '-' का अर्थ '÷' है, तो 12 - 4 + 3 का मान क्या होगा?", options: ["6", "9", "12", "15"], ans: 1 },
+        { q: "14. एक फोटो की ओर इशारा करते हुए राहुल ने कहा, 'वह मेरे पिता के इकलौते पुत्र का पुत्र है।' वह लड़का राहुल का कौन है?", options: ["भाई", "पुत्र", "भतीजा", "चाचा"], ans: 1 },
+        { q: "15. श्रृंखला पूरी करें: 1, 8, 27, 64, 125, ?", options: ["196", "216", "225", "256"], ans: 1 }
+      ]
+    },
+    'english': {
+      title: '📘 English Grammar & Vocabulary Quiz',
+      questions: [
+        { q: "1. Choose the correct synonym of 'ABANDON':", options: ["Keep", "Forsake", "Adopt", "Support"], ans: 1 },
+        { q: "2. Choose the correct antonym of 'ANCIENT':", options: ["Old", "Modern", "Historic", "Antique"], ans: 1 },
+        { q: "3. Fill in the blank: He is afraid ______ dogs.", options: ["from", "of", "with", "by"], ans: 1 },
+        { q: "4. Select the correctly spelt word:", options: ["Occurence", "Occurrence", "Ocurrence", "Occurrance"], ans: 1 },
+        { q: "5. Meaning of the idiom: 'A piece of cake'", options: ["Very difficult", "Very easy", "Very sweet", "Very costly"], ans: 1 },
+        { q: "6. One word substitution: 'A person who loves books'", options: ["Bibliophile", "Philatelist", "Optimist", "Pessimist"], ans: 0 },
+        { q: "7. Fill in the blank: She has been living here ______ 2018.", options: ["for", "since", "from", "in"], ans: 1 },
+        { q: "8. Choose the correct synonym of 'BRAVE':", options: ["Coward", "Courageous", "Timid", "Weak"], ans: 1 },
+        { q: "9. Choose the correct antonym of 'EXPAND':", options: ["Enlarge", "Contract", "Increase", "Spread"], ans: 1 },
+        { q: "10. Fill in the blank: The sun rises ______ the east.", options: ["at", "in", "on", "to"], ans: 1 },
+        { q: "11. Meaning of the idiom: 'Once in a blue moon'", options: ["Very frequently", "Very rarely", "Every night", "Never"], ans: 1 },
+        { q: "12. Select the correctly spelt word:", options: ["Tommorow", "Tomorrow", "Tomorow", "Tammorow"], ans: 1 },
+        { q: "13. One word substitution: 'One who knows everything'", options: ["Omnipresent", "Omniscient", "Omnipotent", "Optimist"], ans: 1 },
+        { q: "14. Fill in the blank: He is senior ______ me by two years.", options: ["than", "to", "from", "over"], ans: 1 },
+        { q: "15. Choose the correct passive voice: 'Ram writes a letter.'", options: ["A letter was written by Ram.", "A letter is written by Ram.", "A letter is being written by Ram.", "A letter has been written by Ram."], ans: 1 }
+      ]
+    },
+    'hindi': {
+      title: '📗 सामान्य हिंदी (Hindi) Quiz',
+      questions: [
+        { q: "1. 'कमल' का पर्यायवाची शब्द कौन-सा है?", options: ["जलज", "नीरद", "पयोधि", "वारिद"], ans: 0 },
+        { q: "2. 'अमृत' का विलोम शब्द क्या है?", options: ["सुधा", "विष", "पीयूष", "अमी"], ans: 1 },
+        { q: "3. 'जिसके समान कोई दूसरा न हो' — वाक्यांश के लिए एक शब्द है:", options: ["अनुपम", "अद्वितीय", "अतुलनीय", "अद्भुत"], ans: 1 },
+        { q: "4. 'आँख का तारा होना' मुहावरे का सही अर्थ क्या है?", options: ["बहुत प्यारा होना", "धोखा देना", "गुस्सा होना", "अंधा होना"], ans: 0 },
+        { q: "5. शुद्ध वर्तनी का चयन करें:", options: ["कवयित्री", "कवियित्री", "कवीयित्री", "कवयत्री"], ans: 0 },
+        { q: "6. 'विद्यालय' शब्द में कौन-सी संधि है?", options: ["गुण संधि", "दीर्घ स्वर संधि", "वृद्धि संधि", "यण संधि"], ans: 1 },
+        { q: "7. 'नीलकमल' में कौन-सा समास है?", options: ["द्वंद्व समास", "कर्मधारय समास", "तत्पुरुष समास", "अव्ययीभाव समास"], ans: 1 },
+        { q: "8. 'सूर्य' का पर्यायवाची शब्द नहीं है:", options: ["दिनकर", "दिवाकर", "भास्कर", "मयंक"], ans: 3 },
+        { q: "9. 'आकर्षण' का विलोम शब्द क्या होगा?", options: ["विकर्षण", "संकर्षण", "अपकर्षण", "प्रकर्षण"], ans: 0 },
+        { q: "10. 'ऊँट के मुँह में जीरा' लोकोक्ति का अर्थ है:", options: ["बहुत अधिक खाने वाले को बहुत कम देना", "जानवर को दवाई देना", "बड़े प्राणी को सांत्वना देना", "बहुत कम खाना"], ans: 0 },
+        { q: "11. 'जो सब कुछ जानता हो' — वाक्यांश के लिए एक शब्द है:", options: ["अल्पज्ञ", "सर्वज्ञ", "ज्ञानी", "विद्वान"], ans: 1 },
+        { q: "12. 'पुस्तक' कौन-सा संज्ञा शब्द है?", options: ["व्यक्तिवाचक", "जातिवाचक", "भाववाचक", "द्रव्यवाचक"], ans: 1 },
+        { q: "13. 'हाथ-पैर' में कौन-सा समास है?", options: ["द्विगु समास", "द्वंद्व समास", "बहुव्रीहि समास", "तत्पुरुष समास"], ans: 1 },
+        { q: "14. 'ईद का चाँद होना' मुहावरे का अर्थ है:", options: ["बहुत दिनों बाद दिखाई देना", "सुंदर होना", "त्योहार मनाना", "गायब हो जाना"], ans: 0 },
+        { q: "15. हिंदी वर्णमाला में कुल कितने स्वर माने जाते हैं?", options: ["10", "11", "12", "13"], ans: 1 }
+      ]
+    }
+  };
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const sub = urlParams.get('sub') || 'gk';
+  const currentQuiz = subjectData[sub] || subjectData['gk'];
+
+  document.getElementById('subjectTitle').innerText = currentQuiz.title;
+  const quizContainer = document.getElementById('quizContainer');
+  let userAnswers = {};
+  let quizSubmitted = false;
+
+  currentQuiz.questions.forEach((item, index) => {
+    let optionsHTML = '';
+    item.options.forEach((opt, optIdx) => {
+      optionsHTML += `
+        <label class="option-label">
+          <input type="radio" name="q${index}" value="${optIdx}" onchange="userAnswers[${index}] = ${optIdx}">
+          ${opt}
+        </label>`;
+    });
+
+    quizContainer.innerHTML += `
+      <div class="question">
+        <p><strong>${item.q}</strong></p>
+        ${optionsHTML}
+      </div>`;
+  });
+
+  let secondsLeft = 15 * 60;
+  const timerInterval = setInterval(() => {
+    if (quizSubmitted) return;
+    let mins = Math.floor(secondsLeft / 60);
+    let secs = secondsLeft % 60;
+    document.getElementById('timerDisplay').innerText = `⏱ समय: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      alert('समय समाप्त हो गया है! क्विज़ सबमिट हो रहा है।');
+      submitQuiz();
+    }
+    secondsLeft--;
+  }, 1000);
+
+  function submitQuiz() {
+    if (quizSubmitted) return;
+    quizSubmitted = true;
+    clearInterval(timerInterval);
+
+    const negMark = 0.25;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unattemptedCount = 0;
+    let reviewHTML = `<h3>📋 उत्तर कुंजी (Answer Key Review)</h3>`;
+
+    currentQuiz.questions.forEach((item, index) => {
+      const userAns = userAnswers[index];
+      let statusText = '';
+
+      if (userAns === undefined) {
+        unattemptedCount++;
+        statusText = `<span style="color: #6b7280; font-weight: bold;">⚪ प्रश्न छोड़ा गया | सही उत्तर: ${item.options[item.ans]}</span>`;
+      } else if (userAns === item.ans) {
+        correctCount++;
+        statusText = `<span class="correct-ans">✔ सही उत्तर (+1): ${item.options[item.ans]}</span>`;
+      } else {
+        wrongCount++;
+        statusText = `<span class="wrong-ans">✘ गलत (-0.25): आपका जवाब: ${item.options[userAns]} | सही उत्तर: ${item.options[item.ans]}</span>`;
+      }
+
+      reviewHTML += `
+        <div class="question">
+          <p style="margin-top:0;"><strong>${item.q}</strong></p>
+          <div>${statusText}</div>
+        </div>`;
+    });
+
+    const totalQ = currentQuiz.questions.length;
+    const deducted = wrongCount * negMark;
+    const finalScore = Math.max(0, (correctCount - deducted)).toFixed(2);
+    const attempted = correctCount + wrongCount;
+    const accuracy = attempted > 0 ? ((correctCount / attempted) * 100).toFixed(1) : '0.0';
+
+    quizContainer.innerHTML = reviewHTML;
+    document.getElementById('submitBtn').style.display = 'none';
+
+    const resultBox = document.getElementById('resultBox');
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `
+      <div style="text-align: center;">
+        <h2 style="margin: 0 0 8px 0; color: #1e3a8a;">🎉 क्विज़ पूरा हुआ! (Scorecard)</h2>
+        <div style="font-size: 24px; font-weight: bold; margin-bottom: 12px;">
+          अंतिम स्कोर: <span style="color: #2563eb;">${finalScore}</span> / ${totalQ}
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; font-size: 14px;">
+          <span style="background: #dcfce7; color: #166534; padding: 6px 12px; border-radius: 6px; font-weight: bold;">✔ सही: ${correctCount} (+${correctCount})</span>
+          <span style="background: #fee2e2; color: #991b1b; padding: 6px 12px; border-radius: 6px; font-weight: bold;">✘ गलत: ${wrongCount} (-${deducted.toFixed(2)})</span>
+          <span style="background: #f3f4f6; color: #374151; padding: 6px 12px; border-radius: 6px; font-weight: bold;">⚪ छोड़े गए: ${unattemptedCount}</span>
+          <span style="background: #dbeafe; color: #1e40af; padding: 6px 12px; border-radius: 6px; font-weight: bold;">🎯 सटीकता: ${accuracy}%</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+          <button onclick="location.reload()" style="background: #2563eb; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer;">
+            🔄 फिर से क्विज़ दें
+          </button>
+          <button onclick="window.location.href='index.html'" style="background: #10b981; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer;">
+            🏠 होमपेज पर जाएं
+          </button>
+        </div>
+      </div>
+    `;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
