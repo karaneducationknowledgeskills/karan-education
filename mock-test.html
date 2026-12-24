@@ -618,6 +618,7 @@ const currentTest = testData[exam] || testData['ssc-gd'];
     const langQs = [];
 
     currentTest.questions.forEach((item, index) => {
+      const qOnly = item.q.toLowerCase();
       const text = (item.q + ' ' + item.options.join(' ')).toLowerCase();
       const taggedItem = { ...item, originalIndex: index };
 
@@ -629,13 +630,21 @@ const currentTest = testData[exam] || testData['ssc-gd'];
         reasoningQs.push(taggedItem);
       } else if (item.subject === 'lang') {
         langQs.push(taggedItem);
-      } else if (/श्रृंखला|लुप्त|कोड|कूट|दर्पण|संबंध|रिश्ता|दिशा|वेन|कथन|निष्कर्ष|पासा|घड़ी|कैलेंडर|series|missing|code|mirror|blood|direction|venn|dice|analog/.test(text)) {
+      } 
+      // 1. रीजनिंग (Reasoning) के सभी पैटर्न
+      else if (/श्रृंखला|लुप्त|कोड|कूट|दर्पण|जल प्रतिबिंब|संबंध|रिश्ता|दिशा|वेन|कथन|निष्कर्ष|पासा|घड़ी|कैलेंडर|असंगत|विषम|समानता|सादृश्यता|क्रम|बैठक|पंक्ति|series|missing|code|coded|mirror|water image|blood|relation|direction|venn|dice|clock|calendar|odd one|analogy|syllogism|statement|conclusion|pattern|ranking|seating|arrange/.test(text)) {
         reasoningQs.push(taggedItem);
-      } else if (/प्रतिशत|लाभ|हानि|ब्याज|अनुपात|औसत|चाल|समय|कार्य|क्षेत्रफल|आयतन|त्रिज्या|समीकरण|मान क्या|x \+|sin|cos|tan|lcm|hcf|अंकित मूल्य|विक्रय मूल्य|क्रय मूल्य|चक्रवृद्धि|साधारण ब्याज|\d+\s*[\+\-\*\/\%]\s*\d+/.test(text)) {
+      } 
+      // 2. गणित (Maths) के सभी पैटर्न और संख्यात्मक सवाल
+      else if (/प्रतिशत|लाभ|हानि|ब्याज|अनुपात|समानुपात|औसत|चाल|दूरी|समय|कार्य|नल|टंकी|क्षेत्रफल|आयतन|परिमाप|त्रिज्या|व्यास|कोण|त्रिभुज|वृत्त|वर्ग|आयत|बेलन|शंकु|गोला|समीकरण|मान क्या|गुणनखंड|अभाज्य|भाज्य|शेषफल|इकाई अंक|वर्गमूल|घनमूल|प्रायिकता|माध्य|माध्यिका|बहुलक|sin|cos|tan|cot|sec|cosec|lcm|hcf|अंकित मूल्य|विक्रय मूल्य|क्रय मूल्य|बट्टा|छूट|चक्रवृद्धि|साधारण ब्याज|मिश्रधन|मूलधन|train|boat|stream|ratio|proportion|percentage|profit|loss|interest|average|speed|distance|area|volume|perimeter|radius|triangle|circle|algebra|equation|simplify|remainder|prime|fraction|decimal|x\s*[\+\-\*\/\=]|[\+\-\*\/\%]\s*\d+|\d+\s*[\+\-\*\/\%]/.test(text)) {
         mathQs.push(taggedItem);
-      } else if (/विलोम|पर्यायवाची|मुहावरा|लोकोक्ति|संधि|समास|वर्तनी|तत्सम|तद्भव|अलंकार|synonym|antonym|idiom|spelling|grammar|article|preposition|tense|voice|narration|one word|fill in the blank|select the correct/.test(text)) {
+      } 
+      // 3. अंग्रेजी / हिंदी (English / Hindi Grammar & Vocab) के सभी पैटर्न
+      else if (/विलोम|पर्यायवाची|मुहावरा|लोकोक्ति|संधि|समास|वर्तनी|तत्सम|तद्भव|अलंकार|रस|छंद|वाक्यांश|अनेक शब्दों|शुद्ध|अशुद्ध|रिक्त स्थान|गद्यांश|उपसर्ग|प्रत्यय|synonym|antonym|idiom|phrase|spelling|misspelt|correctly spelt|grammar|grammatical|error|article|preposition|tense|voice|passive|active|narration|indirect|direct|one word|substitution|fill in the blank|select the correct|most appropriate|meaning of|clozetest|passage/.test(text)) {
         langQs.push(taggedItem);
-      } else {
+      } 
+      // 4. बाकी सभी सामान्य ज्ञान (GK/GS) में
+      else {
         gkQs.push(taggedItem);
       }
     });
