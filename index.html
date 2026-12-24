@@ -39,18 +39,57 @@ footer{text-align:center;padding:25px;color:#65738a}
 
 <h2>📚 Choose Your Exam</h2>
 <div class="grid">
-<div class="tile">
-<h3>SSC EXAM</h3>
-<p>GD, MTS, CHSL, CGL</p>
-<button onclick="chooseExam('SSC')">Explore SSC</button>
-</div>
-<div class="tile">
-<h3>🚆 RAILWAY</h3>
-<p>Group D, NTPC, ALP</p>
-<button onclick="chooseExam('Railway')">Explore Railway</button>
-</div>
+  <div class="tile">
+    <h3>SSC EXAM</h3>
+    <p>GD, MTS, CHSL, CGL, Stenographer</p>
+    <button onclick="openModal('sscModal')">Explore SSC</button>
+  </div>
+  <div class="tile">
+    <h3>🚆 RAILWAY</h3>
+    <p>Group D, NTPC, ALP, Technician</p>
+    <button onclick="openModal('railwayModal')">Explore Railway</button>
+  </div>
 </div>
 
+<!-- SSC Exams Popup Modal -->
+<div id="sscModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
+  <div style="background:white; color:#111; padding:25px; border-radius:10px; width:90%; max-width:400px; text-align:center; position:relative;">
+    <span onclick="closeModal('sscModal')" style="position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer; font-weight:bold;">&times;</span>
+    <h3 style="margin-top:0;">SSC Exam Mock Tests</h3>
+    <p>अपनी परीक्षा चुनें:</p>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+      <a href="mock-test.html?exam=ssc-gd" style="padding:10px; background:#f3f4f6; text-decoration:none; color:#111; border-radius:5px; font-weight:bold;">👮 SSC GD Constable Mock Test</a>
+      <a href="mock-test.html?exam=ssc-mts" style="padding:10px; background:#f3f4f6; text-decoration:none; color:#111; border-radius:5px; font-weight:bold;">📝 SSC MTS & Havaldar Mock Test</a>
+      <a href="mock-test.html?exam=ssc-chsl" style="padding:10px; background:#f3f4f6; text-decoration:none; color:#111; border-radius:5px; font-weight:bold;">💻 SSC CHSL (10+2) Mock Test</a>
+      <a href="mock-test.html?exam=ssc-cgl" style="padding:10px; background:#f3f4f6; text-decoration:none; color:#111; border-radius:5px; font-weight:bold;">🎓 SSC CGL Mock Test</a>
+      <a href="mock-test.html?exam=ssc-steno" style="padding:10px; background:#f3f4f6; text-decoration:none; color:#111; border-radius:5px; font-weight:bold;">⌨️ SSC Stenographer Mock Test</a>
+    </div>
+  </div>
+</div>
+
+<!-- Railway Exams Popup Modal -->
+<div id="railwayModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
+  <div style="background:white; color:#111; padding:25px; border-radius:10px; width:90%; max-width:400px; text-align:center; position:relative;">
+    <span onclick="closeModal('railwayModal')" style="position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer; font-weight:bold;">&times;</span>
+    <h3 style="margin-top:0;">🚆 Railway Exam Mock Tests</h3>
+    <p>अपनी परीक्षा चुनें:</p>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+      <a href="mock-test.html?exam=rrb-group-d" style="padding:10px; background:#f3f4f6; text-decoration:none; color:#111; border-radius:5px; font-weight:bold;">🚂 Railway Group D Mock Test</a>
+      <a href="mock-test.html?exam=rrb-ntpc" style="padding:10px; background:#f3f4f6; text-decoration:none; color:#111; border-radius:5px; font-weight:bold;">🚆 Railway NTPC Mock Test</a>
+      <a href="mock-test.html?exam=rrb-alp" style="padding:10px; background:#f3f4f6; text-decoration:none; color:#111; border-radius:5px; font-weight:bold;">👨‍✈️ Railway ALP Mock Test</a>
+      <a href="mock-test.html?exam=rrb-technician" style="padding:10px; background:#f3f4f6; text-decoration:none; color:#111; border-radius:5px; font-weight:bold;">🔧 Railway Technician Mock Test</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+  }
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+</script>
 <h2>📖 All Subjects</h2>
 <div class="grid">
 <div class="tile">🧠 GK & Current Affairs</div>
