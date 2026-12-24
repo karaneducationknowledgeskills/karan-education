@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Test - KARAN EDUCATION</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+    .container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h2 { color: #1e3a8a; text-align: center; }
+    .question { margin-bottom: 20px; padding: 15px; background: #f9fafb; border-left: 4px solid #2563eb; border-radius: 5px; }
+    .options label { display: block; margin: 8px 0; cursor: pointer; }
+    button { background: #2563eb; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 5px; cursor: pointer; width: 100%; }
+    button:hover { background: #1d4ed8; }
+    #result { margin-top: 20px; font-size: 18px; font-weight: bold; text-align: center; color: green; }
+    .back-btn { display: inline-block; margin-bottom: 15px; text-decoration: none; color: #2563eb; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back-btn">← होमपेज पर वापस जाएं</a>
+  <h2 id="examTitle">Mock Test</h2>
+  <div id="quizContainer"></div>
+  <button onclick="submitTest()">Submit Test (परिणाम देखें)</button>
+  <div id="result"></div>
+</div>
+
+<script>
+  // URL से परीक्षा का नाम निकालना (जैसे ?exam=ssc-gd)
+  const urlParams = new URLSearchParams(window.location.search);
+  const exam = urlParams.get('exam') || 'ssc-gd';
+
+  // सभी परीक्षाओं के नाम और सवाल (यहाँ आप और सवाल जोड़ सकते हैं)
+  const testData = {
+    'ssc-gd': {
+      title: '👮 SSC GD Constable Mock Test',
+      questions: [
+        { q: '1. भारत का राष्ट्रीय पशु कौन सा है?', options: ['शेर', 'बाघ', 'हाथी', 'चीता'], ans: 1 },
+        { q: '2. 15 × 6 का मान क्या होगा?', options: ['80', '85', '90', '95'], ans: 2 }
+      ]
+    },
+    'ssc-mts': {
+      title: '📝 SSC MTS & Havaldar Mock Test',
+      questions: [
+        { q: '1. भारतीय संविधान कब लागू हुआ?', options: ['15 अगस्त 1947', '26 जनवरी 1950', '26 नवंबर 1949', '2 अक्टूबर 1950'], ans: 1 },
+        { q: '2. पानी का रासायनिक सूत्र क्या है?', options: ['CO2', 'H2O', 'O2', 'NaCl'], ans: 1 }
+      ]
+    },
+    'ssc-chsl': {
+      title: '💻 SSC CHSL (10+2) Mock Test',
+      questions: [
+        { q: '1. कंप्यूटर का मस्तिष्क किसे कहा जाता है?', options: ['RAM', 'CPU', 'Monitor', 'Mouse'], ans: 1 }
+      ]
+    },
+    'ssc-cgl': {
+      title: '🎓 SSC CGL Mock Test',
+      questions: [
+        { q: '1. भारत में पहली जनगणना किस वर्ष हुई थी?', options: ['1872', '1881', '1891', '1901'], ans: 0 }
+      ]
+    },
+    'ssc-steno': {
+      title: '⌨️ SSC Stenographer Mock Test',
+      questions: [
+        { q: '1. "वंदे मातरम्" के रचयिता कौन हैं?', options: ['रवींद्रनाथ टैगोर', 'बंकिमचंद्र चटर्जी', 'महात्मा गांधी', 'सुभाष चंद्र बोस'], ans: 1 }
+      ]
+    },
+    'rrb-group-d': {
+      title: '🚂 Railway Group D Mock Test',
+      questions: [
+        { q: '1. भारतीय रेलवे का राष्ट्रीयकरण कब हुआ?', options: ['1950', '1951', '1952', '1948'], ans: 1 }
+      ]
+    },
+    'rrb-ntpc': {
+      title: '🚆 Railway NTPC Mock Test',
+      questions: [
+        { q: '1. भारत में सबसे लंबी दूरी तय करने वाली ट्रेन कौन सी है?', options: ['राजधानी एक्सप्रेस', 'विवेक एक्सप्रेस', 'शताब्दी एक्सप्रेस', 'वंदे भारत'], ans: 1 }
+      ]
+    },
+    'rrb-alp': {
+      title: '👨‍✈️ Railway ALP Mock Test',
+      questions: [
+        { q: '1. विद्युत धारा (Electric Current) का SI मात्रक क्या है?', options: ['वोल्ट', 'ओम', 'एम्पियर', 'वाट'], ans: 2 }
+      ]
+    },
+    'rrb-technician': {
+      title: '🔧 Railway Technician Mock Test',
+      questions: [
+        { q: '1. कार्य (Work) का SI मात्रक क्या है?', options: ['न्यूटन', 'जूल', 'पास्कल', 'हर्ट्ज़'], ans: 1 }
+      ]
+    }
+  };
+
+  const currentTest = testData[exam] || testData['ssc-gd'];
+  document.getElementById('examTitle').innerText = currentTest.title;
+
+  const quizContainer = document.getElementById('quizContainer');
+  currentTest.questions.forEach((item, index) => {
+    let optionsHTML = '';
+    item.options.forEach((opt, i) => {
+      optionsHTML += `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+    });
+    quizContainer.innerHTML += `
+      <div class="question">
+        <p><strong>${item.q}</strong></p>
+        <div class="options">${optionsHTML}</div>
+      </div>`;
+  });
+
+  function submitTest() {
+    let score = 0;
+    currentTest.questions.forEach((item, index) => {
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+      if (selected && parseInt(selected.value) === item.ans) {
+        score++;
+      }
+    });
+    document.getElementById('result').innerText = `आपका स्कोर: ${score} / ${currentTest.questions.length}`;
+  }
+</script>
+
+</body>
+</html>
