@@ -1335,8 +1335,16 @@ const currentTest = testData[exam] || testData['ssc-gd'];
             <span style="background: #f3f4f6; color: #374151; padding: 6px 12px; border-radius: 6px; font-weight: bold;">⚪ छोड़े गए: ${unattemptedCount}</span>
             <span style="background: #dbeafe; color: #1e40af; padding: 6px 12px; border-radius: 6px; font-weight: bold;">🎯 सटीकता: ${accuracy}%</span>
           </div>
-          <div style="font-size: 13px; color: #4b5563;">
+          <div style="font-size: 13px; color: #4b5563; margin-bottom: 16px;">
             (नेगेटिव मार्किंग नियम: प्रत्येक गलत उत्तर पर ${negLabel} अंक काटे गए हैं)
+          </div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+            <button onclick="location.reload()" style="background: #2563eb; color: #ffffff; border: none; padding: 10px 20px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer;">
+              🔄 फिर से टेस्ट दें (Re-attempt)
+            </button>
+            <button onclick="window.location.href='index.html'" style="background: #10b981; color: #ffffff; border: none; padding: 10px 20px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer;">
+              🏠 होमपेज पर जाएं (Home)
+            </button>
           </div>
         </div>
       `;
