@@ -760,7 +760,7 @@ const currentTest = testData[exam] || testData['ssc-gd'];
       'भाग 1: सामान्य ज्ञान (GK / GS)',
       'भाग 2: गणित (Mathematics)',
       'भाग 3: रीजनिंग (Reasoning)',
-      langTitle
+   langTitle
     ];
     for (let i = 0; i < 4; i++) {
       let slice = currentTest.questions
@@ -773,6 +773,7 @@ const currentTest = testData[exam] || testData['ssc-gd'];
         });
       }
     }
+  }
    } else {
     // Railway के लिए सभी 100 प्रश्न एक ही सेक्शन में (90 मिनट)
     sections.push({
