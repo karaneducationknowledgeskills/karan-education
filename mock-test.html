@@ -1276,36 +1276,73 @@ const currentTest = testData[exam] || testData['ssc-gd'];
   }, 1000);
 
   function submitTest() {
-    if (testSubmitted) return;
-    testSubmitted = true;
-    clearInterval(timerInterval);
+      if (testSubmitted) return;
+      testSubmitted = true;
+      clearInterval(timerInterval);
 
-    let score = 0;
-    let reviewHTML = `<h3>📋 सभी प्रश्नों की उत्तर कुंजी (Answer Key)</h3>`;
+      // परीक्षा के अनुसार नेगेटिव मार्किंग तय करें (Railway = 1/3, SSC = 0.25)
+      const isRailway = exam.startsWith('rrb-');
+      const negMark = isRailway ? (1 / 3) : 0.25;
+      const negLabel = isRailway ? '1/3 (0.33)' : '0.25';
 
-    currentTest.questions.forEach((item, index) => {
-      const userAns = userAnswers[index];
-      const isCorrect = userAns === item.ans;
-      if (isCorrect) score++;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unattemptedCount = 0;
+      let reviewHTML = `<h3>📋 सभी प्रश्नों की उत्तर कुंजी (Answer Key Review)</h3>`;
 
-      const statusText = isCorrect
-        ? `<span class="correct-ans">✔ सही उत्तर (${item.options[item.ans]})</span>`
-        : `<span class="wrong-ans">✘ गलत! आपका जवाब: ${userAns !== undefined ? item.options[userAns] : 'नहीं दिया'} | सही जवाब: ${item.options[item.ans]}</span>`;
+      currentTest.questions.forEach((item, index) => {
+        const userAns = userAnswers[index];
+        let statusText = '';
 
-      reviewHTML += `
-        <div class="question">
-          <p style="margin-top:0;"><strong>${item.q}</strong></p>
-          <div class="feedback">${statusText}</div>
-        </div>`;
-    });
+        if (userAns === undefined) {
+          unattemptedCount++;
+          statusText = `<span style="color: #6b7280; font-weight: bold;">⚪ प्रश्न छोड़ा गया (Skipped) | सही उत्तर: ${item.options[item.ans]}</span>`;
+        } else if (userAns === item.ans) {
+          correctCount++;
+          statusText = `<span class="correct-ans">✔ सही उत्तर (+1): ${item.options[item.ans]}</span>`;
+        } else {
+          wrongCount++;
+          statusText = `<span class="wrong-ans">✘ गलत (-${negLabel}): आपका जवाब: ${item.options[userAns]} | सही उत्तर: ${item.options[item.ans]}</span>`;
+        }
 
-    quizContainer.innerHTML = reviewHTML;
-    submitBtn.style.display = 'none';
-    const resultBox = document.getElementById('resultBox');
-    resultBox.style.display = 'block';
-    resultBox.innerHTML = `🎉 टेस्ट पूरा हुआ! <br> आपका कुल स्कोर: ${score} / ${currentTest.questions.length}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+        reviewHTML += `
+          <div class="question">
+            <p style="margin-top:0;"><strong>${item.q}</strong></p>
+            <div class="feedback">${statusText}</div>
+          </div>`;
+      });
+
+      const totalQ = currentTest.questions.length;
+      const deductedMarks = wrongCount * negMark;
+      const finalScore = Math.max(0, (correctCount - deductedMarks)).toFixed(2);
+      const attempted = correctCount + wrongCount;
+      const accuracy = attempted > 0 ? ((correctCount / attempted) * 100).toFixed(1) : '0.0';
+
+      quizContainer.innerHTML = reviewHTML;
+      submitBtn.style.display = 'none';
+
+      const resultBox = document.getElementById('resultBox');
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <div style="text-align: center; padding: 10px;">
+          <h2 style="margin: 0 0 8px 0; color: #1e3a8a;">🎉 टेस्ट पूरा हुआ! (Result Scorecard)</h2>
+          <div style="font-size: 26px; font-weight: bold; color: #111827; margin-bottom: 12px;">
+            अंतिम स्कोर: <span style="color: #2563eb;">${finalScore}</span> / ${totalQ}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 12px; font-size: 15px;">
+            <span style="background: #dcfce7; color: #166534; padding: 6px 12px; border-radius: 6px; font-weight: bold;">✔ सही: ${correctCount} (+${correctCount})</span>
+            <span style="background: #fee2e2; color: #991b1b; padding: 6px 12px; border-radius: 6px; font-weight: bold;">✘ गलत: ${wrongCount} (-${deductedMarks.toFixed(2)})</span>
+            <span style="background: #f3f4f6; color: #374151; padding: 6px 12px; border-radius: 6px; font-weight: bold;">⚪ छोड़े गए: ${unattemptedCount}</span>
+            <span style="background: #dbeafe; color: #1e40af; padding: 6px 12px; border-radius: 6px; font-weight: bold;">🎯 सटीकता: ${accuracy}%</span>
+          </div>
+          <div style="font-size: 13px; color: #4b5563;">
+            (नेगेटिव मार्किंग नियम: प्रत्येक गलत उत्तर पर ${negLabel} अंक काटे गए हैं)
+          </div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  
 </script>
   
 
