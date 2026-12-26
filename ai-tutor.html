@@ -13,22 +13,26 @@
     .msg { margin-bottom: 12px; padding: 10px 14px; border-radius: 8px; line-height: 1.5; white-space: pre-wrap; }
     .user-msg { background: #1a73e8; color: white; text-align: right; margin-left: 20%; }
     .ai-msg { background: #e8f0fe; color: #222; margin-right: 15%; }
-    .input-area { display: flex; gap: 10px; }
+    .input-area { display: flex; gap: 8px; }
     input { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
-    button { padding: 12px 20px; background: #1a73e8; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    button { padding: 12px 18px; background: #1a73e8; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
     button:hover { background: #1557b0; }
+    .mic-btn { background: #34a853; font-size: 18px; padding: 12px 15px; }
+    .mic-btn.listening { background: #ea4335; animation: pulse 1s infinite; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
     .back-link { display: block; text-align: center; margin-top: 15px; color: #1a73e8; text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>🤖 Karan Education AI Tutor</h1>
-    <p class="subtitle">पढ़ाई से जुड़ा कोई भी सवाल पूछें, AI तुरंत जवाब देगा!</p>
+    <p class="subtitle">पढ़ाई से जुड़ा कोई भी सवाल लिखें या माइक दबाकर बोलें!</p>
     <div class="chat-box" id="chatBox">
       <div class="msg ai-msg">नमस्ते! मैं Karan Education का AI टीचर हूँ। आज आप किस विषय या सवाल के बारे में जानना चाहते हैं?</div>
     </div>
     <div class="input-area">
-      <input type="text" id="userInput" placeholder="यहाँ अपना सवाल लिखें..." onkeypress="if(event.key==='Enter') askAI()">
+      <input type="text" id="userInput" placeholder="यहाँ लिखें या 🎤 दबाकर बोलें..." onkeypress="if(event.key==='Enter') askAI()">
+      <button class="mic-btn" id="micBtn" onclick="startVoice()" title="बोलकर पूछें">🎤</button>
       <button onclick="askAI()">पूछें</button>
     </div>
     <a href="index.html" class="back-link">← मुख्य पेज (Home) पर वापस जाएं</a>
@@ -36,6 +40,43 @@
 
   <script>
     const WORKER_URL = "https://" + "silent-pond-201d.karaneducation59.workers.dev";
+
+    function startVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("आपका ब्राउज़र वॉयस टाइपिंग सपोर्ट नहीं करता। कृपया Google Chrome का उपयोग करें।");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "hi-IN";
+      recognition.interimResults = false;
+
+      const micBtn = document.getElementById("micBtn");
+      const input = document.getElementById("userInput");
+
+      recognition.onstart = function() {
+        micBtn.classList.add("listening");
+        input.placeholder = "सुन रहा हूँ... अब बोलिए 🎙️";
+      };
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        input.value = transcript;
+        askAI();
+      };
+
+      recognition.onerror = function() {
+        alert("आवाज़ साफ़ सुनाई नहीं दी, कृपया दोबारा 🎤 दबाकर बोलें।");
+      };
+
+      recognition.onend = function() {
+        micBtn.classList.remove("listening");
+        input.placeholder = "यहाँ लिखें या 🎤 दबाकर बोलें...";
+      };
+
+      recognition.start();
+    }
 
     async function askAI() {
       const input = document.getElementById("userInput");
