@@ -3,174 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bihar Police Constable Mock Test 2026 - Karan Education</title>
+    <title>Bihar Police Constable Full 100 Questions Mock Test 2026 - Karan Education</title>
     <!-- Google AdSense Code -->
     <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; }
         header { background-color: #003366; color: white; padding: 15px 20px; text-align: center; }
-        header h1 { margin: 0; font-size: 24px; }
+        header h1 { margin: 0; font-size: 22px; }
         .nav-bar { background-color: #002244; padding: 10px; text-align: center; }
         .nav-bar a { color: white; text-decoration: none; margin: 0 10px; font-weight: bold; font-size: 14px; }
-        .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .info-box { background-color: #eef5ff; padding: 15px; border-left: 4px solid #003366; margin-bottom: 20px; line-height: 1.6; }
+        .timer-bar { position: sticky; top: 0; background-color: #d9534f; color: white; padding: 10px; text-align: center; font-size: 18px; font-weight: bold; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .container { max-width: 850px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .exam-details { background-color: #eef5ff; padding: 15px; border-left: 5px solid #003366; margin-bottom: 20px; border-radius: 4px; }
+        .exam-details h2 { margin-top: 0; color: #003366; font-size: 20px; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; font-size: 14px; }
+        .detail-item { background: white; padding: 10px; border-radius: 5px; border: 1px solid #cce0ff; }
         .question { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
-        .question h3 { font-size: 18px; margin-bottom: 10px; color: #003366; }
-        .options label { display: block; margin: 8px 0; cursor: pointer; padding: 8px; background: #f9f9f9; border-radius: 4px; border: 1px solid #e0e0e0; }
+        .question h3 { font-size: 17px; margin-bottom: 10px; color: #003366; }
+        .options label { display: block; margin: 6px 0; cursor: pointer; padding: 8px; background: #f9f9f9; border-radius: 4px; border: 1px solid #e0e0e0; }
         .options label:hover { background: #e9ecef; }
-        .btn { background-color: #28a745; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; display: block; width: 100%; margin-top: 20px; }
+        .btn { background-color: #28a745; color: white; border: none; padding: 15px; font-size: 18px; border-radius: 5px; cursor: pointer; display: block; width: 100%; margin-top: 20px; font-weight: bold; }
         .btn:hover { background-color: #218838; }
-        #result { margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; font-size: 18px; font-weight: bold; display: none; text-align: center; }
-        .explanation { display: none; margin-top: 10px; padding: 10px; background-color: #fff3cd; border-left: 4px solid #ffc107; font-size: 14px; }
+        #result { margin-top: 20px; padding: 20px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; font-size: 18px; display: none; text-align: center; }
+        .explanation { display: none; margin-top: 10px; padding: 8px; background-color: #fff3cd; border-left: 4px solid #ffc107; font-size: 14px; }
         footer { text-align: center; padding: 15px; background: #003366; color: white; margin-top: 30px; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>Karan Education - Bihar Police Mock Test</h1>
+    <h1>Karan Education - Bihar Police Constable Full Mock Test (100 Marks)</h1>
 </header>
 
 <div class="nav-bar">
     <a href="index.html">Home</a>
     <a href="up-police.html">UP Police</a>
     <a href="mp-police.html">MP Police</a>
-    <a href="maharashtra-police.html">Maharashtra Police</a>
+    <a href="maharashtra-police.html">Maharashtra</a>
     <a href="delhi-police.html">Delhi Police</a>
-    <a href="rajasthan-police.html">Rajasthan Police</a>
+    <a href="rajasthan-police.html">Rajasthan</a>
     <a href="bihar-police.html">Bihar Police</a>
+    <a href="cg-police.html">CG Police</a>
+</div>
+
+<div class="timer-bar">
+    ⏳ शेष समय (Exam Time): <span id="timer">120:00</span> | कुल प्रश्न: 100 | नेगेटिव मार्किंग: नहीं
 </div>
 
 <div class="container">
-    <div class="info-box">
-        <h2>बिहार पुलिस कांस्टेबल मॉक टेस्ट (CSBC Bihar Police Practice Set)</h2>
-        <p>केंद्रीय चयन पर्षद (सिपाही भर्ती - CSBC) द्वारा आयोजित बिहार पुलिस कांस्टेबल परीक्षा की तैयारी के लिए यह विशेष मॉक टेस्ट तैयार किया गया है। इसमें बिहार सामान्य ज्ञान (Bihar GK), इतिहास, सामान्य विज्ञान, और हिंदी के महत्वपूर्ण प्रश्न शामिल हैं। सभी प्रश्नों को हल करें और नीचे सबमिट बटन दबाकर अपना स्कोर व सही उत्तरों की व्याख्या देखें।</p>
+    <div class="exam-details">
+        <h2>बिहार पुलिस कांस्टेबल भर्ती परीक्षा 2026 - संपूर्ण 100 प्रश्नों का मॉक टेस्ट</h2>
+        <p>केंद्रीय चयन पर्षद (सिपाही भर्ती - CSBC) द्वारा आयोजित बिहार पुलिस कांस्टेबल परीक्षा के नवीनतम पैटर्न पर आधारित 100 प्रश्नों का पूर्ण मॉक टेस्ट:</p>
+        <div class="details-grid">
+            <div class="detail-item"><strong>📌 पद (Posts):</strong> सिपाही (Constable)</div>
+            <div class="detail-item"><strong>📝 कुल प्रश्न:</strong> 100 प्रश्न (100 अंक)</div>
+            <div class="detail-item"><strong>⏱️ कुल समय:</strong> 120 मिनट (2 घंटे)</div>
+            <div class="detail-item"><strong>❌ नेगेटिव मार्किंग:</strong> नहीं (0 अंक कटौती)</div>
+            <div class="detail-item"><strong>✅ सही उत्तर:</strong> +1 अंक प्रति प्रश्न</div>
+            <div class="detail-item"><strong>📚 विषय:</strong> GK/GS, बिहार GK, विज्ञान, हिंदी, गणित</div>
+        </div>
     </div>
 
-    <form id="quizForm">
-        <!-- Question 1 -->
-        <div class="question">
-            <h3>1. 'बिहार का शोक' किस नदी को कहा जाता है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q1" value="a"> गंगा</label>
-                <label><input type="radio" name="q1" value="b"> सोन</label>
-                <label><input type="radio" name="q1" value="c"> कोसी</label>
-                <label><input type="radio" name="q1" value="d"> गंडक</label>
-            </div>
-            <div class="explanation" id="exp1"><strong>सही उत्तर:</strong> कोसी नदी। अपना मार्ग बार-बार बदलने और बाढ़ लाने के कारण इसे बिहार का शोक कहा जाता है।</div>
-        </div>
-
-        <!-- Question 2 -->
-        <div class="question">
-            <h3>2. प्राचीन 'नालंदा विश्वविद्यालय' की स्थापना किस शासक ने की थी?</h3>
-            <div class="options">
-                <label><input type="radio" name="q2" value="a"> समुद्रगुप्त</label>
-                <label><input type="radio" name="q2" value="b"> कुमारगुप्त प्रथम</label>
-                <label><input type="radio" name="q2" value="c"> चंद्रगुप्त द्वितीय</label>
-                <label><input type="radio" name="q2" value="d"> धर्मपाल</label>
-            </div>
-            <div class="explanation" id="exp2"><strong>सही उत्तर:</strong> कुमारगुप्त प्रथम (गुप्त वंश के शासक)।</div>
-        </div>
-
-        <!-- Question 3 -->
-        <div class="question">
-            <h3>3. बिहार में 1857 की क्रांति का नेतृत्व किसने किया था?</h3>
-            <div class="options">
-                <label><input type="radio" name="q3" value="a"> तात्या टोपे</label>
-                <label><input type="radio" name="q3" value="b"> बाबू वीर कुँवर सिंह</label>
-                <label><input type="radio" name="q3" value="c"> नाना साहेब</label>
-                <label><input type="radio" name="q3" value="d"> मंगल पांडे</label>
-            </div>
-            <div class="explanation" id="exp3"><strong>सही उत्तर:</strong> बाबू वीर कुँवर सिंह (जगदीशपुर, आरा से नेतृत्व किया था)।</div>
-        </div>
-
-        <!-- Question 4 -->
-        <div class="question">
-            <h3>4. गौतम बुद्ध को ज्ञान की प्राप्ति बिहार में किस स्थान पर हुई थी?</h3>
-            <div class="options">
-                <label><input type="radio" name="q4" value="a"> राजगीर</label>
-                <label><input type="radio" name="q4" value="b"> वैशाली</label>
-                <label><input type="radio" name="q4" value="c"> बोधगया</label>
-                <label><input type="radio" name="q4" value="d"> पाटलिपुत्र</label>
-            </div>
-            <div class="explanation" id="exp4"><strong>सही उत्तर:</strong> बोधगया (निरंजना/फल्गु नदी के तट पर पीपल वृक्ष के नीचे)।</div>
-        </div>
-
-        <!-- Question 5 -->
-        <div class="question">
-            <h3>5. बिहार दिवस प्रतिवर्ष कब मनाया जाता है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q5" value="a"> 22 मार्च</label>
-                <label><input type="radio" name="q5" value="b"> 15 नवंबर</label>
-                <label><input type="radio" name="q5" value="c"> 1 अप्रैल</label>
-                <label><input type="radio" name="q5" value="d"> 2 अक्टूबर</label>
-            </div>
-            <div class="explanation" id="exp5"><strong>सही उत्तर:</strong> 22 मार्च (22 मार्च 1912 को बंगाल से अलग होकर बिहार प्रांत का गठन हुआ था)।</div>
-        </div>
-
-        <!-- Question 6 -->
-        <div class="question">
-            <h3>6. महात्मा गांधी ने भारत में अपना पहला सत्याग्रह (चंपारण सत्याग्रह) किस वर्ष शुरू किया था?</h3>
-            <div class="options">
-                <label><input type="radio" name="q6" value="a"> 1915</label>
-                <label><input type="radio" name="q6" value="b"> 1917</label>
-                <label><input type="radio" name="q6" value="c"> 1920</label>
-                <label><input type="radio" name="q6" value="d"> 1930</label>
-            </div>
-            <div class="explanation" id="exp6"><strong>सही उत्तर:</strong> 1917 (राजकुमार शुक्ल के निमंत्रण पर चंपारण, बिहार आए थे)।</div>
-        </div>
-
-        <!-- Question 7 -->
-        <div class="question">
-            <h3>7. बिहार का एकमात्र राष्ट्रीय उद्यान 'वाल्मीकि राष्ट्रीय उद्यान' किस जिले में स्थित है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q7" value="a"> पूर्वी चंपारण</label>
-                <label><input type="radio" name="q7" value="b"> पश्चिमी चंपारण</label>
-                <label><input type="radio" name="q7" value="c"> गया</label>
-                <label><input type="radio" name="q7" value="d"> भागलपुर</label>
-            </div>
-            <div class="explanation" id="exp7"><strong>सही उत्तर:</strong> पश्चिमी चंपारण।</div>
-        </div>
-
-        <!-- Question 8 -->
-        <div class="question">
-            <h3>8. 'कनक कनक ते सौ गुनी, मादकता अधिकाय' में कौन सा अलंकार है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q8" value="a"> अनुप्रास अलंकार</label>
-                <label><input type="radio" name="q8" value="b"> यमक अलंकार</label>
-                <label><input type="radio" name="q8" value="c"> श्लेष अलंकार</label>
-                <label><input type="radio" name="q8" value="d"> उपमा अलंकार</label>
-            </div>
-            <div class="explanation" id="exp8"><strong>सही उत्तर:</strong> यमक अलंकार। (यहाँ एक 'कनक' का अर्थ सोना और दूसरे का अर्थ धतूरा है।)</div>
-        </div>
-
-        <!-- Question 9 -->
-        <div class="question">
-            <h3>9. विद्युत धारा (Electric Current) का SI मात्रक क्या है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q9" value="a"> वोल्ट (Volt)</label>
-                <label><input type="radio" name="q9" value="b"> एम्पियर (Ampere)</label>
-                <label><input type="radio" name="q9" value="c"> ओम (Ohm)</label>
-                <label><input type="radio" name="q9" value="d"> वाट (Watt)</label>
-            </div>
-            <div class="explanation" id="exp9"><strong>सही उत्तर:</strong> एम्पियर (Ampere)।</div>
-        </div>
-
-        <!-- Question 10 -->
-        <div class="question">
-            <h3>10. भारत के प्रथम राष्ट्रपति डॉ. राजेंद्र प्रसाद का जन्म बिहार के किस जिले में हुआ था?</h3>
-            <div class="options">
-                <label><input type="radio" name="q10" value="a"> पटना</label>
-                <label><input type="radio" name="q10" value="b"> सीवान (जीरादेई)</label>
-                <label><input type="radio" name="q10" value="c"> नालंदा</label>
-                <label><input type="radio" name="q10" value="d"> मुजफ्फरपुर</label>
-            </div>
-            <div class="explanation" id="exp10"><strong>सही उत्तर:</strong> सीवान जिले के जीरादेई गांव में।</div>
-        </div>
-
-        <button type="button" class="btn" onclick="checkQuiz()">सबमिट करें और रिजल्ट देखें (Submit Test)</button>
-    </form>
-
+    <div id="quizContainer"></div>
+    <button type="button" class="btn" onclick="submitTest()">टेस्ट सबमिट करें और स्कोर देखें (Submit 100 Marks Test)</button>
     <div id="result"></div>
 </div>
 
@@ -179,29 +74,169 @@
 </footer>
 
 <script>
-    function checkQuiz() {
-        const answers = {
-            q1: 'c', q2: 'b', q3: 'b', q4: 'c', q5: 'a',
-            q6: 'b', q7: 'b', q8: 'b', q9: 'b', q10: 'b'
-        };
-        let score = 0;
-        let total = 10;
+const questions = [
+    { q: "1. 'बिहार का शोक' किस नदी को कहा जाता है?", o: ["गंगा", "सोन", "कोसी", "गंडक"], a: 2, e: "कोसी नदी (मार्ग बदलने और बाढ़ के कारण)" },
+    { q: "2. प्राचीन 'नालंदा विश्वविद्यालय' की स्थापना किस शासक ने की थी?", o: ["समुद्रगुप्त", "कुमारगुप्त प्रथम", "चंद्रगुप्त द्वितीय", "धर्मपाल"], a: 1, e: "कुमारगुप्त प्रथम (गुप्त वंश)" },
+    { q: "3. बिहार में 1857 की क्रांति का नेतृत्व किसने किया था?", o: ["तात्या टोपे", "बाबू वीर कुँवर सिंह", "नाना साहेब", "मंगल पांडे"], a: 1, e: "बाबू वीर कुँवर सिंह (जगदीशपुर, आरा)" },
+    { q: "4. गौतम बुद्ध को ज्ञान की प्राप्ति बिहार में किस स्थान पर हुई थी?", o: ["राजगीर", "वैशाली", "बोधगया", "पाटलिपुत्र"], a: 2, e: "बोधगया (फल्गु नदी के तट पर पीपल वृक्ष के नीचे)" },
+    { q: "5. बिहार दिवस प्रतिवर्ष कब मनाया जाता है?", o: ["22 मार्च", "15 नवंबर", "1 अप्रैल", "2 अक्टूबर"], a: 0, e: "22 मार्च (1912 में बंगाल से अलग हुआ था)" },
+    { q: "6. महात्मा गांधी ने भारत में अपना पहला सत्याग्रह (चंपारण सत्याग्रह) किस वर्ष शुरू किया था?", o: ["1915", "1917", "1920", "1930"], a: 1, e: "1917 (चंपारण, बिहार)" },
+    { q: "7. बिहार का एकमात्र राष्ट्रीय उद्यान 'वाल्मीकि राष्ट्रीय उद्यान' किस जिले में स्थित है?", o: ["पूर्वी चंपारण", "पश्चिमी चंपारण", "गया", "भागलपुर"], a: 1, e: "पश्चिमी चंपारण" },
+    { q: "8. 'कनक कनक ते सौ गुनी, मादकता अधिकाय' में कौन सा अलंकार है?", o: ["अनुप्रास अलंकार", "यमक अलंकार", "श्लेष अलंकार", "उपमा अलंकार"], a: 1, e: "यमक अलंकार" },
+    { q: "9. विद्युत धारा (Electric Current) का SI मात्रक क्या है?", o: ["वोल्ट", "एम्पियर (Ampere)", "ओम", "वाट"], a: 1, e: "एम्पियर (Ampere)" },
+    { q: "10. भारत के प्रथम राष्ट्रपति डॉ. राजेंद्र प्रसाद का जन्म बिहार के किस जिले में हुआ था?", o: ["पटना", "सीवान (जीरादेई)", "नालंदा", "मुजफ्फरपुर"], a: 1, e: "सीवान जिले के जीरादेई गांव में" },
+    { q: "11. बिहार का राजकीय वृक्ष कौन सा है?", o: ["बरगद", "पीपल", "आम", "अशोक"], a: 1, e: "पीपल" },
+    { q: "12. पाटलिपुत्र (पटना) शहर की स्थापना किस शासक ने की थी?", o: ["अजातशत्रु", "उदायिन", "बिंबिसार", "अशोक"], a: 1, e: "उदायिन (हर्यक वंश)" },
+    { q: "13. सिखों के दसवें गुरु 'गुरु गोविंद सिंह जी' का जन्म कहां हुआ था?", o: ["अमृतसर", "पटना साहिब (बिहार)", "आनंदपुर साहिब", "नांदेड़"], a: 1, e: "पटना साहिब (1666 ई.)" },
+    { q: "14. 'शेरशाह सूरी का मकबरा' बिहार के किस शहर में स्थित है?", o: ["पटना", "सासाराम (रोहतास)", "गया", "मुंगेर"], a: 1, e: "सासाराम (रोहतास जिला)" },
+    { q: "15. बिहार में कुल कितने जिले (Districts) हैं?", o: ["36", "38", "40", "35"], a: 1, e: "38 जिले (नवीनतम जिला अरवल है)" },
+    { q: "16. 'सोनपुर मेला' (एशिया का सबसे बड़ा पशु मेला) किस नदी के संगम पर लगता है?", o: ["गंगा और कोसी", "गंगा और गंडक", "गंगा और सोन", "कोसी और बागमती"], a: 1, e: "गंगा और गंडक नदी के संगम पर (सारण जिला)" },
+    { q: "17. सम्राट अशोक के शिलालेखों को पढ़ने वाला प्रथम अंग्रेज कौन था?", o: ["जेम्स प्रिंसेप", "अलेक्जेंडर कनिंघम", "विलियम जोन्स", "जॉन मार्शल"], a: 0, e: "जेम्स प्रिंसेप (1837 ई.)" },
+    { q: "18. 'जयप्रकाश नारायण' को किस उपाधि से जाना जाता है?", o: ["लोकमान्य", "लोकनायक", "देशबंधु", "जननायक"], a: 1, e: "लोकनायक (और कर्पूरी ठाकुर को जननायक कहा जाता है)" },
+    { q: "19. 'विक्रमशिला विश्वविद्यालय' की स्थापना किस पाल शासक ने की थी?", o: ["गोपाल", "धर्मपाल", "देवपाल", "महिपाल"], a: 1, e: "धर्मपाल (भागलपुर जिला)" },
+    { q: "20. बिहार की प्रमुख चित्रकला शैली कौन सी है?", o: ["वर्ली चित्रकला", "मधुबनी (मिथिला) पेंटिंग", "पटचित्र", "कलमकारी"], a: 1, e: "मधुबनी (मिथिला) पेंटिंग" },
+    { q: "21. 'नौ दो ग्यारह होना' मुहावरे का सही अर्थ क्या है?", o: ["गिनती करना", "भाग जाना", "इकट्ठा होना", "धोखा देना"], a: 1, e: "भाग जाना" },
+    { q: "22. 'कमल' का पर्यायवाची शब्द निम्नलिखित में से कौन सा नहीं है?", o: ["पंकज", "नीरज", "जलद", "सरोज"], a: 2, e: "जलद (जलद 'बादल' का पर्यायवाची है)" },
+    { q: "23. 'विद्यालय' का सही संधि-विच्छेद क्या है?", o: ["विद्या + आलय", "विद्य + आलय", "विद्या + लय", "विद् + आलय"], a: 0, e: "विद्या + आलय (दीर्घ स्वर संधि)" },
+    { q: "24. जो सब कुछ जानता हो, उसके लिए एक शब्द क्या होगा?", o: ["अल्पज्ञ", "सर्वज्ञ", "अज्ञ", "विशेषज्ञ"], a: 1, e: "सर्वज्ञ" },
+    { q: "25. 'रात-दिन' में कौन सा समास है?", o: ["तत्पुरुष समास", "द्वंद्व समास", "कर्मधारय समास", "अव्ययीभाव समास"], a: 1, e: "द्वंद्व समास" },
+    { q: "26. Choose the correct synonym of 'HAPPY':", o: ["Sad", "Joyful", "Angry", "Tired"], a: 1, e: "Joyful" },
+    { q: "27. Fill in the blank: He is _____ honest man.", o: ["a", "an", "the", "no article"], a: 1, e: "an ('honest' में 'h' साइलेंट है, स्वर ध्वनि निकलती है)" },
+    { q: "28. Choose the correct spelling:", o: ["Enviroment", "Environment", "Envirnment", "Enviromant"], a: 1, e: "Environment" },
+    { q: "29. Antonym of 'ANCIENT' is:", o: ["Old", "Modern", "Past", "Historic"], a: 1, e: "Modern" },
+    { q: "30. One who cannot read or write is called:", o: ["Illiterate", "Literate", "Scholar", "Blind"], a: 0, e: "Illiterate" },
+    { q: "31. कोशिका की खोज किस वैज्ञानिक ने की थी?", o: ["रॉबर्ट ब्राउन", "रॉबर्ट हुक", "लुई पाश्चर", "डार्विन"], a: 1, e: "रॉबर्ट हुक (1665 ई. में)" },
+    { q: "32. मानव शरीर की सबसे छोटी ग्रंथि कौन सी है?", o: ["यकृत", "पीयूष ग्रंथि (Pituitary Gland)", "थायरॉइड", "अग्न्याशय"], a: 1, e: "पीयूष ग्रंथि (मास्टर ग्रंथि)" },
+    { q: "33. पौधों की पत्तियों का हरा रंग किसके कारण होता है?", o: ["हीमोग्लोबिन", "क्लोरोफिल (पर्णहरित)", "कैरोटीन", "जैंथोफिल"], a: 1, e: "क्लोरोफिल (मैग्नीशियम तत्व पाया जाता है)" },
+    { q: "34. सूर्य से पृथ्वी तक ऊष्मा किस विधि द्वारा पहुँचती है?", o: ["चालन", "संवहन", "विकिरण (Radiation)", "परावर्तन"], a: 2, e: "विकिरण (Radiation)" },
+    { q: "35. शुद्ध जल का pH मान कितना होता है?", o: ["5", "7", "9", "0"], a: 1, e: "7 (उदासीन)" },
+    { q: "36. लेंस की क्षमता (Power of Lens) का SI मात्रक क्या है?", o: ["मीटर", "डायोप्टर (Dioptre)", "वाट", "हर्ट्ज़"], a: 1, e: "डायोप्टर (D)" },
+    { q: "37. कौन सा रक्त समूह 'सर्वदाता' (Universal Donor) कहलाता है?", o: ["A", "B", "AB", "O- (O Negative)"], a: 3, e: "O रक्त समूह (और AB सर्वग्राही होता है)" },
+    { q: "38. खाने का सोडा (Baking Soda) का रासायनिक नाम क्या है?", o: ["सोडियम कार्बोनेट", "सोडियम बाइकार्बोनेट (NaHCO3)", "सोडियम क्लोराइड", "कैल्शियम कार्बोनेट"], a: 1, e: "सोडियम बाइकार्बोनेट (NaHCO3)" },
+    { q: "39. पृथ्वी के पलायन वेग (Escape Velocity) का मान कितना होता है?", o: ["9.8 किमी/से", "11.2 किमी/से", "7.9 किमी/से", "15.0 किमी/से"], a: 1, e: "11.2 किमी/सेकंड" },
+    { q: "40. किस रोग को 'काली मौत' (Black Death) कहा जाता है?", o: ["हैजा", "प्लेग (Plague)", "मलेरिया", "तपेदिक"], a: 1, e: "प्लेग (Plague)" },
+    { q: "41. यदि 15 मजदूर एक काम को 12 दिन में पूरा करते हैं, तो 18 मजदूर उसी काम को कितने दिन में करेंगे?", o: ["8 दिन", "10 दिन", "14 दिन", "9 दिन"], a: 1, e: "10 दिन ((15 × 12) / 18 = 10 दिन)" },
+    { q: "42. 1200 रुपये की वस्तु को 1500 रुपये में बेचने पर लाभ प्रतिशत क्या होगा?", o: ["20%", "25%", "30%", "15%"], a: 1, e: "25% ((300 / 1200) × 100 = 25%)" },
+    { q: "43. 2, 4, 6, 8, 10 का औसत (Average) क्या होगा?", o: ["5", "6", "7", "8"], a: 1, e: "6" },
+    { q: "44. एक वृत्त की त्रिज्या 7 सेमी है, तो उसका क्षेत्रफल क्या होगा? (π = 22/7)", o: ["44 वर्ग सेमी", "154 वर्ग सेमी", "49 वर्ग सेमी", "88 वर्ग सेमी"], a: 1, e: "154 वर्ग सेमी (πr² = 22/7 × 7 × 7 = 154)" },
+    { q: "45. यदि x + 1/x = 5 है, तो x² + 1/x² का मान क्या होगा?", o: ["25", "23", "27", "20"], a: 1, e: "23 (5² - 2 = 25 - 2 = 23)" },
+    { q: "46. 5000 रुपये पर 10% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्ष का ब्याज क्या होगा?", o: ["1000 रुपये", "1050 रुपये", "1100 रुपये", "1200 रुपये"], a: 1, e: "1050 रुपये (पहले वर्ष 500 + दूसरे वर्ष 550 = 1050)" },
+    { q: "47. दो संख्याओं का अनुपात 3 : 4 है और उनका योग 70 है, तो बड़ी संख्या क्या होगी?", o: ["30", "40", "35", "45"], a: 1, e: "40 (7 भाग = 70 => 1 भाग = 10 => बड़ी संख्या = 4 × 10 = 40)" },
+    { q: "48. 90 किमी/घंटा की चाल को मीटर/सेकंड में बदलें:", o: ["20 मी/से", "25 मी/से", "30 मी/से", "15 मी/से"], a: 1, e: "25 मी/से (90 × 5/18 = 25)" },
+    { q: "49. प्रथम 5 अभाज्य संख्याओं (Prime Numbers) का योग क्या होगा?", o: ["18", "28", "26", "30"], a: 1, e: "28 (2 + 3 + 5 + 7 + 11 = 28)" },
+    { q: "50. यदि किसी घन (Cube) की भुजा 4 सेमी है, तो उसका आयतन (Volume) क्या होगा?", o: ["16 घन सेमी", "64 घन सेमी", "32 घन सेमी", "48 घन सेमी"], a: 1, e: "64 घन सेमी (भुजा³ = 4 × 4 × 4 = 64)" },
+    { q: "51. बिहार की पहली महिला मुख्यमंत्री कौन थीं?", o: ["मीरा कुमार", "राबड़ी देवी", "सुचेता कृपलानी", "तारकेश्वरी सिन्हा"], a: 1, e: "राबड़ी देवी" },
+    { q: "52. 'गौतम बुद्ध वन्यजीव अभयारण्य' बिहार के किस जिले में स्थित है?", o: ["पटना", "गया", "नालंदा", "जमुई"], a: 1, e: "गया जिले में" },
+    { q: "53. बिहार का सबसे बड़ा जिला (क्षेत्रफल के अनुसार) कौन सा है?", o: ["पटना", "पश्चिमी चंपारण", "गया", "पूर्वी चंपारण"], a: 1, e: "पश्चिमी चंपारण (और सबसे छोटा शिवहर है)" },
+    { q: "54. 'आर्यभट्ट' (महान गणितज्ञ एवं खगोलशास्त्री) का जन्म कहां हुआ था?", o: ["उज्जैन", "कुसुमपुर (पाटलिपुत्र/पटना)", "काशी", "वैशाली"], a: 1, e: "कुसुमपुर (पाटलिपुत्र/पटना)" },
+    { q: "55. 'छठ पूजा' में किस देवता की उपासना की जाती है?", o: ["भगवान शिव", "सूर्य देव (और छठी मैया)", "भगवान विष्णु", "इंद्र देव"], a: 1, e: "सूर्य देव और छठी मैया" },
+    { q: "56. भारत में 'संविधान दिवस' (Constitution Day) प्रतिवर्ष कब मनाया जाता है?", o: ["26 जनवरी", "26 नवंबर", "15 अगस्त", "2 अक्टूबर"], a: 1, e: "26 नवंबर (26 नवंबर 1949 को संविधान अंगीकृत किया गया था)" },
+    { q: "57. लोकसभा का सदस्य बनने के लिए न्यूनतम आयु कितनी होनी चाहिए?", o: ["18 वर्ष", "21 वर्ष", "25 वर्ष", "30 वर्ष"], a: 2, e: "25 वर्ष (और राज्यसभा के लिए 30 वर्ष)" },
+    { q: "58. 'सिंधु घाटी सभ्यता' का प्रसिद्ध स्थल 'कालीबंगा' किस राज्य में स्थित है?", o: ["गुजरात", "राजस्थान", "हरियाणा", "पंजाब"], a: 1, e: "राजस्थान (हनुमानगढ़ जिला)" },
+    { q: "59. 'गीतांजलि' पुस्तक के लेखक कौन हैं, जिन्हें 1913 में नोबेल पुरस्कार मिला था?", o: ["बंकिमचंद्र चटर्जी", "रवींद्रनाथ टैगोर", "मुंशी प्रेमचंद", "सरोजिनी नायडू"], a: 1, e: "रवींद्रनाथ टैगोर" },
+    { q: "60. भारत का सबसे बड़ा मरुस्थल (Desert) कौन सा है?", o: ["सहारा मरुस्थल", "थार मरुस्थल", "गोबी मरुस्थल", "कच्छ का रण"], a: 1, e: "थार मरुस्थल (राजस्थान)" },
+    { q: "61. 'इंकलाब जिंदाबाद' का नारा किसने बुलंद किया था?", o: ["सुभाषचंद्र बोस", "भगत सिंह", "चंद्रशेखर आजाद", "रामप्रसाद बिस्मिल"], a: 1, e: "भगत सिंह (शब्द रचना हसरत मोहानी ने की थी)" },
+    { q: "62. भारतीय रिजर्व बैंक (RBI) की स्थापना किस वर्ष हुई थी?", o: ["1930", "1 अप्रैल 1935", "1947", "1949"], a: 1, e: "1 अप्रैल 1935 (राष्ट्रीयकरण 1949 में हुआ)" },
+    { q: "63. 'काजीरंगा राष्ट्रीय उद्यान' किस राज्य में है?", o: ["बिहार", "असम", "ओडिशा", "पश्चिम बंगाल"], a: 1, e: "असम (एक सींग वाले गैंडे के लिए प्रसिद्ध)" },
+    { q: "64. भारत के किस राज्य को 'मसालों का बगीचा' कहा जाता है?", o: ["तमिलनाडु", "केरल", "कर्नाटक", "आंध्र प्रदेश"], a: 1, e: "केरल" },
+    { q: "65. 'विश्व जल दिवस' (World Water Day) कब मनाया जाता है?", o: ["22 मार्च", "22 अप्रैल", "5 जून", "16 सितंबर"], a: 0, e: "22 मार्च (और 22 अप्रैल को पृथ्वी दिवस मनाया जाता है)" },
+    { q: "66. 'अंधे की लकड़ी' मुहावरे का सही अर्थ क्या है?", o: ["कमजोर व्यक्ति", "एकमात्र सहारा", "अंधा व्यक्ति", "लाठी से मारना"], a: 1, e: "एकमात्र सहारा" },
+    { q: "67. 'उत्थान' शब्द का विलोम (विपरीतार्थक) शब्द क्या होगा?", o: ["प्रगति", "पतन", "उदय", "विकास"], a: 1, e: "पतन" },
+    { q: "68. निम्नलिखित में से शुद्ध वर्तनी वाला शब्द कौन सा है?", o: ["कवयित्री", "कवियित्री", "कविइत्री", "कवयत्री"], a: 0, e: "कवयित्री" },
+    { q: "69. 'आँख' का तत्सम रूप क्या है?", o: ["नयन", "अक्षि", "नेत्र", "लोचन"], a: 1, e: "अक्षि" },
+    { q: "70. 'गंगाजल' में कौन सा समास है?", o: ["द्वंद्व समास", "तत्पुरुष समास", "अव्ययीभाव समास", "बहुव्रीहि समास"], a: 1, e: "तत्पुरुष समास (गंगा का जल)" },
+    { q: "71. Choose the correct passive voice: 'Ram writes a letter.'", o: ["A letter was written by Ram.", "A letter is written by Ram.", "A letter is being written by Ram.", "A letter has written by Ram."], a: 1, e: "A letter is written by Ram." },
+    { q: "72. Fill in the blank: She has been living here _____ 2020.", o: ["for", "since", "from", "by"], a: 1, e: "since (निश्चित समय/साल के लिए 'since' का प्रयोग होता है)" },
+    { q: "73. Plural form of 'CHILD' is:", o: ["Childs", "Children", "Childrens", "Childes"], a: 1, e: "Children" },
+    { q: "74. Synonym of 'BRAVE' is:", o: ["Coward", "Courageous", "Weak", "Fearful"], a: 1, e: "Courageous (बहादुर)" },
+    { q: "75. Fill in the blank: The sun rises _____ the east.", o: ["on", "in", "at", "to"], a: 1, e: "in" },
+    { q: "76. मानव शरीर में रक्त का थक्का (Blood Clotting) बनने के लिए कौन सा विटामिन आवश्यक है?", o: ["विटामिन A", "विटामिन C", "विटामिन D", "विटामिन K"], a: 3, e: "विटामिन K" },
+    { q: "77. ध्वनि तरंगें किस माध्यम में यात्रा नहीं कर सकतीं?", o: ["ठोस में", "निर्वात (Vacuum) में", "द्रव में", "गैस में"], a: 1, e: "निर्वात (Vacuum) में" },
+    { q: "78. 'बायोगैस' (Biogas) का मुख्य घटक क्या है?", o: ["ब्यूटेन", "मीथेन (CH4)", "प्रोपेन", "एथेन"], a: 1, e: "मीथेन (CH4)" },
+    { q: "79. मानव आंख के किस भाग पर वस्तु का प्रतिबिंब (Image) बनता है?", o: ["कॉर्निया", "रेटिना (दृष्टिपटल)", "आइरिस", "पुतली"], a: 1, e: "रेटिना (दृष्टिपटल) पर वास्तविक और उल्टा प्रतिबिंब बनता है" },
+    { q: "80. 'पीतल' (Brass) किन दो धातुओं का मिश्रण है?", o: ["तांबा और टिन", "तांबा और जस्ता (Copper & Zinc)", "लोहा और कार्बन", "तांबा और चांदी"], a: 1, e: "तांबा और जस्ता (Cu + Zn)" },
+    { q: "81. विद्युत प्रतिरोध (Electrical Resistance) का मात्रक क्या है?", o: ["एम्पियर", "ओम (Ohm)", "वोल्ट", "कूलॉम"], a: 1, e: "ओम (Ohm)" },
+    { q: "82. वायुमंडल की सबसे निचली परत कौन सी है, जिसमें मौसम संबंधी सभी घटनाएं होती हैं?", o: ["समतापमंडल", "क्षोभमंडल (Troposphere)", "मध्यमंडल", "बाह्यमंडल"], a: 1, e: "क्षोभमंडल (Troposphere)" },
+    { q: "83. 'रबी की फसल' किस मौसम में बोई जाती है?", o: ["वर्षा ऋतु में", "शीत ऋतु (अक्टूबर-नवंबर) में", "ग्रीष्म ऋतु में", "इनमें से कोई नहीं"], a: 1, e: "शीत ऋतु में (जैसे- गेहूँ, चना, सरसों)" },
+    { q: "84. 'नीली क्रांति' (Blue Revolution) का संबंध किस उत्पादन से है?", o: ["दुग्ध उत्पादन", "मत्स्य (मछली) उत्पादन", "तिलहन उत्पादन", "अंडा उत्पादन"], a: 1, e: "मत्स्य (मछली) उत्पादन" },
+    { q: "85. 'दादासाहेब फाल्के पुरस्कार' किस क्षेत्र में दिया जाता है?", o: ["साहित्य", "सिनेमा (फिल्म जगत)", "खेल", "विज्ञान"], a: 1, e: "सिनेमा (फिल्म जगत)" },
+    { q: "86. यदि 25 वस्तुओं का क्रय मूल्य 20 वस्तुओं के विक्रय मूल्य के बराबर है, तो लाभ प्रतिशत क्या होगा?", o: ["20%", "25%", "30%", "15%"], a: 1, e: "25% ((5 / 20) × 100 = 25%)" },
+    { q: "87. एक रेलगाड़ी 60 किमी/घंटा की चाल से चलकर एक खंभे को 9 सेकंड में पार करती है। रेलगाड़ी की लंबाई क्या है?", o: ["120 मीटर", "150 मीटर", "180 मीटर", "100 मीटर"], a: 1, e: "150 मीटर (चाल = 60 × 5/18 = 50/3 मी/से; लंबाई = 50/3 × 9 = 150 मीटर)" },
+    { q: "88. 360 का 30% - 280 का 10% बराबर क्या होगा?", o: ["70", "80", "90", "100"], a: 1, e: "80 (108 - 28 = 80)" },
+    { q: "89. यदि A : B = 2 : 3 और B : C = 4 : 5 है, तो A : B : C क्या होगा?", o: ["8 : 12 : 15", "6 : 12 : 15", "8 : 10 : 15", "2 : 4 : 5"], a: 0, e: "8 : 12 : 15" },
+    { q: "90. एक आयत का क्षेत्रफल 120 वर्ग सेमी है। यदि इसकी लंबाई 12 सेमी है, तो चौड़ाई कितनी होगी?", o: ["8 सेमी", "10 सेमी", "15 सेमी", "20 सेमी"], a: 1, e: "10 सेमी (चौड़ाई = क्षेत्रफल / लंबाई = 120 / 12 = 10 सेमी)" },
+    { q: "91. 1, 4, 9, 16, 25, 36, 49, ? - अगली संख्या क्या होगी?", o: ["56", "64", "72", "81"], a: 1, e: "64 (8 का वर्ग)" },
+    { q: "92. किसी संख्या के दो-तिहाई (2/3) का मान 40 है, तो वह संख्या क्या होगी?", o: ["50", "60", "80", "90"], a: 1, e: "60 ((40 × 3) / 2 = 60)" },
+    { q: "93. 15 और 45 का तृतीयानुपाती (Third Proportional) क्या होगा?", o: ["90", "135", "120", "75"], a: 1, e: "135 (b²/a = (45 × 45) / 15 = 135)" },
+    { q: "94. एक समबाहु त्रिभुज (Equilateral Triangle) की प्रत्येक भुजा 6 सेमी है, तो उसका परिमाप क्या होगा?", o: ["12 सेमी", "18 सेमी", "24 सेमी", "36 सेमी"], a: 1, e: "18 सेमी (3 × 6 = 18 सेमी)" },
+    { q: "95. 0.25 को साधारण भिन्न (Simple Fraction) में बदलने पर क्या प्राप्त होगा?", o: ["1/2", "1/4", "1/5", "2/5"], a: 1, e: "1/4 (25/100 = 1/4)" },
+    { q: "96. बिहार में 'तेल शोधक कारखाना' (Oil Refinery) कहाँ स्थित है?", o: ["पटना", "बरौनी (बेगूसराय)", "मुंगेर", "भागलपुर"], a: 1, e: "बरौनी (बेगूसराय जिला)" },
+    { q: "97. 'ककोलत जलप्रपात' बिहार के किस जिले में स्थित है?", o: ["गया", "नवादा", "रोहतास", "कैमूर"], a: 1, e: "नवादा जिले में" },
+    { q: "98. भारत के किस राज्य में 'बौद्ध गया' (महाबोधि मंदिर) स्थित है?", o: ["उत्तर प्रदेश", "बिहार", "झारखंड", "ओडिशा"], a: 1, e: "बिहार (गया जिला)" },
+    { q: "99. 'भीमबांध वन्यजीव अभयारण्य' बिहार के किस जिले में स्थित है?", o: ["मुंगेर", "पटना", "वैशाली", "दरभंगा"], a: 0, e: "मुंगेर जिला" },
+    { q: "100. बिहार के किस व्यक्ति को 'भारत रत्न' (2024 में मरणोपरांत) से सम्मानित किया गया?", o: ["रामविलास पासवान", "कर्पूरी ठाकुर (जननायक)", "जगजीवन राम", "श्रीकृष्ण सिंह"], a: 1, e: "जननायक कर्पूरी ठाकुर" }
+];
 
-        for (let i = 1; i <= total; i++) {
-            let qName = 'q' + i;
-            let selected = document.querySelector('input[name="' + qName + '"]:checked');
-            if (selected && selected.value === answers[qName]) {
-                score++;
-            }
-            document.getElementById('exp' + i).style.display = 'block';
-        }
+const quizContainer = document.getElementById('quizContainer');
+questions.forEach((item, index) => {
+    let optionsHTML = '';
+    item.o.forEach((opt, i) => {
+        optionsHTML += `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+    });
+    quizContainer.innerHTML += `
+        <div class="question">
+            <h3>${item.q}</h3>
+            <div class="options">${optionsHTML}</div>
+            <div class="explanation" id="exp${index}"><strong>सही उत्तर:</strong> ${item.e}</div>
+        </div>
+    `;
+});
 
-        let resultDiv = document.getElementById('result');
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = "आपका स्कोर: " + total + " में से " + score + " अंक! नीचे सभी प्रश्नों की व्याख्या देखें।";
-        resultDiv.scrollIntoView({ behavior: 'smooth' });
+let timeLeft = 120 * 60; // 120 Minutes (2 Hours)
+const timerElement = document.getElementById('timer');
+const countdown = setInterval(() => {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+    seconds = seconds < 10 ? '0' + seconds : seconds;
+    timerElement.textContent = `${minutes}:${seconds}`;
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        alert("समय समाप्त! आपका टेस्ट स्वतः सबमिट हो रहा है।");
+        submitTest();
     }
-</script>
+    timeLeft--;
+}, 1000);
 
+function submitTest() {
+    clearInterval(countdown);
+    let correct = 0;
+    let wrong = 0;
+    let unattempted = 0;
+
+    questions.forEach((item, index) => {
+        let selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected) {
+            if (parseInt(selected.value) === item.a) {
+                correct++;
+            } else {
+                wrong++;
+            }
+        } else {
+            unattempted++;
+        }
+        document.getElementById(`exp${index}`).style.display = 'block';
+    });
+
+    let resultDiv = document.getElementById('result');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+        <h3>📊 बिहार पुलिस कांस्टेबल - परीक्षा परिणाम (100 अंक)</h3>
+        <p>✅ सही उत्तर: <strong>${correct}</strong> | ❌ गलत उत्तर: <strong>${wrong}</strong> | ⚪ छोड़े गए: <strong>${unattempted}</strong></p>
+        <p style="font-size: 22px; color: #003366;">कुल प्राप्त अंक: <strong>${correct} / 100</strong></p>
+        <p style="font-size: 14px;">(सभी 100 प्रश्नों के सही उत्तर नीचे पीले बॉक्स में दिए गए हैं।)</p>
+    `;
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
 </body>
 </html>
