@@ -3,170 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MP Police Constable Mock Test 2026 - Karan Education</title>
+    <title>MP Police Constable Full 100 Questions Mock Test 2026 - Karan Education</title>
     <!-- Google AdSense Code -->
     <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; }
         header { background-color: #003366; color: white; padding: 15px 20px; text-align: center; }
-        header h1 { margin: 0; font-size: 24px; }
+        header h1 { margin: 0; font-size: 22px; }
         .nav-bar { background-color: #002244; padding: 10px; text-align: center; }
-        .nav-bar a { color: white; text-decoration: none; margin: 0 12px; font-weight: bold; }
-        .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .info-box { background-color: #eef5ff; padding: 15px; border-left: 4px solid #003366; margin-bottom: 20px; line-height: 1.6; }
+        .nav-bar a { color: white; text-decoration: none; margin: 0 10px; font-weight: bold; font-size: 14px; }
+        .timer-bar { position: sticky; top: 0; background-color: #d9534f; color: white; padding: 10px; text-align: center; font-size: 18px; font-weight: bold; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .container { max-width: 850px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .exam-details { background-color: #eef5ff; padding: 15px; border-left: 5px solid #003366; margin-bottom: 20px; border-radius: 4px; }
+        .exam-details h2 { margin-top: 0; color: #003366; font-size: 20px; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; font-size: 14px; }
+        .detail-item { background: white; padding: 10px; border-radius: 5px; border: 1px solid #cce0ff; }
         .question { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
-        .question h3 { font-size: 18px; margin-bottom: 10px; color: #003366; }
-        .options label { display: block; margin: 8px 0; cursor: pointer; padding: 8px; background: #f9f9f9; border-radius: 4px; border: 1px solid #e0e0e0; }
+        .question h3 { font-size: 17px; margin-bottom: 10px; color: #003366; }
+        .options label { display: block; margin: 6px 0; cursor: pointer; padding: 8px; background: #f9f9f9; border-radius: 4px; border: 1px solid #e0e0e0; }
         .options label:hover { background: #e9ecef; }
-        .btn { background-color: #28a745; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; display: block; width: 100%; margin-top: 20px; }
+        .btn { background-color: #28a745; color: white; border: none; padding: 15px; font-size: 18px; border-radius: 5px; cursor: pointer; display: block; width: 100%; margin-top: 20px; font-weight: bold; }
         .btn:hover { background-color: #218838; }
-        #result { margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; font-size: 18px; font-weight: bold; display: none; text-align: center; }
-        .explanation { display: none; margin-top: 10px; padding: 10px; background-color: #fff3cd; border-left: 4px solid #ffc107; font-size: 14px; }
+        #result { margin-top: 20px; padding: 20px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; font-size: 18px; display: none; text-align: center; }
+        .explanation { display: none; margin-top: 10px; padding: 8px; background-color: #fff3cd; border-left: 4px solid #ffc107; font-size: 14px; }
         footer { text-align: center; padding: 15px; background: #003366; color: white; margin-top: 30px; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>Karan Education - MP Police Mock Test</h1>
+    <h1>Karan Education - MP Police Constable Full Mock Test (100 Marks)</h1>
 </header>
 
 <div class="nav-bar">
-    <a href="index.html">Home (होमपेज)</a>
+    <a href="index.html">Home</a>
     <a href="up-police.html">UP Police</a>
     <a href="mp-police.html">MP Police</a>
+    <a href="maharashtra-police.html">Maharashtra</a>
+    <a href="delhi-police.html">Delhi Police</a>
+    <a href="rajasthan-police.html">Rajasthan</a>
+    <a href="bihar-police.html">Bihar</a>
+    <a href="cg-police.html">CG Police</a>
+</div>
+
+<div class="timer-bar">
+    ⏳ शेष समय (Exam Time): <span id="timer">120:00</span> | कुल प्रश्न: 100 | नेगेटिव मार्किंग: नहीं
 </div>
 
 <div class="container">
-    <div class="info-box">
-        <h2>मध्य प्रदेश पुलिस कांस्टेबल मॉक टेस्ट (MPESB Police Practice Set)</h2>
-        <p>मध्य प्रदेश कर्मचारी चयन मंडल (MPESB) द्वारा आयोजित MP पुलिस कांस्टेबल और SI भर्ती परीक्षा की तैयारी के लिए यह विशेष मॉक टेस्ट तैयार किया गया है। इसमें मध्य प्रदेश सामान्य ज्ञान (MP GK), विज्ञान, और तर्कशक्ति के महत्वपूर्ण प्रश्न शामिल हैं। टेस्ट पूरा करने के बाद सबमिट बटन दबाकर अपना स्कोर और सही उत्तरों की व्याख्या देखें।</p>
+    <div class="exam-details">
+        <h2>मध्य प्रदेश पुलिस कांस्टेबल भर्ती परीक्षा 2026 - संपूर्ण 100 प्रश्नों का मॉक टेस्ट</h2>
+        <p>मध्य प्रदेश कर्मचारी चयन मंडल (MPESB) द्वारा आयोजित आरक्षक (Constable GD व Radio) भर्ती परीक्षा के नवीनतम पैटर्न पर आधारित 100 प्रश्नों का पूर्ण मॉक टेस्ट:</p>
+        <div class="details-grid">
+            <div class="detail-item"><strong>📌 पद (Posts):</strong> आरक्षक (Constable GD / Radio)</div>
+            <div class="detail-item"><strong>📝 कुल प्रश्न:</strong> 100 प्रश्न (100 अंक)</div>
+            <div class="detail-item"><strong>⏱️ कुल समय:</strong> 120 मिनट (2 घंटे)</div>
+            <div class="detail-item"><strong>❌ नेगेटिव मार्किंग:</strong> नहीं (0 अंक कटौती)</div>
+            <div class="detail-item"><strong>✅ सही उत्तर:</strong> +1 अंक प्रति प्रश्न</div>
+            <div class="detail-item"><strong>📚 विषय:</strong> MP GK, रीजनिंग, विज्ञान, गणित</div>
+        </div>
     </div>
 
-    <form id="quizForm">
-        <!-- Question 1 -->
-        <div class="question">
-            <h3>1. मध्य प्रदेश का राजकीय पशु कौन सा है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q1" value="a"> बाघ</label>
-                <label><input type="radio" name="q1" value="b"> बारहसिंगा (ब्रेडरी प्रजाति)</label>
-                <label><input type="radio" name="q1" value="c"> चिंकारा</label>
-                <label><input type="radio" name="q1" value="d"> तेंदुआ</label>
-            </div>
-            <div class="explanation" id="exp1"><strong>सही उत्तर:</strong> बारहसिंगा (ब्रेडरी प्रजाति)। यह मुख्य रूप से कान्हा किसली राष्ट्रीय उद्यान में पाया जाता है।</div>
-        </div>
-
-        <!-- Question 2 -->
-        <div class="question">
-            <h3>2. मध्य प्रदेश की जीवन रेखा किस नदी को कहा जाता है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q2" value="a"> चंबल</label>
-                <label><input type="radio" name="q2" value="b"> नर्मदा</label>
-                <label><input type="radio" name="q2" value="c"> ताप्ती</label>
-                <label><input type="radio" name="q2" value="d"> बेतवा</label>
-            </div>
-            <div class="explanation" id="exp2"><strong>सही उत्तर:</strong> नर्मदा नदी। इसका उद्गम अमरकंटक (अनूपपुर जिले) से होता है।</div>
-        </div>
-
-        <!-- Question 3 -->
-        <div class="question">
-            <h3>3. 'खजुराहो के मंदिर' मध्य प्रदेश के किस जिले में स्थित हैं?</h3>
-            <div class="options">
-                <label><input type="radio" name="q3" value="a"> छतरपुर</label>
-                <label><input type="radio" name="q3" value="b"> विदिशा</label>
-                <label><input type="radio" name="q3" value="c"> रायसेन</label>
-                <label><input type="radio" name="q3" value="d"> उज्जैन</label>
-            </div>
-            <div class="explanation" id="exp3"><strong>सही उत्तर:</strong> छतरपुर। इनका निर्माण चंदेल शासकों द्वारा करवाया गया था।</div>
-        </div>
-
-        <!-- Question 4 -->
-        <div class="question">
-            <h3>4. मध्य प्रदेश का सबसे बड़ा राष्ट्रीय उद्यान कौन सा है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q4" value="a"> बांधवगढ़ राष्ट्रीय उद्यान</label>
-                <label><input type="radio" name="q4" value="b"> पेंच राष्ट्रीय उद्यान</label>
-                <label><input type="radio" name="q4" value="c"> कान्हा किसली राष्ट्रीय उद्यान</label>
-                <label><input type="radio" name="q4" value="d"> सतपुड़ा राष्ट्रीय उद्यान</label>
-            </div>
-            <div class="explanation" id="exp4"><strong>सही उत्तर:</strong> कान्हा किसली राष्ट्रीय उद्यान (मंडला और बालाघाट जिले में स्थित)।</div>
-        </div>
-
-        <!-- Question 5 -->
-        <div class="question">
-            <h3>5. भारत का सबसे स्वच्छ शहर लगातार कई वर्षों से कौन सा बना हुआ है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q5" value="a"> भोपाल</label>
-                <label><input type="radio" name="q5" value="b"> इंदौर</label>
-                <label><input type="radio" name="q5" value="c"> ग्वालियर</label>
-                <label><input type="radio" name="q5" value="d"> जबलपुर</label>
-            </div>
-            <div class="explanation" id="exp5"><strong>सही उत्तर:</strong> इंदौर। इंदौर को मध्य प्रदेश की व्यावसायिक राजधानी भी कहा जाता है।</div>
-        </div>
-
-        <!-- Question 6 -->
-        <div class="question">
-            <h3>6. सांची का स्तूप किस सम्राट द्वारा बनवाया गया था?</h3>
-            <div class="options">
-                <label><input type="radio" name="q6" value="a"> चंद्रगुप्त मौर्य</label>
-                <label><input type="radio" name="q6" value="b"> सम्राट अशोक</label>
-                <label><input type="radio" name="q6" value="c"> हर्षवर्धन</label>
-                <label><input type="radio" name="q6" value="d"> कनिष्क</label>
-            </div>
-            <div class="explanation" id="exp6"><strong>सही उत्तर:</strong> सम्राट अशोक। यह रायसेन जिले में स्थित है।</div>
-        </div>
-
-        <!-- Question 7 -->
-        <div class="question">
-            <h3>7. मानव शरीर की सबसे बड़ी ग्रंथि (Largest Gland) कौन सी है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q7" value="a"> अग्न्याशय (Pancreas)</label>
-                <label><input type="radio" name="q7" value="b"> यकृत (Liver)</label>
-                <label><input type="radio" name="q7" value="c"> पीयूष ग्रंथि (Pituitary)</label>
-                <label><input type="radio" name="q7" value="d"> थायरॉइड (Thyroid)</label>
-            </div>
-            <div class="explanation" id="exp7"><strong>सही उत्तर:</strong> यकृत (Liver)।</div>
-        </div>
-
-        <!-- Question 8 -->
-        <div class="question">
-            <h3>8. 'धुआंधार जलप्रपात' किस शहर के निकट स्थित है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q8" value="a"> जबलपुर (भेड़ाघाट)</label>
-                <label><input type="radio" name="q8" value="b"> रीवा</label>
-                <label><input type="radio" name="q8" value="c"> पचमढ़ी</label>
-                <label><input type="radio" name="q8" value="d"> महेश्वर</label>
-            </div>
-            <div class="explanation" id="exp8"><strong>सही उत्तर:</strong> जबलपुर (भेड़ाघाट)। यह नर्मदा नदी पर स्थित है।</div>
-        </div>
-
-        <!-- Question 9 -->
-        <div class="question">
-            <h3>9. मध्य प्रदेश स्थापना दिवस कब मनाया जाता है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q9" value="a"> 15 अगस्त</label>
-                <label><input type="radio" name="q9" value="b"> 1 नवंबर</label>
-                <label><input type="radio" name="q9" value="c"> 2 अक्टूबर</label>
-                <label><input type="radio" name="q9" value="d"> 26 जनवरी</label>
-            </div>
-            <div class="explanation" id="exp9"><strong>सही उत्तर:</strong> 1 नवंबर (1 नवंबर 1956 को मध्य प्रदेश का गठन हुआ था)।</div>
-        </div>
-
-        <!-- Question 10 -->
-        <div class="question">
-            <h3>10. यदि 5 पुस्तकों का क्रय मूल्य 4 पुस्तकों के विक्रय मूल्य के बराबर है, तो लाभ प्रतिशत क्या होगा?</h3>
-            <div class="options">
-                <label><input type="radio" name="q10" value="a"> 20%</label>
-                <label><input type="radio" name="q10" value="b"> 25%</label>
-                <label><input type="radio" name="q10" value="c"> 15%</label>
-                <label><input type="radio" name="q10" value="d"> 10%</label>
-            </div>
-            <div class="explanation" id="exp10"><strong>सही उत्तर:</strong> 25%। (लाभ = 5 - 4 = 1; लाभ % = (1/4) × 100 = 25%)।</div>
-        </div>
-
-        <button type="button" class="btn" onclick="checkQuiz()">सबमिट करें और रिजल्ट देखें (Submit Test)</button>
-    </form>
-
+    <div id="quizContainer"></div>
+    <button type="button" class="btn" onclick="submitTest()">टेस्ट सबमिट करें और स्कोर देखें (Submit 100 Marks Test)</button>
     <div id="result"></div>
 </div>
 
@@ -175,29 +74,169 @@
 </footer>
 
 <script>
-    function checkQuiz() {
-        const answers = {
-            q1: 'b', q2: 'b', q3: 'a', q4: 'c', q5: 'b',
-            q6: 'b', q7: 'b', q8: 'a', q9: 'b', q10: 'b'
-        };
-        let score = 0;
-        let total = 10;
+const questions = [
+    { q: "1. मध्य प्रदेश का राजकीय पशु कौन सा है?", o: ["बाघ", "बारहसिंगा (ब्रेडरी प्रजाति)", "चिंकारा", "तेंदुआ"], a: 1, e: "बारहसिंगा (ब्रेडरी प्रजाति)" },
+    { q: "2. मध्य प्रदेश की जीवन रेखा किस नदी को कहा जाता है?", o: ["चंबल", "नर्मदा", "ताप्ती", "बेतवा"], a: 1, e: "नर्मदा नदी (अमरकंटक से उद्गम)" },
+    { q: "3. 'खजुराहो के मंदिर' मध्य प्रदेश के किस जिले में स्थित हैं?", o: ["छतरपुर", "विदिशा", "रायसेन", "उज्जैन"], a: 0, e: "छतरपुर (चंदेल शासकों द्वारा निर्मित)" },
+    { q: "4. मध्य प्रदेश का सबसे बड़ा राष्ट्रीय उद्यान कौन सा है?", o: ["बांधवगढ़", "पेंच", "कान्हा किसली", "सतपुड़ा"], a: 2, e: "कान्हा किसली राष्ट्रीय उद्यान (मंडला/बालाघाट)" },
+    { q: "5. भारत का सबसे स्वच्छ शहर लगातार कई वर्षों से कौन सा बना हुआ है?", o: ["भोपाल", "इंदौर", "ग्वालियर", "जबलपुर"], a: 1, e: "इंदौर" },
+    { q: "6. सांची का स्तूप किस सम्राट द्वारा बनवाया गया था?", o: ["चंद्रगुप्त मौर्य", "सम्राट अशोक", "हर्षवर्धन", "कनिष्क"], a: 1, e: "सम्राट अशोक (रायसेन जिला)" },
+    { q: "7. मानव शरीर की सबसे बड़ी ग्रंथि (Largest Gland) कौन सी है?", o: ["अग्न्याशय", "यकृत (Liver)", "पीयूष ग्रंथि", "थायरॉइड"], a: 1, e: "यकृत (Liver)" },
+    { q: "8. 'धुआंधार जलप्रपात' किस शहर के निकट स्थित है?", o: ["जबलपुर (भेड़ाघाट)", "रीवा", "पचमढ़ी", "महेश्वर"], a: 0, e: "जबलपुर (भेड़ाघाट में नर्मदा नदी पर)" },
+    { q: "9. मध्य प्रदेश स्थापना दिवस कब मनाया जाता है?", o: ["15 अगस्त", "1 नवंबर", "2 अक्टूबर", "26 जनवरी"], a: 1, e: "1 नवंबर (1 नवंबर 1956)" },
+    { q: "10. यदि 5 पुस्तकों का क्रय मूल्य 4 पुस्तकों के विक्रय मूल्य के बराबर है, तो लाभ प्रतिशत क्या होगा?", o: ["20%", "25%", "15%", "10%"], a: 1, e: "25% ((1/4) × 100 = 25%)" },
+    { q: "11. मध्य प्रदेश का राजकीय पक्षी कौन सा है?", o: ["मोर", "दूधराज (पैराडाइज फ्लाईकैचर)", "सोन चिरैया", "तोता"], a: 1, e: "दूधराज (शाही बुलबुल)" },
+    { q: "12. 'तानसेन समारोह' मध्य प्रदेश के किस शहर में आयोजित किया जाता है?", o: ["भोपाल", "ग्वालियर", "उज्जैन", "इंदौर"], a: 1, e: "ग्वालियर" },
+    { q: "13. उज्जैन शहर किस नदी के किनारे बसा हुआ है?", o: ["नर्मदा", "क्षिप्रा", "चंबल", "बेतवा"], a: 1, e: "क्षिप्रा नदी (यहाँ सिंहस्थ कुंभ लगता है)" },
+    { q: "14. मध्य प्रदेश का एकमात्र हिल स्टेशन 'पचमढ़ी' किस पर्वत श्रृंखला में स्थित है?", o: ["विंध्याचल", "सतपुड़ा", "अरावली", "मैकाल"], a: 1, e: "सतपुड़ा पर्वत श्रृंखला (नर्मदापुरम जिला)" },
+    { q: "15. भीमबेटका की गुफाएं किसके लिए प्रसिद्ध हैं?", o: ["मंदिरों के लिए", "प्रागैतिहासिक शैलचित्रों (Rock Paintings) के लिए", "बौद्ध स्तूप के लिए", "जलप्रपात के लिए"], a: 1, e: "शैलचित्रों के लिए (रायसेन जिला)" },
+    { q: "16. मध्य प्रदेश के प्रथम मुख्यमंत्री कौन थे?", o: ["पं. रविशंकर शुक्ल", "द्वारका प्रसाद मिश्र", "कैलाश नाथ काटजू", "अर्जुन सिंह"], a: 0, e: "पंडित रविशंकर शुक्ल" },
+    { q: "17. 'हीरा' (Diamond) उत्पादन के लिए मध्य प्रदेश का कौन सा जिला प्रसिद्ध है?", o: ["सतना", "पन्ना", "रीवा", "कटनी"], a: 1, e: "पन्ना जिला" },
+    { q: "18. भोपाल गैस त्रासदी किस वर्ष हुई थी?", o: ["1982", "1984", "1986", "1990"], a: 1, e: "2-3 दिसंबर 1984 (मिथाइल आइसोसाइनेट गैस के कारण)" },
+    { q: "19. 'बांधवगढ़ राष्ट्रीय उद्यान' किस जानवर के सर्वाधिक घनत्व के लिए प्रसिद्ध है?", o: ["हाथी", "बाघ (Tiger)", "तेंदुआ", "मगरमच्छ"], a: 1, e: "बाघ (Royal Bengal Tiger)" },
+    { q: "20. मध्य प्रदेश उच्च न्यायालय (High Court) की मुख्य पीठ कहाँ स्थित है?", o: ["भोपाल", "जबलपुर", "इंदौर", "ग्वालियर"], a: 1, e: "जबलपुर (खंडपीठ इंदौर और ग्वालियर में हैं)" },
+    { q: "21. किस विटामिन को 'एस्कॉर्बिक एसिड' कहा जाता है?", o: ["विटामिन A", "विटामिन B", "विटामिन C", "विटामिन D"], a: 2, e: "विटामिन C" },
+    { q: "22. कार्य (Work) का SI मात्रक क्या है?", o: ["न्यूटन", "जूल (Joule)", "वाट", "पास्कल"], a: 1, e: "जूल (Joule)" },
+    { q: "23. कोशिका का 'पावरहाउस' (Powerhouse of Cell) किसे कहा जाता है?", o: ["राइबोसोम", "माइटोकॉन्ड्रिया", "लाइसोसोम", "केंद्रक"], a: 1, e: "माइटोकॉन्ड्रिया" },
+    { q: "24. सूर्य के प्रकाश से कौन सा विटामिन प्राप्त होता है?", o: ["विटामिन A", "विटामिन C", "विटामिन D", "विटामिन K"], a: 2, e: "विटामिन D" },
+    { q: "25. प्रकाश वर्ष (Light Year) किसकी इकाई है?", o: ["समय की", "दूरी की", "प्रकाश की तीव्रता की", "द्रव्यमान की"], a: 1, e: "खगोलीय दूरी की" },
+    { q: "26. 'ओंकारेश्वर ज्योतिर्लिंग' मध्य प्रदेश के किस जिले में स्थित है?", o: ["उज्जैन", "खंडवा", "खरगोन", "देवास"], a: 1, e: "खंडवा (नर्मदा नदी के द्वीप पर)" },
+    { q: "27. मध्य प्रदेश का राजकीय वृक्ष कौन सा है?", o: ["पीपल", "बरगद (वट वृक्ष)", "आम", "नीम"], a: 1, e: "बरगद (वट वृक्ष)" },
+    { q: "28. 'चचाई जलप्रपात' किस नदी पर स्थित है?", o: ["नर्मदा", "बीहड़ नदी", "चंबल", "सोन"], a: 1, e: "बीहड़ नदी (रीवा जिला)" },
+    { q: "29. मध्य प्रदेश की 'ऊर्जा राजधानी' (Energy Capital) किसे कहा जाता है?", o: ["सिंगरौली", "कोरबा", "शहडोल", "जबलपुर"], a: 0, e: "सिंगरौली (बैढ़न)" },
+    { q: "30. मांडू (मांडवगढ़) का 'जहाज महल' किस जिले में स्थित है?", o: ["धार", "इंदौर", "खरगोन", "रतलाम"], a: 0, e: "धार जिला" },
+    { q: "31. यदि 12 मजदूर किसी दीवार को 10 दिन में बनाते हैं, तो 15 मजदूर उसी दीवार को कितने दिन में बनाएंगे?", o: ["6 दिन", "8 दिन", "9 दिन", "12 दिन"], a: 1, e: "8 दिन ((12 × 10) / 15 = 8 दिन)" },
+    { q: "32. 1500 रुपये पर 8% वार्षिक ब्याज की दर से 3 वर्ष का साधारण ब्याज क्या होगा?", o: ["300 रुपये", "360 रुपये", "400 रुपये", "240 रुपये"], a: 1, e: "360 रुपये ((1500 × 8 × 3) / 100 = 360)" },
+    { q: "33. श्रेणी को पूरा करें: 4, 9, 16, 25, 36, ?", o: ["42", "49", "64", "81"], a: 1, e: "49 (क्रमशः 2, 3, 4, 5, 6, 7 के वर्ग हैं)" },
+    { q: "34. यदि RAM = 32 है, तो SHYAM बराबर क्या होगा?", o: ["60", "65", "66", "70"], a: 2, e: "66 (S=19 + H=8 + Y=25 + A=1 + M=13 = 66)" },
+    { q: "35. एक घड़ी में 4:30 बजे हैं। यदि मिनट की सुई पूर्व दिशा की ओर है, तो घंटे की सुई किस दिशा में होगी?", o: ["उत्तर", "उत्तर-पूर्व", "दक्षिण-पूर्व", "उत्तर-पश्चिम"], a: 1, e: "उत्तर-पूर्व (North-East)" },
+    { q: "36. मध्य प्रदेश में 'महाकालेश्वर मंदिर' कहाँ स्थित है?", o: ["इंदौर", "उज्जैन", "ओंकारेश्वर", "महेश्वर"], a: 1, e: "उज्जैन" },
+    { q: "37. 'पेंच राष्ट्रीय उद्यान' का नाम बदलकर क्या रखा गया है?", o: ["राजीव गांधी राष्ट्रीय उद्यान", "इंदिरा प्रियदर्शनी पेंच राष्ट्रीय उद्यान", "संजय गांधी उद्यान", "माधव उद्यान"], a: 1, e: "इंदिरा प्रियदर्शनी पेंच राष्ट्रीय उद्यान" },
+    { q: "38. मध्य प्रदेश का सबसे ऊँचा शिखर 'धूपगढ़' (1350 मीटर) कहाँ स्थित है?", o: ["अमरकंटक", "पचमढ़ी (महादेव पहाड़ी)", "जनापाव", "सिद्धबाबा"], a: 1, e: "पचमढ़ी (महादेव पहाड़ी)" },
+    { q: "39. किस धातु को चाकू से आसानी से काटा जा सकता है?", o: ["लोहा", "सोडियम (Sodium)", "तांबा", "एल्युमिनियम"], a: 1, e: "सोडियम (Sodium)" },
+    { q: "40. लाल रक्त कणिकाओं (RBC) का जीवनकाल कितना होता है?", o: ["60 दिन", "120 दिन", "180 दिन", "20 दिन"], a: 1, e: "120 दिन" },
+    { q: "41. मध्य प्रदेश में 'करेंसी प्रिंटिंग प्रेस' (Note Press) कहाँ स्थित है?", o: ["होशंगाबाद", "देवास", "नेपानगर", "इंदौर"], a: 1, e: "देवास (और सिक्योरिटी पेपर मिल नर्मदापुरम/होशंगाबाद में है)" },
+    { q: "42. 'नेपानगर' किस उद्योग के लिए प्रसिद्ध है?", o: ["सीमेंट", "अखबारी कागज (Newsprint)", "कपड़ा", "चीनी"], a: 1, e: "अखबारी कागज (बुरहानपुर जिला)" },
+    { q: "43. मध्य प्रदेश की सबसे लंबी नदी कौन सी है?", o: ["चंबल", "नर्मदा", "सोन", "ताप्ती"], a: 1, e: "नर्मदा (कुल लंबाई 1312 किमी, मप्र में 1077 किमी)" },
+    { q: "44. भारतीय संविधान में कुल कितनी अनुसूचियां (Schedules) हैं?", o: ["8", "10", "12", "14"], a: 2, e: "12 अनुसूचियां" },
+    { q: "45. 'पंडित रविशंकर' किस वाद्य यंत्र से संबंधित हैं?", o: ["तबला", "सितार", "बांसुरी", "सरोद"], a: 1, e: "सितार" },
+    { q: "46. 20, 25, 30, 35, 40 का औसत (Average) क्या होगा?", o: ["25", "30", "35", "32"], a: 1, e: "30" },
+    { q: "47. एक दुकानदार 800 रुपये की वस्तु पर 15% की छूट देता है, तो वस्तु का विक्रय मूल्य क्या होगा?", o: ["650 रुपये", "680 रुपये", "700 रुपये", "720 रुपये"], a: 1, e: "680 रुपये (800 - 120 = 680)" },
+    { q: "48. यदि किसी सांकेतिक भाषा में WATER को XBUFS लिखा जाता है, तो FIRE को क्या लिखा जाएगा?", o: ["GJSF", "GJTF", "HJSF", "GKTF"], a: 0, e: "GJSF (प्रत्येक अक्षर में +1 जोड़ा गया है)" },
+    { q: "49. 'चिपको आंदोलन' किससे संबंधित था?", o: ["जल संरक्षण", "वन संरक्षण (पेड़ों को बचाने से)", "मृदा संरक्षण", "वन्यजीव संरक्षण"], a: 1, e: "वन संरक्षण (सुंदरलाल बहुगुणा)" },
+    { q: "50. भारत की सबसे बड़ी मीठे पानी की झील कौन सी है?", o: ["चिल्का झील", "वुलर झील", "डल झील", "सांभर झील"], a: 1, e: "वुलर झील (जम्मू-कश्मीर)" },
+    { q: "51. मध्य प्रदेश का 'सोयाबीन राज्य' (Soya State) नाम क्यों पड़ा?", o: ["सर्वाधिक सोयाबीन उत्पादन के कारण", "सोयाबीन अनुसंधान केंद्र के कारण", "सोयाबीन निर्यात के कारण", "इनमें से कोई नहीं"], a: 0, e: "भारत में सर्वाधिक सोयाबीन उत्पादन मध्य प्रदेश में होता है।" },
+    { q: "52. यदि A की आय B की आय से 25% अधिक है, तो B की आय A की आय से कितने प्रतिशत कम है?", o: ["25%", "20%", "15%", "30%"], a: 1, e: "20% ((25 / 125) × 100 = 20%)" },
+    { q: "53. ध्वनि की चाल (Speed of Sound) सर्वाधिक किसमें होती है?", o: ["निर्वात में", "वायु में", "जल में", "ठोस (इस्पात/स्टील) में"], a: 3, e: "ठोस (इस्पात/स्टील) में" },
+    { q: "54. 'रानी लक्ष्मीबाई की समाधि' मध्य प्रदेश के किस शहर में स्थित है?", o: ["झांसी", "ग्वालियर", "शिवपुरी", "दतिया"], a: 1, e: "ग्वालियर (फूलबाग क्षेत्र में)" },
+    { q: "55. एक पंक्ति में मोहन बाएं से 15वें और दाएं से 16वें स्थान पर है, तो पंक्ति में कुल कितने व्यक्ति हैं?", o: ["31", "30", "29", "32"], a: 1, e: "30 (15 + 16 - 1 = 30)" },
+    { q: "56. जल का रासायनिक सूत्र क्या है?", o: ["CO2", "H2O", "NaCl", "O2"], a: 1, e: "H2O" },
+    { q: "57. 'भीमबेटका' की खोज किसने की थी?", o: ["डॉ. विष्णु श्रीधर वाकणकर", "दयाराम साहनी", "राखालदास बनर्जी", "अलेक्जेंडर कनिंघम"], a: 0, e: "डॉ. विष्णु श्रीधर वाकणकर (1957-58 में)" },
+    { q: "58. किसी त्रिभुज के आधार की लंबाई 10 सेमी और ऊँचाई 8 सेमी है, तो उसका क्षेत्रफळ क्या होगा?", o: ["80 वर्ग सेमी", "40 वर्ग सेमी", "18 वर्ग सेमी", "36 वर्ग सेमी"], a: 1, e: "40 वर्ग सेमी (1/2 × आधार × ऊँचाई = 1/2 × 10 × 8 = 40)" },
+    { q: "59. 'अमरकंटक' से किन दो प्रमुख नदियों का उद्गम होता है?", o: ["नर्मदा और सोन", "चंबल और बेतवा", "ताप्ती और माही", "क्षिप्रा और कालीसिंध"], a: 0, e: "नर्मदा और सोन (तथा जोहिला नदी)" },
+    { q: "60. रक्त का थक्का जमाने में कौन सा विटामिन मदद करता है?", o: ["विटामिन A", "विटामिन B", "विटामिन D", "विटामिन K"], a: 3, e: "विटामिन K" },
+    { q: "61. श्रृंखला पूरी करें: 1, 8, 27, 64, 125, ?", o: ["196", "216", "225", "256"], a: 1, e: "216 (क्रमशः 1, 2, 3, 4, 5, 6 के घन/Cube हैं)" },
+    { q: "62. मध्य प्रदेश का राजकीय खेल कौन सा है?", o: ["कबड्डी", "मलखंब", "खो-खो", "हॉकी"], a: 1, e: "मलखंब (2013 में घोषित किया गया)" },
+    { q: "63. 'आनंद नगरी' (City of Joy) के नाम से मध्य प्रदेश का कौन सा स्थान प्रसिद्ध है?", o: ["पचमढ़ी", "मांडू", "खजुराहो", "ओरछा"], a: 1, e: "मांडू (धार जिला)" },
+    { q: "64. 36 किमी/घंटा की चाल से चलती हुई 100 मीटर लंबी रेलगाड़ी एक बिजली के खंभे को कितने सेकंड में पार करेगी?", o: ["5 सेकंड", "10 सेकंड", "15 सेकंड", "20 सेकंड"], a: 1, e: "10 सेकंड (चाल = 36 × 5/18 = 10 मी/से; समय = 100 / 10 = 10 सेकंड)" },
+    { q: "65. पौधों में प्रकाश संश्लेषण (Photosynthesis) के लिए कौन सी गैस आवश्यक है?", o: ["ऑक्सीजन", "नाइट्रोजन", "कार्बन डाइऑक्साइड", "हाइड्रोजन"], a: 2, e: "कार्बन डाइऑक्साइड (CO2)" },
+    { q: "66. 'राजा राममोहन राय' ने किस समाज की स्थापना की थी?", o: ["आर्य समाज", "ब्रह्म समाज", "प्रार्थना समाज", "सत्यशोधक समाज"], a: 1, e: "ब्रह्म समाज (1828 में)" },
+    { q: "67. मध्य प्रदेश में सर्वाधिक वन (Forest Area) किस जिले में पाए जाते हैं?", o: ["मंडला", "बालाघाट", "छिंदवाड़ा", "बैतूल"], a: 1, e: "बालाघाट जिला" },
+    { q: "68. यदि 'बादल' को 'सफेद', 'सफेद' को 'हवा', 'हवा' को 'नीला' और 'नीला' को 'पानी' कहा जाए, तो पक्षी कहाँ उड़ते हैं?", o: ["सफेद", "नीला", "हवा", "पानी"], a: 1, e: "नीला (पक्षी हवा में उड़ते हैं, और हवा को 'नीला' कहा गया है)" },
+    { q: "69. 'चंबल नदी' का उद्गम मध्य प्रदेश के किस स्थान से होता है?", o: ["अमरकंटक", "जनापाव पहाड़ी (महू, इंदौर)", "मुलताई", "कुमरागांव"], a: 1, e: "जनापाव पहाड़ी (महू, इंदौर)" },
+    { q: "70. मनुष्य के शरीर में कुल कितनी हड्डियां होती हैं?", o: ["200", "206", "210", "300"], a: 1, e: "206 हड्डियां" },
+    { q: "71. 3 और 27 का मध्यानुपाती (Mean Proportional) क्या होगा?", o: ["6", "9", "12", "15"], a: 1, e: "9 (√(3 × 27) = √81 = 9)" },
+    { q: "72. 'ओरछा' किस नदी के किनारे स्थित एक ऐतिहासिक नगर है?", o: ["नर्मदा", "बेतवा", "चंबल", "ताप्ती"], a: 1, e: "बेतवा नदी (निवाड़ी जिला)" },
+    { q: "73. विद्युत बल्ब का फिलामेंट किस धातु का बना होता है?", o: ["तांबा", "टंगस्टन (Tungsten)", "नाइक्रोम", "लोहा"], a: 1, e: "टंगस्टन (Tungsten)" },
+    { q: "74. भारत के किस राज्य में 'पन्ना राष्ट्रीय उद्यान' स्थित है?", o: ["उत्तर प्रदेश", "मध्य प्रदेश", "राजस्थान", "छत्तीसगढ़"], a: 1, e: "मध्य प्रदेश (पन्ना और छतरपुर जिला)" },
+    { q: "75. एक टंकी को नल A 6 घंटे में भरता है और नल B 12 घंटे में भरता है। दोनों नल एक साथ खोलने पर टंकी कितने घंटे में भरेगी?", o: ["3 घंटे", "4 घंटे", "5 घंटे", "6 घंटे"], a: 1, e: "4 घंटे ((6 × 12) / (6 + 12) = 72 / 18 = 4 घंटे)" },
+    { q: "76. 'माधव राष्ट्रीय उद्यान' मध्य प्रदेश के किस जिले में है?", o: ["ग्वालियर", "शिवपुरी", "गुना", "अशोकनगर"], a: 1, e: "शिवपुरी" },
+    { q: "77. सामान्य नमक (Common Salt) का रासायनिक नाम क्या है?", o: ["सोडियम कार्बोनेट", "सोडियम क्लोराइड (NaCl)", "सोडियम बाइकार्बोनेट", "पोटैशियम क्लोराइड"], a: 1, e: "सोडियम क्लोराइड (NaCl)" },
+    { q: "78. नीचे दिए गए शब्दों में से विषम शब्द चुनें: भोपाल, जयपुर, पटना, इंदौर", o: ["भोपाल", "जयपुर", "पटना", "इंदौर"], a: 3, e: "इंदौर (अन्य तीनों राज्यों की राजधानियां हैं)" },
+    { q: "79. 'ताप्ती नदी' का उद्गम मध्य प्रदेश के किस जिले से होता है?", o: ["बैतूल (मुलताई)", "छिंदवाड़ा", "खंडवा", "होशंगाबाद"], a: 0, e: "बैतूल जिले के मुलताई से" },
+    { q: "80. निकट दृष्टि दोष (Myopia) को दूर करने के लिए किस लेंस का उपयोग किया जाता है?", o: ["उत्तल लेंस", "अवतल लेंस (Concave Lens)", "बेलनाकार लेंस", "द्विफोकसी लेंस"], a: 1, e: "अवतल लेंस (Concave Lens)" },
+    { q: "81. 240 का 25% + 160 का 50% बराबर क्या होगा?", o: ["120", "140", "160", "180"], a: 1, e: "140 (60 + 80 = 140)" },
+    { q: "82. 'ग्वालियर के किले' का निर्माण किसने करवाया था?", o: ["राजा मानसिंह", "राजा सूरजसेन", "राजा भोज", "सिंधिया शासक"], a: 1, e: "राजा सूरजसेन (इसे 'भारत का जिब्राल्टर' कहा जाता है)" },
+    { q: "83. हँसाने वाली गैस (Laughing Gas) का रासायनिक नाम क्या है?", o: ["नाइट्रस ऑक्साइड (N2O)", "मीथेन", "कार्बन मोनोऑक्साइड", "सल्फर डाइऑक्साइड"], a: 0, e: "नाइट्रस ऑक्साइड (N2O)" },
+    { q: "84. 'सतपुड़ा की रानी' किस स्थल को कहा जाता है?", o: ["अमरकंटक", "पचमढ़ी", "मांडू", "भेड़ाघाट"], a: 1, e: "पचमढ़ी" },
+    { q: "85. यदि 2x - 7 = 13 है, तो x का मान क्या होगा?", o: ["8", "10", "12", "6"], a: 1, e: "10 (2x = 20, इसलिए x = 10)" },
+    { q: "86. 'मटकी नृत्य' मध्य प्रदेश के किस क्षेत्र का प्रसिद्ध लोक नृत्य है?", o: ["बुंदेलखंड", "मालवा", "निमाड़", "बघेलखंड"], a: 1, e: "मालवा क्षेत्र का" },
+    { q: "87. दूध की शुद्धता किस यंत्र से मापी जाती है?", o: ["बैरोमीटर", "लैक्टोमीटर (Lactometer)", "थर्मामीटर", "हाइग्रोमीटर"], a: 1, e: "लैक्टोमीटर (Lactometer)" },
+    { q: "88. एक व्यक्ति दक्षिण की ओर 4 किमी चलता है, फिर दाएं मुड़कर 3 किमी चलता है। प्रारंभिक बिंदु से उसकी न्यूनतम दूरी क्या है?", o: ["7 किमी", "5 किमी", "6 किमी", "4 किमी"], a: 1, e: "5 किमी (पाइथागोरस प्रमेय से: √(4² + 3²) = √25 = 5 किमी)" },
+    { q: "89. मध्य प्रदेश के किस जिले में 'कपास अनुसंधान केंद्र' स्थित है?", o: ["इंदौर", "खरगोन", "खंडवा", "धार"], a: 1, e: "खरगोन" },
+    { q: "90. शरीर में किस हार्मोन की कमी से 'मधुमेह' (Diabetes) रोग होता है?", o: ["थायरॉक्सिन", "इंसुलिन (Insulin)", "एड्रेनालाईन", "वृद्धि हार्मोन"], a: 1, e: "इंसुलिन (Insulin)" },
+    { q: "91. 1 से 10 तक की सभी प्राकृतिक संख्याओं का योग क्या होगा?", o: ["45", "55", "50", "60"], a: 1, e: "55 (n(n+1)/2 = (10 × 11)/2 = 55)" },
+    { q: "92. 'रानी दुर्गावती' मध्य प्रदेश के किस क्षेत्र की शासिका थीं?", o: ["मालवा", "गोंडवाना (गढ़ा मंडला)", "बुंदेलखंड", "बघेलखंड"], a: 1, e: "गोंडवाना (गढ़ा मंडला)" },
+    { q: "93. मानव शरीर में रक्तचाप (Blood Pressure) किस यंत्र से मापा जाता है?", o: ["स्टेथोस्कोप", "स्फिग्मोमैनोमीटर", "इलेक्ट्रोकार्डियोग्राम", "बैरोमीटर"], a: 1, e: "स्फिग्मोमैनोमीटर (Sphygmomanometer)" },
+    { q: "94. 'खजुराहो नृत्य समारोह' प्रतिवर्ष किस महीने में आयोजित होता है?", o: ["जनवरी", "फरवरी", "अप्रैल", "अक्टूबर"], a: 1, e: "फरवरी महीने में" },
+    { q: "95. एक वर्ग (Square) का परिमाप 40 सेमी है, तो उसका क्षेत्रफळ क्या होगा?", o: ["80 वर्ग सेमी", "100 वर्ग सेमी", "160 वर्ग सेमी", "64 वर्ग सेमी"], a: 1, e: "100 वर्ग सेमी (भुजा = 40/4 = 10 सेमी; क्षेत्रफळ = 10 × 10 = 100)" },
+    { q: "96. ओजोन परत (Ozone Layer) वायुमंडल के किस भाग में पाई जाती है?", o: ["क्षोभमंडल", "समतापमंडल (Stratosphere)", "मध्यमंडल", "आयनमंडल"], a: 1, e: "समतापमंडल (Stratosphere)" },
+    { q: "97. 'अहिल्याबाई होलकर' की राजधानी कहाँ थी?", o: ["इंदौर", "महेश्वर", "उज्जैन", "देवास"], a: 1, e: "महेश्वर (खरगोन जिला)" },
+    { q: "98. यदि P, Q का भाई है और R, Q की माता है, तो P का R से क्या संबंध है?", o: ["भाई", "पुत्र (बेटा)", "पिता", "भतीजा"], a: 1, e: "पुत्र (बेटा)" },
+    { q: "99. मध्य प्रदेश में 'अफीम' (Opium) की खेती मुख्य रूप से किस जिले में होती है?", o: ["उज्जैन", "मंदसौर और नीमच", "रतलाम", "शाजापुर"], a: 1, e: "मंदसौर और नीमच" },
+    { q: "100. भारत के वर्तमान (2026) राष्ट्रीय सुरक्षा सलाहकार (NSA) कौन हैं?", o: ["एस. जयशंकर", "अजीत डोभाल", "विपिन रावत", "अनिल चौहान"], a: 1, e: "अजीत डोभाल" }
+];
 
-        for (let i = 1; i <= total; i++) {
-            let qName = 'q' + i;
-            let selected = document.querySelector('input[name="' + qName + '"]:checked');
-            if (selected && selected.value === answers[qName]) {
-                score++;
-            }
-            document.getElementById('exp' + i).style.display = 'block';
-        }
+const quizContainer = document.getElementById('quizContainer');
+questions.forEach((item, index) => {
+    let optionsHTML = '';
+    item.o.forEach((opt, i) => {
+        optionsHTML += `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+    });
+    quizContainer.innerHTML += `
+        <div class="question">
+            <h3>${item.q}</h3>
+            <div class="options">${optionsHTML}</div>
+            <div class="explanation" id="exp${index}"><strong>सही उत्तर:</strong> ${item.e}</div>
+        </div>
+    `;
+});
 
-        let resultDiv = document.getElementById('result');
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = "आपका स्कोर: " + total + " में से " + score + " अंक! नीचे सभी प्रश्नों की व्याख्या देखें।";
-        resultDiv.scrollIntoView({ behavior: 'smooth' });
+let timeLeft = 120 * 60; // 120 Minutes (2 Hours)
+const timerElement = document.getElementById('timer');
+const countdown = setInterval(() => {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+    seconds = seconds < 10 ? '0' + seconds : seconds;
+    timerElement.textContent = `${minutes}:${seconds}`;
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        alert("समय समाप्त! आपका टेस्ट स्वतः सबमिट हो रहा है।");
+        submitTest();
     }
-</script>
+    timeLeft--;
+}, 1000);
 
+function submitTest() {
+    clearInterval(countdown);
+    let correct = 0;
+    let wrong = 0;
+    let unattempted = 0;
+
+    questions.forEach((item, index) => {
+        let selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected) {
+            if (parseInt(selected.value) === item.a) {
+                correct++;
+            } else {
+                wrong++;
+            }
+        } else {
+            unattempted++;
+        }
+        document.getElementById(`exp${index}`).style.display = 'block';
+    });
+
+    let resultDiv = document.getElementById('result');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+        <h3>📊 मध्य प्रदेश पुलिस कांस्टेबल - परीक्षा परिणाम (100 अंक)</h3>
+        <p>✅ सही उत्तर: <strong>${correct}</strong> | ❌ गलत उत्तर: <strong>${wrong}</strong> | ⚪ छोड़े गए: <strong>${unattempted}</strong></p>
+        <p style="font-size: 22px; color: #003366;">कुल प्राप्त अंक: <strong>${correct} / 100</strong></p>
+        <p style="font-size: 14px;">(सभी 100 प्रश्नों के सही उत्तर नीचे पीले बॉक्स में दिए गए हैं।)</p>
+    `;
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
 </body>
 </html>
