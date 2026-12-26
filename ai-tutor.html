@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Study Tutor - Karan Education</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; }
+    .container { max-width: 700px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    h1 { color: #1a73e8; text-align: center; margin-bottom: 5px; }
+    p.subtitle { text-align: center; color: #555; margin-bottom: 20px; }
+    .chat-box { height: 350px; overflow-y: auto; border: 1px solid #ddd; padding: 15px; border-radius: 8px; background: #fafafa; margin-bottom: 15px; }
+    .msg { margin-bottom: 12px; padding: 10px 14px; border-radius: 8px; line-height: 1.5; white-space: pre-wrap; }
+    .user-msg { background: #1a73e8; color: white; text-align: right; margin-left: 20%; }
+    .ai-msg { background: #e8f0fe; color: #222; margin-right: 15%; }
+    .input-area { display: flex; gap: 10px; }
+    input { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+    button { padding: 12px 20px; background: #1a73e8; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #1557b0; }
+    .back-link { display: block; text-align: center; margin-top: 15px; color: #1a73e8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 Karan Education AI Tutor</h1>
+    <p class="subtitle">पढ़ाई से जुड़ा कोई भी सवाल पूछें, AI तुरंत जवाब देगा!</p>
+    <div class="chat-box" id="chatBox">
+      <div class="msg ai-msg">नमस्ते! मैं Karan Education का AI टीचर हूँ। आज आप किस विषय या सवाल के बारे में जानना चाहते हैं?</div>
+    </div>
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="यहाँ अपना सवाल लिखें..." onkeypress="if(event.key==='Enter') askAI()">
+      <button onclick="askAI()">पूछें</button>
+    </div>
+    <a href="index.html" class="back-link">← मुख्य पेज (Home) पर वापस जाएं</a>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://" + "silent-pond-201d.karaneducation59.workers.dev";
+
+    async function askAI() {
+      const input = document.getElementById("userInput");
+      const chatBox = document.getElementById("chatBox");
+      const question = input.value.trim();
+      if (!question) return;
+
+      chatBox.innerHTML += `<div class="msg user-msg">${question}</div>`;
+      input.value = "";
+      const loadingId = "loading-" + Date.now();
+      chatBox.innerHTML += `<div class="msg ai-msg" id="${loadingId}">सोच रहा हूँ... ⏳</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+        const data = await res.json();
+        document.getElementById(loadingId).innerText = data.answer;
+      } catch (err) {
+        document.getElementById(loadingId).innerText = "नेटवर्क त्रुटि! कृपया दोबारा प्रयास करें।";
+      }
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
