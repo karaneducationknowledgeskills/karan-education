@@ -3,21 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indian Coast Guard (ICG) Mock Test - Karan Education</title>
+    <title>Indian Coast Guard (ICG) Mock Test (60 Questions) - Karan Education</title>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f7f9; margin: 0; padding: 0; }
         .header { background-color: #0d47a1; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
         .header h2 { margin: 0; font-size: 18px; }
         .timer { background-color: #ff5722; color: #fff; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-size: 16px; }
         .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .question-box { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
-        .question-text { font-size: 17px; font-weight: bold; margin-bottom: 12px; color: #333; }
-        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; }
+        .section-badge { background: #e8eaf6; color: #0d47a1; padding: 6px 12px; border-left: 4px solid #0d47a1; font-weight: bold; margin: 25px 0 15px 0; font-size: 16px; }
+        .question-box { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
+        .question-text { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #222; }
+        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 6px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
         .option:hover { background: #e8eaf6; border-color: #0d47a1; }
         input[type="radio"] { margin-right: 10px; }
-        .submit-btn { background-color: #0d47a1; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        .submit-btn { background-color: #0d47a1; color: white; border: none; padding: 14px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 20px; }
+        .submit-btn:hover { background-color: #08306b; }
         #result-box { display: none; padding: 20px; background: #e8eaf6; border: 2px solid #0d47a1; border-radius: 8px; margin-top: 20px; text-align: center; }
-        .score-card { font-size: 20px; font-weight: bold; color: #0d47a1; margin: 10px 0; }
+        .score-card { font-size: 22px; font-weight: bold; color: #0d47a1; margin: 10px 0; }
         .correct { color: green; font-weight: bold; }
         .wrong { color: red; font-weight: bold; }
         .home-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px; }
@@ -31,32 +33,105 @@
 </div>
 
 <div class="container">
-    <p style="color: #555; font-size: 14px;"><b>निर्देश:</b> प्रत्येक सही उत्तर के लिए +1 अंक मिलेगा। इस परीक्षा में <b>कोई नेगेटिव मार्किंग नहीं (No Negative Marking)</b> है।</p>
-    <hr>
+    <p style="color: #444; font-size: 14px; background: #fff8e1; padding: 10px; border-radius: 5px; border: 1px solid #ffe082;">
+        <b>परीक्षा निर्देश (Section-I):</b> कुल प्रश्न: 60 | कुल अंक: 60 | समय: 45 मिनट<br>
+        प्रत्येक सही उत्तर के लिए <b>+1 अंक</b> मिलेगा। इस परीक्षा में <b>कोई नेगेटिव मार्किंग नहीं (0)</b> है।
+    </p>
+    
     <form id="quiz-form">
         <div id="questions-container"></div>
-        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test</button>
+        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test (परीक्षा जमा करें)</button>
     </form>
 
     <div id="result-box">
         <h2>📊 आपका परीक्षा परिणाम (Result)</h2>
         <div class="score-card" id="final-score"></div>
-        <p id="stats"></p>
-        <div id="solutions" style="text-align: left; margin-top: 20px;"></div>
+        <p id="stats" style="font-size: 16px; font-weight: bold;"></p>
+        <div id="solutions" style="text-align: left; margin-top: 20px; background: white; padding: 15px; border-radius: 8px;"></div>
         <a href="index.html" class="home-btn">⬅️ होमपेज पर वापस जाएं</a>
     </div>
 </div>
 
 <script>
     const questions = [
-        { q: "1. भारतीय तटरक्षक बल (Indian Coast Guard) का आदर्श वाक्य (Motto) क्या है?", options: ["सेवा परमो धर्मः", "वयं रक्षामः (We Protect)", "नभः स्पृशं दीप्तम्", "शं नो वरुणः"], answer: 1 },
-        { q: "2. क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन सा है?", options: ["मध्य प्रदेश", "महाराष्ट्र", "राजस्थान", "उत्तर प्रदेश"], answer: 2 },
-        { q: "3. कार्य (Work) का SI मात्रक क्या है?", options: ["न्यूटन", "जूल", "वाट", "पास्कल"], answer: 1 }
+        // भाग-1: गणित (Mathematics: 1-20)
+        { section: "भाग-1: गणित (Mathematics - 20 Marks)", q: "1. यदि x + 1/x = 5 है, तो x² + 1/x² का मान क्या होगा?", options: ["25", "23", "27", "20"], answer: 1 },
+        { q: "2. प्रथम 20 विषम प्राकृतिक संख्याओं (Odd Natural Numbers) का योग क्या होगा?", options: ["200", "400", "420", "380"], answer: 1 },
+        { q: "3. दो संख्याओं का महत्तम समापवर्तक (HCF) 12 और लघुत्तम समापवर्त्य (LCM) 72 है। यदि एक संख्या 24 है, तो दूसरी संख्या क्या होगी?", options: ["36", "48", "60", "18"], answer: 0 },
+        { q: "4. एक दुकानदार अपने सामान पर क्रय मूल्य से 20% अधिक मूल्य अंकित करता है और 10% की छूट देता है, तो उसका लाभ प्रतिशत क्या होगा?", options: ["10%", "8%", "12%", "15%"], answer: 1 },
+        { q: "5. sin² 45° + cos² 45° का मान क्या होता है?", options: ["0", "1", "2", "1/2"], answer: 1 },
+        { q: "6. एक कार 60 किमी/घंटा की चाल से 2 घंटे 30 मिनट में कितनी दूरी तय करेगी?", options: ["120 किमी", "150 किमी", "180 किमी", "140 किमी"], answer: 1 },
+        { q: "7. यदि किसी वर्ग का क्षेत्रफल 144 वर्ग सेमी है, तो उसका विकर्ण (Diagonal) कितना होगा?", options: ["12 सेमी", "12√2 सेमी", "24 सेमी", "6√2 सेमी"], answer: 1 },
+        { q: "8. A और B की वर्तमान आयु का अनुपात 4 : 5 है। 5 वर्ष बाद यह अनुपात 5 : 6 हो जाएगा। A की वर्तमान आयु क्या है?", options: ["15 वर्ष", "20 वर्ष", "25 वर्ष", "30 वर्ष"], answer: 1 },
+        { q: "9. 3, 7, 5, 9, 7, 2, 7 का बहुलक (Mode) क्या होगा?", options: ["5", "7", "9", "3"], answer: 1 },
+        { q: "10. ₹ 8000 पर 5% वार्षिक दर से 3 वर्ष का साधारण ब्याज (Simple Interest) कितना होगा?", options: ["₹ 1000", "₹ 1200", "₹ 1500", "₹ 1100"], answer: 1 },
+        { q: "11. एक बेलन (Cylinder) की त्रिज्या 7 सेमी और ऊंचाई 10 सेमी है, तो उसका आयतन क्या होगा? (π = 22/7)", options: ["1540 घन सेमी", "770 घन सेमी", "440 घन सेमी", "1440 घन सेमी"], answer: 0 },
+        { q: "12. यदि 12 पेन का क्रय मूल्य 15 पेन के विक्रय मूल्य के बराबर है, तो हानि प्रतिशत क्या होगा?", options: ["20%", "25%", "15%", "10%"], answer: 0 },
+        { q: "13. 0.0009 का वर्गमूल (Square Root) क्या होगा?", options: ["0.3", "0.03", "0.003", "3"], answer: 1 },
+        { q: "14. एक समबाहु त्रिभुज (Equilateral Triangle) की भुजा 6 सेमी है, तो उसका क्षेत्रफल क्या होगा?", options: ["9√3 वर्ग सेमी", "18√3 वर्ग सेमी", "36√3 वर्ग सेमी", "6√3 वर्ग सेमी"], answer: 0 },
+        { q: "15. 10, 20 और 30 का तृतीयानुपाती (Third Proportional) क्या होगा?", options: ["40", "45", "60", "50"], answer: 1 },
+        { q: "16. एक पासे (Dice) को एक बार फेंकने पर सम संख्या (Even Number) आने की प्रायिकता (Probability) क्या है?", options: ["1/6", "1/2", "1/3", "2/3"], answer: 1 },
+        { q: "17. यदि tan A = 1 है, तो कोण A का मान क्या होगा?", options: ["30°", "45°", "60°", "90°"], answer: 1 },
+        { q: "18. 250 का 14% + 150 का ?% = 140", options: ["50", "60", "70", "80"], answer: 2 },
+        { q: "19. एक गोले (Sphere) की त्रिज्या 3 सेमी है, तो उसका पृष्ठीय क्षेत्रफल (Surface Area) क्या होगा?", options: ["36π वर्ग सेमी", "18π वर्ग सेमी", "9π वर्ग सेमी", "27π वर्ग सेमी"], answer: 0 },
+        { q: "20. 5 क्रमागत संख्याओं का औसत 20 है, तो सबसे बड़ी संख्या कौन सी है?", options: ["21", "22", "23", "24"], answer: 1 },
+
+        // भाग-2: सामान्य विज्ञान (General Science: 21-30)
+        { section: "भाग-2: सामान्य विज्ञान (General Science - 10 Marks)", q: "21. कार्य (Work) और ऊर्जा (Energy) का SI मात्रक क्या है?", options: ["न्यूटन", "जूल (Joule)", "वाट", "पास्कल"], answer: 1 },
+        { q: "22. उत्तल दर्पण (Convex Mirror) का उपयोग किसमें किया जाता है?", options: ["वाहनों के साइड मिरर में", "सर्च लाइट में", "दाढ़ी बनाने के दर्पण में", "दंत चिकित्सक द्वारा"], answer: 0 },
+        { q: "23. विद्युत प्रतिरोध (Electrical Resistance) का SI मात्रक क्या है?", options: ["एम्पियर", "वोल्ट", "ओम (Ohm)", "वाट"], answer: 2 },
+        { q: "24. पीतल (Brass) किन दो धातुओं की मिश्रधातु है?", options: ["तांबा और टिन", "तांबा और जस्ता (Copper & Zinc)", "लोहा और कार्बन", "तांबा और निकल"], answer: 1 },
+        { q: "25. वायुमंडल में सबसे अधिक मात्रा में पाई जाने वाली गैस कौन सी है?", options: ["ऑक्सीजन", "कार्बन डाइऑक्साइड", "नाइट्रोजन (78%)", "आर्गन"], answer: 2 },
+        { q: "26. प्रकाश का वेग (Speed of Light) निर्वात में कितना होता है?", options: ["3 × 10⁸ मी./सेकंड", "3 × 10⁶ मी./सेकंड", "332 मी./सेकंड", "1500 मी./सेकंड"], answer: 0 },
+        { q: "27. रतौंधी (Night Blindness) किस विटामिन की कमी से होता है?", options: ["विटामिन A", "विटामिन B", "विटामिन C", "विटामिन D"], answer: 0 },
+        { q: "28. किस ग्रह को 'लाल ग्रह' (Red Planet) कहा जाता है?", options: ["शुक्र (Venus)", "मंगल (Mars)", "बृहस्पति (Jupiter)", "शनि (Saturn)"], answer: 1 },
+        { q: "29. ध्वनि तरंगें (Sound Waves) किस प्रकार की तरंगें होती हैं?", options: ["अनुप्रस्थ तरंगें", "अनुदैर्ध्य तरंगें (Longitudinal Waves)", "विद्युत चुम्बकीय तरंगें", "इनमें से कोई नहीं"], answer: 1 },
+        { q: "30. मानव शरीर का सामान्य तापमान फारेनहाइट पैमाने पर कितना होता है?", options: ["98.6 °F", "37 °F", "100 °F", "96.4 °F"], answer: 0 },
+
+        // भाग-3: अंग्रेजी (English: 31-45)
+        { section: "भाग-3: अंग्रेजी (English - 15 Marks)", q: "31. Choose the correct synonym of 'RAPID':", options: ["Slow", "Fast", "Weak", "Dull"], answer: 1 },
+        { q: "32. Choose the correct antonym of 'VICTORY':", options: ["Success", "Defeat", "Win", "Triumph"], answer: 1 },
+        { q: "33. Fill in the blank: He is _____ university student.", options: ["a", "an", "the", "no article"], answer: 0 },
+        { q: "34. Fill in the blank: The train arrived _____ the station on time.", options: ["in", "at", "on", "to"], answer: 1 },
+        { q: "35. Change into Passive Voice: 'She sings a sweet song.'", options: ["A sweet song is sung by her.", "A sweet song was sung by her.", "A sweet song is being sung by her.", "A sweet song has sung by her."], answer: 0 },
+        { q: "36. Find the correctly spelt word:", options: ["Commitee", "Committee", "Comittee", "Committe"], answer: 1 },
+        { q: "37. One word substitution: 'A place where birds are kept'", options: ["Apiary", "Aviary", "Aquarium", "Zoo"], answer: 1 },
+        { q: "38. Idiom meaning: 'A piece of cake'", options: ["Very difficult task", "Very easy task", "Sweet food", "Expensive item"], answer: 1 },
+        { q: "39. Fill in the blank: Bread and butter _____ my daily breakfast.", options: ["are", "is", "were", "have"], answer: 1 },
+        { q: "40. Choose the correct preposition: Divide this apple _____ two brothers.", options: ["among", "between", "in", "with"], answer: 1 },
+        { q: "41. Past tense of 'TEACH' is:", options: ["Teached", "Taught", "Thought", "Teach"], answer: 1 },
+        { q: "42. Fill in the blank: Work hard lest you _____ fail.", options: ["would", "should", "could", "will"], answer: 1 },
+        { q: "43. Choose the correct synonym of 'BRIEF':", options: ["Long", "Short", "Detailed", "Huge"], answer: 1 },
+        { q: "44. Feminine gender of 'HORSE' is:", options: ["Bitch", "Mare", "Cow", "Doe"], answer: 1 },
+        { q: "45. Spot the error: 'Mathematics are a difficult subject.'", options: ["Mathematics", "are", "a difficult", "subject"], answer: 1 },
+
+        // भाग-4: रीजनिंग (Reasoning: 46-55)
+        { section: "भाग-4: तर्कशक्ति (Reasoning - 10 Marks)", q: "46. श्रेणी को पूरा करें: 5, 11, 23, 47, 95, ?", options: ["190", "191", "185", "195"], answer: 1 },
+        { q: "47. यदि 'PEN' को '35' लिखा जाता है, तो 'BOOK' को क्या लिखा जाएगा?", options: ["40", "43", "45", "42"], answer: 1 },
+        { q: "48. विषम शब्द चुनिए (Odd One Out):", options: ["जनवरी", "मार्च", "अप्रैल", "जुलाई"], answer: 2 },
+        { q: "49. जिस प्रकार 'आँख' का संबंध 'निकट दृष्टि दोष' से है, उसी प्रकार 'दाँत' का संबंध किससे है?", options: ["पायरिया (Pyorrhoea)", "मोतियाबिंद", "एक्जिमा", "मधुमेह"], answer: 0 },
+        { q: "50. एक पंक्ति में मोहन बाएं से 10वें और दाएं से 15वें स्थान पर है, तो पंक्ति में कुल कितने व्यक्ति हैं?", options: ["25", "24", "26", "23"], answer: 1 },
+        { q: "51. यदि किसी सांकेतिक भाषा में 'WATER' को 'YCVGT' लिखा जाता है, तो 'FIRE' को क्या लिखा जाएगा?", options: ["HKTG", "GJTF", "HKSG", "IKTG"], answer: 0 },
+        { q: "52. दक्षिण-पूर्व (South-East) दिशा उत्तर हो जाए और उत्तर-पूर्व पश्चिम हो जाए, तो पश्चिम दिशा क्या हो जाएगी?", options: ["उत्तर-पूर्व", "दक्षिण-पूर्व (South-East)", "दक्षिण-पश्चिम", "उत्तर-पश्चिम"], answer: 1 },
+        { q: "53. लुप्त संख्या ज्ञात करें: 4, 9, 16, 25, ?, 49", options: ["32", "36", "35", "40"], answer: 1 },
+        { q: "54. यदि आज सोमवार है, तो 61 दिन बाद कौन सा दिन होगा?", options: ["बुधवार", "शनिवार (Saturday)", "मंगलवार", "रविवार"], answer: 1 },
+        { q: "55. निम्न शब्दों को सार्थक क्रम में सजाएं: 1. पौधा 2. बीज 3. फल 4. फूल", options: ["2, 1, 4, 3", "1, 2, 3, 4", "2, 1, 3, 4", "4, 3, 2, 1"], answer: 0 },
+
+        // भाग-5: सामान्य ज्ञान (General Knowledge: 56-60)
+        { section: "भाग-5: सामान्य ज्ञान (General Knowledge - 5 Marks)", q: "56. भारतीय तटरक्षक बल (Indian Coast Guard) का स्थापना दिवस कब मनाया जाता है?", options: ["1 फरवरी", "15 जनवरी", "4 दिसंबर", "8 अक्टूबर"], answer: 0 },
+        { q: "57. भारतीय तटरक्षक बल (ICG) का आदर्श वाक्य (Motto) क्या है?", options: ["वयं रक्षामः (We Protect)", "शं नो वरुणः", "नभः स्पृशं दीप्तम्", "सेवा परमो धर्मः"], answer: 0 },
+        { q: "58. भारत की सबसे बड़ी मीठे पानी की झील 'वुलर झील' कहाँ स्थित है?", options: ["उत्तराखंड", "जम्मू-कश्मीर", "हिमाचल प्रदेश", "सिक्किम"], answer: 1 },
+        { q: "59. 'हीराकुंड बांध' किस नदी पर बनाया गया है?", options: ["गंगा नदी", "महानदी", "गोदावरी नदी", "कृष्णा नदी"], answer: 1 },
+        { q: "60. भारत के संविधान में मौलिक अधिकार (Fundamental Rights) किस देश के संविधान से लिए गए हैं?", options: ["ब्रिटेन", "अमेरिका (USA)", "रूस", "आयरलैंड"], answer: 1 }
     ];
 
     const container = document.getElementById('questions-container');
     questions.forEach((item, index) => {
-        let html = `<div class="question-box"><div class="question-text">${item.q}</div>`;
+        let html = "";
+        if (item.section) {
+            html += `<div class="section-badge">${item.section}</div>`;
+        }
+        html += `<div class="question-box"><div class="question-text">${item.q}</div>`;
         item.options.forEach((opt, i) => {
             html += `<label class="option"><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
         });
@@ -71,7 +146,10 @@
         let seconds = timeLeft % 60;
         seconds = seconds < 10 ? '0' + seconds : seconds;
         timerDisplay.textContent = `${minutes}:${seconds}`;
-        if (timeLeft <= 0) { clearInterval(countdown); submitTest(); }
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            submitTest();
+        }
         timeLeft--;
     }, 1000);
 
@@ -94,14 +172,15 @@
             }
         });
 
-        let totalScore = correct * 1; // No Negative Marking
+        let totalScore = correct * 1; // No Negative Marking in ICG
         document.getElementById('quiz-form').style.display = 'none';
         document.getElementById('result-box').style.display = 'block';
-        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / ${questions.length}`;
+        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / 60`;
         document.getElementById('stats').innerText = `सही: ${correct} | गलत: ${wrong} | छोड़े गए: ${unattempted}`;
         document.getElementById('solutions').innerHTML = solutionHTML;
         window.scrollTo(0, 0);
     }
 </script>
+
 </body>
 </html>
