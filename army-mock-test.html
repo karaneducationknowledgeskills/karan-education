@@ -3,58 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indian Army Agniveer Mock Test - Karan Education</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; }
-        .header { background-color: #1b4d3e; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-        .header h2 { margin: 0; font-size: 18px; }
-        .timer { background-color: #ff9800; color: #000; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-size: 16px; }
-        .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .question-box { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
-        .question-text { font-size: 17px; font-weight: bold; margin-bottom: 12px; color: #333; }
-        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
-        .option:hover { background: #e8f5e9; border-color: #1b4d3e; }
-        input[type="radio"] { margin-right: 10px; }
-        .submit-btn { background-color: #1b4d3e; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
-        .submit-btn:hover { background-color: #143a2f; }
-        #result-box { display: none; padding: 20px; background: #e8f5e9; border: 2px solid #1b4d3e; border-radius: 8px; margin-top: 20px; text-align: center; }
-        .score-card { font-size: 20px; font-weight: bold; color: #1b4d3e; margin: 10px 0; }
-        .correct { color: green; font-weight: bold; }
-        .wrong { color: red; font-weight: bold; }
-        .home-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px; }
-    </style>
-</head>
-<body>
-
-<div class="header">
-    <h2>🇮🇳 Indian Army Agniveer Mock Test</h2>
-    <div class="timer" id="timer">60:00</div>
-</div>
-
-<div class="container">
-    <p style="color: #555; font-size: 14px;"><b>निर्देश:</b> प्रत्येक सही उत्तर के लिए +2 अंक मिलेंगे और प्रत्येक गलत उत्तर के लिए 0.50 (1/4) अंक काटे जाएंगे।</p>
-    <hr>
-    
-    <form id="quiz-form">
-        <div id="questions-container"></div>
-        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test</button>
-    </form>
-
-    <div id="result-box">
-        <h2>📊 आपका परीक्षा परिणाम (Result)</h2>
-        <div class="score-card" id="final-score"></div>
-        <p id="stats"></p>
-        <div id="solutions" style="text-align: left; margin-top: 20px;"></div>
-        <a href="index.html" class="home-btn">⬅️ होमपेज पर वापस जाएं</a>
-    </div>
-</div>
-
-<script>
-    <!DOCTYPE html>
-<html lang="hi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Indian Army Agniveer Mock Test (50 Questions) - Karan Education</title>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; }
@@ -106,7 +54,6 @@
 
 <script>
     const questions = [
-        // भाग-1: सामान्य ज्ञान (GK: 1-15)
         { section: "भाग-1: सामान्य ज्ञान (General Knowledge)", q: "1. भारत का राष्ट्रीय आदर्श वाक्य 'सत्यमेव जयते' कहाँ से लिया गया है?", options: ["ऋग्वेद", "मुण्डकोपनिषद", "महाभारत", "अर्थशास्त्र"], answer: 1 },
         { q: "2. भारतीय थल सेना दिवस (Indian Army Day) प्रतिवर्ष कब मनाया जाता है?", options: ["15 जनवरी", "8 अक्टूबर", "4 दिसंबर", "26 जुलाई"], answer: 0 },
         { q: "3. 'काजीरंगा राष्ट्रीय उद्यान' किस राज्य में स्थित है?", options: ["पश्चिम बंगाल", "असम", "उत्तराखंड", "मध्य प्रदेश"], answer: 1 },
@@ -123,7 +70,6 @@
         { q: "14. विश्व स्वास्थ्य संगठन (WHO) का मुख्यालय कहाँ स्थित है?", options: ["न्यूयॉर्क", "पेरिस", "जिनेवा", "लंदन"], answer: 2 },
         { q: "15. 'गदर पार्टी' की स्थापना किसने की थी?", options: ["लाला हरदयाल", "भगत सिंह", "चंद्रशेखर आजाद", "सुभाष चंद्र बोस"], answer: 0 },
 
-        // भाग-2: सामान्य विज्ञान (General Science: 16-30)
         { section: "भाग-2: सामान्य विज्ञान (General Science)", q: "16. मनुष्य के शरीर की सबसे बड़ी हड्डी कौन सी है?", options: ["स्टेपीज", "फीमर (जाँघ की हड्डी)", "टिबिआ", "ह्यूमरस"], answer: 1 },
         { q: "17. विटामिन C की कमी से कौन सा रोग होता है?", options: ["रतौंधी", "बेरी-बेरी", "स्कर्वी", "रिकेट्स"], answer: 2 },
         { q: "18. जल का शुद्धतम रूप कौन सा है?", options: ["समुद्र का जल", "वर्षा का जल", "नल का जल", "कुएं का जल"], answer: 1 },
@@ -140,7 +86,6 @@
         { q: "29. बल्ब का फिलामेंट किस धातु का बना होता है?", options: ["तांबा", "टंगस्टन", "एल्युमिनियम", "लोहा"], answer: 1 },
         { q: "30. पत्तियों का हरा रंग किसकी उपस्थिति के कारण होता है?", options: ["क्लोरोफिल (पर्णहरित)", "जाइलम", "फ्लोएम", "कैरोटीन"], answer: 0 },
 
-        // भाग-3: गणित (Mathematics: 31-45)
         { section: "भाग-3: गणित (Mathematics)", q: "31. प्रथम 5 अभाज्य संख्याओं (Prime Numbers) का औसत क्या होगा?", options: ["5.6", "5.4", "5.0", "6.2"], answer: 0 },
         { q: "32. यदि किसी संख्या का 30%, 90 है, तो वह संख्या क्या होगी?", options: ["270", "300", "330", "250"], answer: 1 },
         { q: "33. एक रेलगाड़ी 72 किमी/घंटा की चाल से चल रही है, तो उसकी चाल मीटर/सेकंड में क्या होगी?", options: ["15 मी./से.", "20 मी./से.", "25 मी./से.", "18 मी./से."], answer: 1 },
@@ -157,7 +102,6 @@
         { q: "44. 0.5 × 0.05 का मान क्या होगा?", options: ["0.25", "0.025", "0.0025", "2.5"], answer: 1 },
         { q: "45. प्रथम 10 प्राकृतिक संख्याओं (Natural Numbers) का योग क्या होता है?", options: ["45", "50", "55", "60"], answer: 2 },
 
-        // भाग-4: रीजनिंग (Reasoning: 46-50)
         { section: "भाग-4: तर्कशक्ति (Reasoning)", q: "46. श्रेणी को पूरा करें: 2, 6, 12, 20, 30, ?", options: ["40", "42", "44", "36"], answer: 1 },
         { q: "47. यदि 'CAT' को '24' लिखा जाता है, तो 'DOG' को क्या लिखा जाएगा?", options: ["26", "28", "30", "25"], answer: 0 },
         { q: "48. विषम शब्द चुनिए (Odd One Out):", options: ["सेब", "आम", "आलू", "केला"], answer: 2 },
@@ -216,70 +160,6 @@
         document.getElementById('quiz-form').style.display = 'none';
         document.getElementById('result-box').style.display = 'block';
         document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / 100`;
-        document.getElementById('stats').innerText = `सही: ${correct} | गलत: ${wrong} | छोड़े गए: ${unattempted}`;
-        document.getElementById('solutions').innerHTML = solutionHTML;
-        window.scrollTo(0, 0);
-    }
-</script>
-
-</body>
-</html>
-        }
-    ];
-
-    // सवालों को स्क्रीन पर दिखाना
-    const container = document.getElementById('questions-container');
-    questions.forEach((item, index) => {
-        let html = `<div class="question-box">
-            <div class="question-text">${item.q}</div>`;
-        item.options.forEach((opt, i) => {
-            html += `<label class="option">
-                <input type="radio" name="q${index}" value="${i}"> ${opt}
-            </label>`;
-        });
-        html += `</div>`;
-        container.innerHTML += html;
-    });
-
-    // 60 मिनट का टाइमर
-    let timeLeft = 60 * 60; 
-    const timerDisplay = document.getElementById('timer');
-    const countdown = setInterval(() => {
-        let minutes = Math.floor(timeLeft / 60);
-        let seconds = timeLeft % 60;
-        seconds = seconds < 10 ? '0' + seconds : seconds;
-        timerDisplay.textContent = `${minutes}:${seconds}`;
-        if (timeLeft <= 0) {
-            clearInterval(countdown);
-            submitTest();
-        }
-        timeLeft--;
-    }, 1000);
-
-    // टेस्ट सबमिट और स्कोर कैलकुलेशन
-    function submitTest() {
-        clearInterval(countdown);
-        let correct = 0, wrong = 0, unattempted = 0;
-        let solutionHTML = "<h3>सही उत्तर (Answer Key):</h3>";
-
-        questions.forEach((item, index) => {
-            const selected = document.querySelector(`input[name="q${index}"]:checked`);
-            if (!selected) {
-                unattempted++;
-                solutionHTML += `<p>${item.q} <br><span style="color:orange;">छोड़ा गया (Unattempted)</span> | सही उत्तर: <b>${item.options[item.answer]}</b></p>`;
-            } else if (parseInt(selected.value) === item.answer) {
-                correct++;
-                solutionHTML += `<p>${item.q} <br><span class="correct">✔ आपका उत्तर सही है: ${item.options[item.answer]}</span></p>`;
-            } else {
-                wrong++;
-                solutionHTML += `<p>${item.q} <br><span class="wrong">✘ आपका उत्तर गलत है</span> | सही उत्तर: <b>${item.options[item.answer]}</b></p>`;
-            }
-        });
-
-        let totalScore = (correct * 2) - (wrong * 0.50);
-        document.getElementById('quiz-form').style.display = 'none';
-        document.getElementById('result-box').style.display = 'block';
-        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / ${questions.length * 2}`;
         document.getElementById('stats').innerText = `सही: ${correct} | गलत: ${wrong} | छोड़े गए: ${unattempted}`;
         document.getElementById('solutions').innerHTML = solutionHTML;
         window.scrollTo(0, 0);
