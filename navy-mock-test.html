@@ -3,21 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indian Navy Agniveer Mock Test - Karan Education</title>
+    <title>Indian Navy Agniveer Mock Test (50 Questions) - Karan Education</title>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f0f4f8; margin: 0; padding: 0; }
         .header { background-color: #003366; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
         .header h2 { margin: 0; font-size: 18px; }
         .timer { background-color: #ff9800; color: #000; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-size: 16px; }
         .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .question-box { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
-        .question-text { font-size: 17px; font-weight: bold; margin-bottom: 12px; color: #333; }
-        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; }
+        .section-badge { background: #e3f2fd; color: #003366; padding: 6px 12px; border-left: 4px solid #003366; font-weight: bold; margin: 25px 0 15px 0; font-size: 16px; }
+        .question-box { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
+        .question-text { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #222; }
+        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 6px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
         .option:hover { background: #e3f2fd; border-color: #003366; }
         input[type="radio"] { margin-right: 10px; }
-        .submit-btn { background-color: #003366; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        .submit-btn { background-color: #003366; color: white; border: none; padding: 14px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 20px; }
+        .submit-btn:hover { background-color: #002244; }
         #result-box { display: none; padding: 20px; background: #e3f2fd; border: 2px solid #003366; border-radius: 8px; margin-top: 20px; text-align: center; }
-        .score-card { font-size: 20px; font-weight: bold; color: #003366; margin: 10px 0; }
+        .score-card { font-size: 22px; font-weight: bold; color: #003366; margin: 10px 0; }
         .correct { color: green; font-weight: bold; }
         .wrong { color: red; font-weight: bold; }
         .home-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px; }
@@ -27,36 +29,97 @@
 
 <div class="header">
     <h2>⚓ Indian Navy Agniveer Mock Test</h2>
-    <div class="timer" id="timer">60:00</div>
+    <div class="timer" id="timer">45:00</div>
 </div>
 
 <div class="container">
-    <p style="color: #555; font-size: 14px;"><b>निर्देश:</b> प्रत्येक सही उत्तर के लिए +1 अंक मिलेगा और प्रत्येक गलत उत्तर के लिए 0.25 (1/4) अंक काटे जाएंगे।</p>
-    <hr>
+    <p style="color: #444; font-size: 14px; background: #fff8e1; padding: 10px; border-radius: 5px; border: 1px solid #ffe082;">
+        <b>परीक्षा निर्देश:</b> कुल प्रश्न: 50 | कुल अंक: 50 | समय: 45 मिनट<br>
+        प्रत्येक सही उत्तर के लिए <b>+1 अंक</b> मिलेगा और गलत उत्तर के लिए <b>0.25 अंक</b> काटे जाएंगे।
+    </p>
+    
     <form id="quiz-form">
         <div id="questions-container"></div>
-        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test</button>
+        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test (परीक्षा जमा करें)</button>
     </form>
 
     <div id="result-box">
         <h2>📊 आपका परीक्षा परिणाम (Result)</h2>
         <div class="score-card" id="final-score"></div>
-        <p id="stats"></p>
-        <div id="solutions" style="text-align: left; margin-top: 20px;"></div>
+        <p id="stats" style="font-size: 16px; font-weight: bold;"></p>
+        <div id="solutions" style="text-align: left; margin-top: 20px; background: white; padding: 15px; border-radius: 8px;"></div>
         <a href="index.html" class="home-btn">⬅️ होमपेज पर वापस जाएं</a>
     </div>
 </div>
 
 <script>
     const questions = [
-        { q: "1. भारतीय नौसेना दिवस (Indian Navy Day) कब मनाया जाता है?", options: ["15 जनवरी", "8 अक्टूबर", "4 दिसंबर", "26 जुलाई"], answer: 2 },
-        { q: "2. Choose the correct synonym of 'BRAVE':", options: ["Coward", "Courageous", "Weak", "Timid"], answer: 1 },
-        { q: "3. ध्वनि की चाल (Speed of Sound) सबसे अधिक किसमें होती है?", options: ["वायु (Air)", "जल (Water)", "इस्पात/ठोस (Steel)", "निर्वात (Vacuum)"], answer: 2 }
+        // भाग-1: सामान्य ज्ञान (General Awareness: 1-15)
+        { section: "भाग-1: सामान्य ज्ञान (General Awareness)", q: "1. भारतीय नौसेना दिवस (Indian Navy Day) प्रतिवर्ष कब मनाया जाता है?", options: ["15 जनवरी", "8 अक्टूबर", "4 दिसंबर", "26 जुलाई"], answer: 2 },
+        { q: "2. भारतीय नौसेना का आदर्श वाक्य (Motto) क्या है?", options: ["नभः स्पृशं दीप्तम्", "शं नो वरुणः", "वयं रक्षामः", "सेवा परमो धर्मः"], answer: 1 },
+        { q: "3. भारत का सबसे बड़ा बंदरगाह (Port) कौन सा है?", options: ["चेन्नई बंदरगाह", "कांडला बंदरगाह", "मुंबई बंदरगाह", "कोच्चि बंदरगाह"], answer: 2 },
+        { q: "4. 'चिल्का झील' (जहाँ नौसेना का प्रशिक्षण केंद्र INS Chilka है) किस राज्य में स्थित है?", options: ["आंध्र प्रदेश", "ओडिशा", "केरल", "पश्चिम बंगाल"], answer: 1 },
+        { q: "5. भारत का पहला स्वदेशी विमानवाहक पोत (Aircraft Carrier) कौन सा है?", options: ["INS विक्रमादित्य", "INS विक्रांत (IAC-1)", "INS अरिहंत", "INS कलवरी"], answer: 1 },
+        { q: "6. स्वेज नहर (Suez Canal) किन दो सागरों को जोड़ती है?", options: ["भूमध्य सागर और लाल सागर", "काला सागर और भूमध्य सागर", "लाल सागर और अरब सागर", "प्रशांत महासागर और अटलांटिक महासागर"], answer: 0 },
+        { q: "7. 'राष्ट्रीय रक्षा अकादमी' (NDA) कहाँ स्थित है?", options: ["देहरादून", "खडकवासला (पुणे)", "वेलिंग्टन", "महू"], answer: 1 },
+        { q: "8. भारत के किस राज्य में 'लोनार झील' स्थित है?", options: ["राजस्थान", "महाराष्ट्र", "गुजरात", "मध्य प्रदेश"], answer: 1 },
+        { q: "9. 'डिस्कवरी ऑफ इंडिया' (Discovery of India) पुस्तक के लेखक कौन हैं?", options: ["महात्मा गांधी", "पंडित जवाहरलाल नेहरू", "रवींद्रनाथ टैगोर", "डॉ. राजेंद्र प्रसाद"], answer: 1 },
+        { q: "10. भारत में सबसे अधिक वर्षा कहाँ होती है?", options: ["चेरापूंजी", "मासिनराम (मेघालय)", "शिमला", "महाबलेश्वर"], answer: 1 },
+        { q: "11. संयुक्त राष्ट्र संघ (UNO) की स्थापना कब हुई थी?", options: ["24 अक्टूबर 1945", "10 दिसंबर 1948", "15 अगस्त 1947", "26 जनवरी 1950"], answer: 0 },
+        { q: "12. 'आगा खान कप' (Aga Khan Cup) किस खेल से संबंधित है?", options: ["फुटबॉल", "हॉकी", "क्रिकेट", "बैडमिंटन"], answer: 1 },
+        { q: "13. भारतीय संविधान की किस अनुसूची में 22 भाषाओं का उल्लेख है?", options: ["सातवीं अनुसूची", "आठवीं अनुसूची", "नौवीं अनुसूची", "दसवीं अनुसूची"], answer: 1 },
+        { q: "14. 'विश्व पर्यावरण दिवस' कब मनाया जाता है?", options: ["5 जून", "22 अप्रैल", "16 सितंबर", "11 जुलाई"], answer: 0 },
+        { q: "15. भारत की पहली महिला राज्यपाल कौन थीं?", options: ["सुचेता कृपलानी", "सरोजिनी नायडू", "इंदिरा गांधी", "विजयलक्ष्मी पंडित"], answer: 1 },
+
+        // भाग-2: सामान्य विज्ञान (General Science: 16-30)
+        { section: "भाग-2: सामान्य विज्ञान (General Science)", q: "16. ध्वनि की चाल (Speed of Sound) सबसे अधिक किस माध्यम में होती है?", options: ["वायु (Gas)", "जल (Liquid)", "इस्पात/ठोस (Solid)", "निर्वात (Vacuum)"], answer: 2 },
+        { q: "17. पनडुब्बी के अंदर से बाहर की वस्तुओं को देखने के लिए किस यंत्र का उपयोग किया जाता है?", options: ["टेलीस्कोप", "पेरिस्कोप (Periscope)", "माइक्रोस्कोप", "बायनोकुलर"], answer: 1 },
+        { q: "18. समुद्र की गहराई मापने के लिए किस यंत्र का प्रयोग किया जाता है?", options: ["बैरोमीटर", "फैदोमीटर (Fathometer)", "अल्टीमीटर", "हाइड्रोमीटर"], answer: 1 },
+        { q: "19. न्यूटन का कौन सा नियम 'जड़त्व का नियम' (Law of Inertia) कहलाता है?", options: ["प्रथम नियम", "द्वितीय नियम", "तृतीय नियम", "गुरुत्वाकर्षण नियम"], answer: 0 },
+        { q: "20. स्पष्ट दृष्टि की न्यूनतम दूरी (Least Distance of Distinct Vision) कितनी होती है?", options: ["15 सेमी", "25 सेमी", "50 सेमी", "अनंत"], answer: 1 },
+        { q: "21. निकट दृष्टि दोष (Myopia) को दूर करने के लिए किस लेंस का उपयोग होता है?", options: ["उत्तल लेंस (Convex)", "अवतल लेंस (Concave)", "बेलनाकार लेंस", "द्विफोकसी लेंस"], answer: 1 },
+        { q: "22. विद्युत आवेश (Electric Charge) का SI मात्रक क्या है?", options: ["एम्पियर", "कूलॉम (Coulomb)", "वोल्ट", "ओम"], answer: 1 },
+        { q: "23. कौन सी गैस 'गोबर गैस' या 'बायोगैस' का मुख्य घटक है?", options: ["ब्यूटेन", "मीथेन (CH₄)", "प्रोपेन", "एथेन"], answer: 1 },
+        { q: "24. खाने के सोडे (Baking Soda) का रासायनिक सूत्र क्या है?", options: ["Na₂CO₃", "NaHCO₃", "NaCl", "NaOH"], answer: 1 },
+        { q: "25. प्रकाश के किस रंग का तरंगदैर्ध्य (Wavelength) सबसे अधिक होता है?", options: ["बैंगनी (Violet)", "नीला (Blue)", "हरा (Green)", "लाल (Red)"], answer: 3 },
+        { q: "26. मनुष्य के हृदय में कितने कक्ष (Chambers) होते हैं?", options: ["2", "3", "4", "5"], answer: 2 },
+        { q: "27. कौन सा रक्त समूह (Blood Group) 'सर्वदाता' (Universal Donor) कहलाता है?", options: ["A", "B", "AB", "O"], answer: 3 },
+        { q: "28. वायुमंडलीय दाब (Atmospheric Pressure) को मापने वाला यंत्र कौन सा है?", options: ["थर्मामीटर", "बैरोमीटर", "लैक्टोमीटर", "अमीटर"], answer: 1 },
+        { q: "29. ध्वनि की तीव्रता (Intensity of Sound) किस इकाई में मापी जाती है?", options: ["हर्ट्ज", "डेसीबल (dB)", "वाट", "पास्कल"], answer: 1 },
+        { q: "30. लोहे पर जंग लगना (Rusting of Iron) किस प्रकार का परिवर्तन है?", options: ["भौतिक परिवर्तन", "रासायनिक परिवर्तन", "जैविक परिवर्तन", "इनमें से कोई नहीं"], answer: 1 },
+
+        // भाग-3: गणित (Mathematics: 31-40)
+        { section: "भाग-3: गणित (Mathematics)", q: "31. sin 30° + cos 60° का मान क्या होगा?", options: ["0", "1", "1/2", "√3"], answer: 1 },
+        { q: "32. यदि एक नाव शांत जल में 10 किमी/घंटा की चाल से चलती है और धारा की चाल 2 किमी/घंटा है, तो धारा की दिशा में नाव की चाल क्या होगी?", options: ["8 किमी/घंटा", "12 किमी/घंटा", "20 किमी/घंटा", "5 किमी/घंटा"], answer: 1 },
+        { q: "33. एक वृत्त की परिधि (Circumference) 44 सेमी है, तो उसकी त्रिज्या (Radius) क्या होगी?", options: ["7 सेमी", "14 सेमी", "21 सेमी", "3.5 सेमी"], answer: 0 },
+        { q: "34. यदि A : B = 2 : 3 और B : C = 4 : 5 है, तो A : C का अनुपात क्या होगा?", options: ["8 : 15", "6 : 15", "8 : 12", "2 : 5"], answer: 0 },
+        { q: "35. एक परीक्षा में 80% छात्र उत्तीर्ण हुए। यदि अनुत्तीर्ण छात्रों की संख्या 40 है, तो कुल छात्रों की संख्या कितनी है?", options: ["160", "200", "240", "180"], answer: 1 },
+        { q: "36. 3, 5, 7, 9, 11 का माध्य (Mean) क्या होगा?", options: ["6", "7", "8", "9"], answer: 1 },
+        { q: "37. एक घन (Cube) की भुजा 4 सेमी है, तो उसका आयतन (Volume) क्या होगा?", options: ["16 घन सेमी", "32 घन सेमी", "64 घन सेमी", "48 घन सेमी"], answer: 2 },
+        { q: "38. यदि 2x - 3 = 9 है, तो x का मान क्या होगा?", options: ["3", "4", "6", "12"], answer: 2 },
+        { q: "39. किसी वस्तु को ₹ 600 में बेचने पर 20% का लाभ होता है, तो वस्तु का क्रय मूल्य (Cost Price) क्या है?", options: ["₹ 480", "₹ 500", "₹ 520", "₹ 550"], answer: 1 },
+        { q: "40. log₁₀(100) का मान क्या होता है?", options: ["1", "2", "10", "100"], answer: 1 },
+
+        // भाग-4: अंग्रेजी (English: 41-50)
+        { section: "भाग-4: अंग्रेजी (English)", q: "41. Choose the correct synonym of 'BRAVE':", options: ["Coward", "Courageous", "Weak", "Timid"], answer: 1 },
+        { q: "42. Choose the correct antonym of 'ANCIENT':", options: ["Old", "Modern", "Historic", "Past"], answer: 1 },
+        { q: "43. Fill in the blank: He has been living here _____ 2015.", options: ["for", "since", "from", "by"], answer: 1 },
+        { q: "44. Find the correctly spelt word:", options: ["Recieve", "Receive", "Receve", "Recive"], answer: 1 },
+        { q: "45. One word substitution: 'A person who loves his country'", options: ["Traitor", "Patriot", "Martyr", "Pilgrim"], answer: 1 },
+        { q: "46. Fill in the blank: She is afraid _____ dogs.", options: ["from", "with", "of", "by"], answer: 2 },
+        { q: "47. Change into Passive Voice: 'Ram writes a letter.'", options: ["A letter is written by Ram.", "A letter was written by Ram.", "A letter is being written by Ram.", "A letter has been written by Ram."], answer: 0 },
+        { q: "48. Choose the plural form of 'CHILD':", options: ["Childs", "Children", "Childrens", "Childes"], answer: 1 },
+        { q: "49. Fill in the blank: _____ Ganga is a sacred river.", options: ["A", "An", "The", "No article"], answer: 2 },
+        { q: "50. Identify the adjective in the sentence: 'He is an honest man.'", options: ["He", "is", "honest", "man"], answer: 2 }
     ];
 
     const container = document.getElementById('questions-container');
     questions.forEach((item, index) => {
-        let html = `<div class="question-box"><div class="question-text">${item.q}</div>`;
+        let html = "";
+        if (item.section) {
+            html += `<div class="section-badge">${item.section}</div>`;
+        }
+        html += `<div class="question-box"><div class="question-text">${item.q}</div>`;
         item.options.forEach((opt, i) => {
             html += `<label class="option"><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
         });
@@ -64,14 +127,17 @@
         container.innerHTML += html;
     });
 
-    let timeLeft = 60 * 60; 
+    let timeLeft = 45 * 60; 
     const timerDisplay = document.getElementById('timer');
     const countdown = setInterval(() => {
         let minutes = Math.floor(timeLeft / 60);
         let seconds = timeLeft % 60;
         seconds = seconds < 10 ? '0' + seconds : seconds;
         timerDisplay.textContent = `${minutes}:${seconds}`;
-        if (timeLeft <= 0) { clearInterval(countdown); submitTest(); }
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            submitTest();
+        }
         timeLeft--;
     }, 1000);
 
@@ -97,11 +163,12 @@
         let totalScore = (correct * 1) - (wrong * 0.25);
         document.getElementById('quiz-form').style.display = 'none';
         document.getElementById('result-box').style.display = 'block';
-        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / ${questions.length}`;
+        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / 50`;
         document.getElementById('stats').innerText = `सही: ${correct} | गलत: ${wrong} | छोड़े गए: ${unattempted}`;
         document.getElementById('solutions').innerHTML = solutionHTML;
         window.scrollTo(0, 0);
     }
 </script>
+
 </body>
 </html>
