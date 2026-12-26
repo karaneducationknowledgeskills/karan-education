@@ -1,55 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org/schemas/sitemap/0.9)
+<urlset xmlns="http://sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://karaneducation.com</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://karaneducation.com/</loc>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://karaneducation.com</mock-test.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://karaneducation.com</subject-quiz.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://karaneducation.com</up-police.html</loc>
+    <loc>https://karaneducation.com/mock-test.html</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://karaneducation.com</mp-police.html</loc>
+    <loc>https://karaneducation.com/subject-quiz.html</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://karaneducation.com</maharashtra-police.html</loc>
+    <loc>https://karaneducation.com/up-police.html</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://karaneducation.com</delhi-police.html</loc>
+    <loc>https://karaneducation.com/mp-police.html</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://karaneducation.com</rajasthan-police.html</loc>
+    <loc>https://karaneducation.com/maharashtra-police.html</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://karaneducation.com</bihar-police.html</loc>
+    <loc>https://karaneducation.com/delhi-police.html</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://karaneducation.com</cg-police.html</loc>
+    <loc>https://karaneducation.com/rajasthan-police.html</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
-  </url>  
-  
+  </url>
+  <url>
+    <loc>https://karaneducation.com/bihar-police.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://karaneducation.com/cg-police.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
 </urlset>
