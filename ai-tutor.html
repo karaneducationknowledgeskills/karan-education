@@ -32,7 +32,7 @@
     button.send-btn:hover { background: #1557b0; }
     .plus-btn { background: #fbbc04; color: #222; border: none; border-radius: 8px; font-size: 20px; font-weight: bold; padding: 10px 14px; cursor: pointer; }
     .mic-btn { background: #34a853; color: white; border: none; border-radius: 8px; font-size: 18px; padding: 11px 13px; cursor: pointer; }
-    .mic-btn.listening { background: #ea4335; animation: pulse 1s infinite; }
+    .mic-btn.recording { background: #ea4335; animation: pulse 1s infinite; }
     @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
     .back-link { display: block; text-align: center; margin-top: 15px; color: #1a73e8; text-decoration: none; font-size: 14px; }
   </style>
@@ -44,7 +44,7 @@
     
     <div class="chat-box" id="chatBox">
       <div class="msg ai-msg">
-        <div>नमस्ते! मैं Karan Education का AI टीचर हूँ। आप अपना सवाल लिखकर, बोलकर, कैमरा से फोटो खींचकर या गैलरी/फाइल अपलोड करके पूछ सकते हैं!</div>
+        <div>नमस्ते! मैं Karan Education का AI टीचर हूँ। आप अपना सवाल लिखकर, माइक (🎤) से बोलकर, या फोटो/फाइल अपलोड करके पूछ सकते हैं!</div>
         <button class="speak-btn" onclick="speakText(this)">🔊 सुनें</button>
       </div>
     </div>
@@ -68,7 +68,7 @@
     <div class="input-area">
       <button class="plus-btn" onclick="toggleAttachMenu()" title="फोटो या फाइल जोड़ें">+</button>
       <input type="text" id="userInput" placeholder="यहाँ लिखें, 🎤 बोलें या + दबाएं..." onkeypress="if(event.key==='Enter') askAI()">
-      <button class="mic-btn" id="micBtn" onclick="startVoice()" title="बोलकर पूछें">🎤</button>
+      <button class="mic-btn" id="micBtn" onclick="toggleAudioRecording()" title="आवाज़ रिकॉर्ड करके पूछें">🎤</button>
       <button class="send-btn" onclick="askAI()">पूछें</button>
     </div>
 
@@ -80,6 +80,10 @@
     let selectedFileBase64 = null;
     let selectedFileMime = null;
     let selectedFileName = null;
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
 
     function speakText(btn) {
       if (!('speechSynthesis' in window)) {
@@ -99,12 +103,8 @@
       utterance.rate = 0.95;
 
       btn.innerText = "⏹️ रोकें";
-      utterance.onend = function() {
-        btn.innerText = "🔊 सुनें";
-      };
-      utterance.onerror = function() {
-        btn.innerText = "🔊 सुनें";
-      };
+      utterance.onend = function() { btn.innerText = "🔊 सुनें"; };
+      utterance.onerror = function() { btn.innerText = "🔊 सुनें"; };
 
       window.speechSynthesis.speak(utterance);
     }
@@ -174,40 +174,86 @@
       document.getElementById("previewBox").style.display = "none";
     }
 
-    function startVoice() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        alert("आपका ब्राउज़र वॉयस टाइपिंग सपोर्ट नहीं करता। कृपया Google Chrome का उपयोग करें।");
-        return;
-      }
-
-      const recognition = new SpeechRecognition();
-      recognition.lang = "hi-IN";
-      recognition.interimResults = false;
-
+    async function toggleAudioRecording() {
       const micBtn = document.getElementById("micBtn");
       const input = document.getElementById("userInput");
 
-      recognition.onstart = function() {
-        micBtn.classList.add("listening");
-        input.placeholder = "सुन रहा हूँ... अब बोलिए 🎙️";
-      };
-
-      recognition.onresult = function(event) {
-        input.value = event.results[0][0].transcript;
-        askAI();
-      };
-
-      recognition.onerror = function() {
-        alert("आवाज़ साफ़ सुनाई नहीं दी, कृपया दोबारा 🎤 दबाकर बोलें।");
-      };
-
-      recognition.onend = function() {
-        micBtn.classList.remove("listening");
+      if (isRecording && mediaRecorder) {
+        mediaRecorder.stop();
+        isRecording = false;
+        micBtn.classList.remove("recording");
+        micBtn.innerText = "🎤";
         input.placeholder = "यहाँ लिखें, 🎤 बोलें या + दबाएं...";
-      };
+        return;
+      }
 
-      recognition.start();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        
+        let options = {};
+        if (MediaRecorder.isTypeSupported('audio/mp4')) {
+          options = { mimeType: 'audio/mp4' };
+        } else if (MediaRecorder.isTypeSupported('audio/webm')) {
+          options = { mimeType: 'audio/webm' };
+        }
+
+        mediaRecorder = new MediaRecorder(stream, options);
+
+        mediaRecorder.ondataavailable = function(event) {
+          if (event.data.size > 0) {
+            audioChunks.push(event.data);
+          }
+        };
+
+        mediaRecorder.onstop = function() {
+          stream.getTracks().forEach(track => track.stop());
+          const mimeType = mediaRecorder.mimeType || "audio/mp4";
+          const audioBlob = new Blob(audioChunks, { type: mimeType });
+          
+          const reader = new FileReader();
+          reader.onloadend = function() {
+            const base64Audio = reader.result.split(",")[1];
+            sendAudioToAI(base64Audio, mimeType);
+          };
+          reader.readAsDataURL(audioBlob);
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        micBtn.classList.add("recording");
+        micBtn.innerText = "⏹️";
+        input.placeholder = "बोलिए... रुकने के लिए लाल बटन ⏹️ दबाएं";
+      } catch (err) {
+        alert("कृपया ब्राउज़र में माइक (Microphone) की अनुमति दें।");
+      }
+    }
+
+    async function sendAudioToAI(base64Audio, audioMime) {
+      const chatBox = document.getElementById("chatBox");
+      chatBox.innerHTML += `<div class="msg user-msg">🎙️ वॉइस सवाल भेजा गया...</div>`;
+      
+      const loadingId = "loading-" + Date.now();
+      chatBox.innerHTML += `<div class="msg ai-msg" id="${loadingId}">आपकी आवाज़ सुन रहा हूँ... ⏳</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            audioData: base64Audio,
+            audioMime: audioMime
+          })
+        });
+        const data = await res.json();
+        const aiBubble = document.getElementById(loadingId);
+        aiBubble.innerHTML = `<div></div><button class="speak-btn" onclick="speakText(this)">🔊 सुनें</button>`;
+        aiBubble.firstElementChild.innerText = data.answer;
+      } catch (err) {
+        document.getElementById(loadingId).innerText = "नेटवर्क त्रुटि! कृपया दोबारा प्रयास करें।";
+      }
+      chatBox.scrollTop = chatBox.scrollHeight;
     }
 
     async function askAI() {
@@ -235,7 +281,7 @@
       clearAttachment();
 
       const loadingId = "loading-" + Date.now();
-      chatBox.innerHTML += `<div class="msg ai-msg" id="${loadingId}">फाइल और सवाल पढ़ रहा हूँ... ⏳</div>`;
+      chatBox.innerHTML += `<div class="msg ai-msg" id="${loadingId}">सवाल पढ़ रहा हूँ... ⏳</div>`;
       chatBox.scrollTop = chatBox.scrollHeight;
 
       try {
