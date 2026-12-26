@@ -3,171 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maharashtra Police Bharti Mock Test 2026 - Karan Education</title>
+    <title>Maharashtra Police Bharti Full 100 Questions Mock Test 2026 - Karan Education</title>
     <!-- Google AdSense Code -->
     <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; }
         header { background-color: #003366; color: white; padding: 15px 20px; text-align: center; }
-        header h1 { margin: 0; font-size: 24px; }
+        header h1 { margin: 0; font-size: 22px; }
         .nav-bar { background-color: #002244; padding: 10px; text-align: center; }
-        .nav-bar a { color: white; text-decoration: none; margin: 0 12px; font-weight: bold; }
-        .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .info-box { background-color: #eef5ff; padding: 15px; border-left: 4px solid #003366; margin-bottom: 20px; line-height: 1.6; }
+        .nav-bar a { color: white; text-decoration: none; margin: 0 10px; font-weight: bold; font-size: 14px; }
+        .timer-bar { position: sticky; top: 0; background-color: #d9534f; color: white; padding: 10px; text-align: center; font-size: 18px; font-weight: bold; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .container { max-width: 850px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .exam-details { background-color: #eef5ff; padding: 15px; border-left: 5px solid #003366; margin-bottom: 20px; border-radius: 4px; }
+        .exam-details h2 { margin-top: 0; color: #003366; font-size: 20px; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; font-size: 14px; }
+        .detail-item { background: white; padding: 10px; border-radius: 5px; border: 1px solid #cce0ff; }
         .question { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
-        .question h3 { font-size: 18px; margin-bottom: 10px; color: #003366; }
-        .options label { display: block; margin: 8px 0; cursor: pointer; padding: 8px; background: #f9f9f9; border-radius: 4px; border: 1px solid #e0e0e0; }
+        .question h3 { font-size: 17px; margin-bottom: 10px; color: #003366; }
+        .options label { display: block; margin: 6px 0; cursor: pointer; padding: 8px; background: #f9f9f9; border-radius: 4px; border: 1px solid #e0e0e0; }
         .options label:hover { background: #e9ecef; }
-        .btn { background-color: #28a745; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; display: block; width: 100%; margin-top: 20px; }
+        .btn { background-color: #28a745; color: white; border: none; padding: 15px; font-size: 18px; border-radius: 5px; cursor: pointer; display: block; width: 100%; margin-top: 20px; font-weight: bold; }
         .btn:hover { background-color: #218838; }
-        #result { margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; font-size: 18px; font-weight: bold; display: none; text-align: center; }
-        .explanation { display: none; margin-top: 10px; padding: 10px; background-color: #fff3cd; border-left: 4px solid #ffc107; font-size: 14px; }
+        #result { margin-top: 20px; padding: 20px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; font-size: 18px; display: none; text-align: center; }
+        .explanation { display: none; margin-top: 10px; padding: 8px; background-color: #fff3cd; border-left: 4px solid #ffc107; font-size: 14px; }
         footer { text-align: center; padding: 15px; background: #003366; color: white; margin-top: 30px; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>Karan Education - Maharashtra Police Bharti Mock Test</h1>
+    <h1>Karan Education - Maharashtra Police Bharti Full Mock Test (100 Marks)</h1>
 </header>
 
 <div class="nav-bar">
-    <a href="index.html">Home (होमपेज)</a>
+    <a href="index.html">Home</a>
     <a href="up-police.html">UP Police</a>
     <a href="mp-police.html">MP Police</a>
     <a href="maharashtra-police.html">Maharashtra Police</a>
+    <a href="delhi-police.html">Delhi Police</a>
+    <a href="rajasthan-police.html">Rajasthan</a>
+    <a href="bihar-police.html">Bihar</a>
+    <a href="cg-police.html">CG Police</a>
+</div>
+
+<div class="timer-bar">
+    ⏳ शिल्लक वेळ (Exam Time): <span id="timer">90:00</span> | एकूण प्रश्न: 100
 </div>
 
 <div class="container">
-    <div class="info-box">
-        <h2>महाराष्ट्र पोलीस भरती सराव चाचणी (Maharashtra Police Practice Set)</h2>
-        <p>महाराष्ट्र पोलीस शिपाई व SRPF भरती परीक्षेच्या तयारीसाठी ही विशेष ऑनलाइन सराव चाचणी तयार करण्यात आली आहे. यामध्ये सामान्य ज्ञान (Maharashtra GK), मराठी व्याकरण, आणि बुद्धिमत्ता चाचणीचे महत्त्वाचे प्रश्न समाविष्ट केले आहेत. सर्व प्रश्न सोडवून खालील सबमिट बटणावर क्लिक करा आणि तुमचा निकाल व स्पष्टीकरण पहा.</p>
+    <div class="exam-details">
+        <h2>महाराष्ट्र पोलीस भरती परीक्षा 2026 - संपूर्ण 100 प्रश्नांची सराव चाचणी</h2>
+        <p>महाराष्ट्र पोलीस शिपाई, चालक व SRPF पदांच्या लेखी परीक्षेच्या नवीन पॅटर्ननुसार ही संपूर्ण 100 प्रश्नांची चाचणी तयार केली आहे:</p>
+        <div class="details-grid">
+            <div class="detail-item"><strong>📌 पदे (Posts):</strong> पोलीस शिपाई, चालक, SRPF</div>
+            <div class="detail-item"><strong>📝 एकूण प्रश्न:</strong> 100 प्रश्न (100 गुण)</div>
+            <div class="detail-item"><strong>⏱️ परीक्षेचा वेळ:</strong> 90 मिनिटे (1.5 तास)</div>
+            <div class="detail-item"><strong>❌ निगेटिव्ह मार्किंग:</strong> नाही (0 गुण कपात)</div>
+            <div class="detail-item"><strong>✅ बरोबर उत्तर:</strong> +1 गुण प्रति प्रश्न</div>
+            <div class="detail-item"><strong>📚 विषय:</strong> मराठी, GK, गणित, बुद्धिमत्ता</div>
+        </div>
     </div>
 
-    <form id="quizForm">
-        <!-- Question 1 -->
-        <div class="question">
-            <h3>1. महाराष्ट्राचे राज्य फुलपाखरू (State Butterfly) कोणते आहे?</h3>
-            <div class="options">
-                <label><input type="radio" name="q1" value="a"> ब्लू मॉरमॉन (Blue Mormon)</label>
-                <label><input type="radio" name="q1" value="b"> मोनार्क</label>
-                <label><input type="radio" name="q1" value="c"> कॉमन जेझेबेल</label>
-                <label><input type="radio" name="q1" value="d"> यापैकी नाही</label>
-            </div>
-            <div class="explanation" id="exp1"><strong>बरोबर उत्तर:</strong> ब्लू मॉरमॉन (Blue Mormon). राज्य फुलपाखरू घोषित करणारे महाराष्ट्र हे देशातील पहिले राज्य आहे.</div>
-        </div>
-
-        <!-- Question 2 -->
-        <div class="question">
-            <h3>2. छत्रपती शिवाजी महाराजांचा राज्याभिषेक कोणत्या किल्ल्यावर झाला?</h3>
-            <div class="options">
-                <label><input type="radio" name="q2" value="a"> प्रतापगड</label>
-                <label><input type="radio" name="q2" value="b"> रायगड</label>
-                <label><input type="radio" name="q2" value="c"> शिवनेरी</label>
-                <label><input type="radio" name="q2" value="d"> सिंहगड</label>
-            </div>
-            <div class="explanation" id="exp2"><strong>बरोबर उत्तर:</strong> रायगड. (6 जून 1674 रोजी रायगड किल्ल्यावर राज्याभिषेक झाला.)</div>
-        </div>
-
-        <!-- Question 3 -->
-        <div class="question">
-            <h3>3. महाराष्ट्रातील सर्वात उंच शिखर कोणते आहे?</h3>
-            <div class="options">
-                <label><input type="radio" name="q3" value="a"> साल्हेर</label>
-                <label><input type="radio" name="q3" value="b"> महाबळेश्वर</label>
-                <label><input type="radio" name="q3" value="c"> कळसूबाई</label>
-                <label><input type="radio" name="q3" value="d"> तोरणा</label>
-            </div>
-            <div class="explanation" id="exp3"><strong>बरोबर उत्तर:</strong> कळसूबाई (उंची 1646 मीटर, अहिल्यानगर/नाशिक जिल्हा सीमा).</div>
-        </div>
-
-        <!-- Question 4 -->
-        <div class="question">
-            <h3>4. 'महाराष्ट्र पोलीस दलाचे' ब्रीदवाक्य (Motto) कोणते आहे?</h3>
-            <div class="options">
-                <label><input type="radio" name="q4" value="a"> सत्यमेव जयते</label>
-                <label><input type="radio" name="q4" value="b"> सद्रक्षणाय खलनिग्रहणाय</label>
-                <label><input type="radio" name="q4" value="c"> सेवा परमो धर्मः</label>
-                <label><input type="radio" name="q4" value="d"> शांती सेवा न्याय</label>
-            </div>
-            <div class="explanation" id="exp4"><strong>बरोबर उत्तर:</strong> सद्रक्षणाय खलनिग्रहणाय (सज्जनांचे रक्षण करणे आणि दुर्जनांचा नाश करणे).</div>
-        </div>
-
-        <!-- Question 5 -->
-        <div class="question">
-            <h3>5. 'कमळ' या शब्दाचा समानार्थी शब्द ओळखा.</h3>
-            <div class="options">
-                <label><input type="radio" name="q5" value="a"> पंकज</label>
-                <label><input type="radio" name="q5" value="b"> सुमन</label>
-                <label><input type="radio" name="q5" value="c"> जलद</label>
-                <label><input type="radio" name="q5" value="d"> वारी</label>
-            </div>
-            <div class="explanation" id="exp5"><strong>बरोबर उत्तर:</strong> पंकज (चिखलात जन्मणारे - कमळ, राजीव, सरोज).</div>
-        </div>
-
-        <!-- Question 6 -->
-        <div class="question">
-            <h3>6. महाराष्ट्रात सध्या एकूण किती जिल्हे आहेत?</h3>
-            <div class="options">
-                <label><input type="radio" name="q6" value="a"> 34</label>
-                <label><input type="radio" name="q6" value="b"> 35</label>
-                <label><input type="radio" name="q6" value="c"> 36</label>
-                <label><input type="radio" name="q6" value="d"> 38</label>
-            </div>
-            <div class="explanation" id="exp6"><strong>बरोबर उत्तर:</strong> 36 जिल्हे आणि 6 प्रशासकीय विभाग आहेत. (पालघर हा 36 वा जिल्हा आहे.)</div>
-        </div>
-
-        <!-- Question 7 -->
-        <div class="question">
-            <h3>7. लोणार सरोवर महाराष्ट्रातील कोणत्या जिल्ह्यात आहे?</h3>
-            <div class="options">
-                <label><input type="radio" name="q7" value="a"> अमरावती</label>
-                <label><input type="radio" name="q7" value="b"> बुलढाणा</label>
-                <label><input type="radio" name="q7" value="c"> अकोला</label>
-                <label><input type="radio" name="q7" value="d"> यवतमाळ</label>
-            </div>
-            <div class="explanation" id="exp7"><strong>बरोबर उत्तर:</strong> बुलढाणा. हे खाऱ्या पाण्याचे सरोवर उल्कापातामुळे तयार झाले आहे.</div>
-        </div>
-
-        <!-- Question 8 -->
-        <div class="question">
-            <h3>8. 'आकाश पाताळ एक करणे' या वाक्यप्रचाराचा अर्थ काय?</h3>
-            <div class="options">
-                <label><input type="radio" name="q8" value="a"> खूप रागावणे</label>
-                <label><input type="radio" name="q8" value="b"> आकाशात उडणे</label>
-                <label><input type="radio" name="q8" value="c"> खूप गोंधळ करणे / अतिशय प्रयत्न करणे</label>
-                <label><input type="radio" name="q8" value="d"> शांत बसणे</label>
-            </div>
-            <div class="explanation" id="exp8"><strong>बरोबर उत्तर:</strong> खूप गोंधळ करणे किंवा एखाद्या गोष्टीसाठी आटोकाट प्रयत्न करणे.</div>
-        </div>
-
-        <!-- Question 9 -->
-        <div class="question">
-            <h3>9. गोदावरी नदीचा उगम कोणत्या ठिकाणी होतो?</h3>
-            <div class="options">
-                <label><input type="radio" name="q9" value="a"> महाबळेश्वर</label>
-                <label><input type="radio" name="q9" value="b"> त्र्यंबकेश्वर (नाशिक)</label>
-                <label><input type="radio" name="q9" value="c"> भीमाशंकर</label>
-                <label><input type="radio" name="q9" value="d"> मुलताई</label>
-            </div>
-            <div class="explanation" id="exp9"><strong>बरोबर उत्तर:</strong> त्र्यंबकेश्वर (ब्रह्मगिरी पर्वत, नाशिक). गोदावरीला दक्षिण भारताची गंगा म्हणतात.</div>
-        </div>
-
-        <!-- Question 10 -->
-        <div class="question">
-            <h3>10. जर 12 पेनांची किंमत 144 रुपये असेल, तर 5 पेनांची किंमत किती?</h3>
-            <div class="options">
-                <label><input type="radio" name="q10" value="a"> 50 रुपये</label>
-                <label><input type="radio" name="q10" value="b"> 60 रुपये</label>
-                <label><input type="radio" name="q10" value="c"> 72 रुपये</label>
-                <label><input type="radio" name="q10" value="d"> 48 रुपये</label>
-            </div>
-            <div class="explanation" id="exp10"><strong>बरोबर उत्तर:</strong> 60 रुपये. (1 पेन = 144 / 12 = 12 रुपये; म्हणून 5 पेन = 12 × 5 = 60 रुपये).</div>
-        </div>
-
-        <button type="button" class="btn" onclick="checkQuiz()">सबमिट करा आणि निकाल पहा (Submit Test)</button>
-    </form>
-
+    <div id="quizContainer"></div>
+    <button type="button" class="btn" onclick="submitTest()">चाचणी सबमिट करा आणि निकाल पहा (Submit 100 Marks Test)</button>
     <div id="result"></div>
 </div>
 
@@ -176,29 +74,169 @@
 </footer>
 
 <script>
-    function checkQuiz() {
-        const answers = {
-            q1: 'a', q2: 'b', q3: 'c', q4: 'b', q5: 'a',
-            q6: 'c', q7: 'b', q8: 'c', q9: 'b', q10: 'b'
-        };
-        let score = 0;
-        let total = 10;
+const questions = [
+    { q: "1. महाराष्ट्राचे राज्य फुलपाखरू कोणते आहे?", o: ["ब्लू मॉरमॉन", "मोनार्क", "कॉमन जेझेबेल", "टायगर"], a: 0, e: "ब्लू मॉरमॉन (Blue Mormon)" },
+    { q: "2. छत्रपती शिवाजी महाराजांचा राज्याभिषेक कोणत्या किल्ल्यावर झाला?", o: ["प्रतापगड", "रायगड", "शिवनेरी", "सिंहगड"], a: 1, e: "रायगड (6 जून 1674)" },
+    { q: "3. महाराष्ट्रातील सर्वात उंच शिखर कोणते आहे?", o: ["साल्हेर", "महाबळेश्वर", "कळसूबाई", "तोरणा"], a: 2, e: "कळसूबाई (1646 मीटर)" },
+    { q: "4. महाराष्ट्र पोलीस दलाचे ब्रीदवाक्य कोणते आहे?", o: ["सत्यमेव जयते", "सद्रक्षणाय खलनिग्रहणाय", "सेवा परमो धर्मः", "शांती सेवा न्याय"], a: 1, e: "सद्रक्षणाय खलनिग्रहणाय" },
+    { q: "5. 'कमळ' या शब्दाचा समानार्थी शब्द ओळखा.", o: ["पंकज", "सुमन", "जलद", "वारी"], a: 0, e: "पंकज" },
+    { q: "6. महाराष्ट्रात सध्या एकूण किती जिल्हे आहेत?", o: ["34", "35", "36", "38"], a: 2, e: "36 जिल्हे" },
+    { q: "7. लोणार सरोवर कोणत्या जिल्ह्यात आहे?", o: ["अमरावती", "बुलढाणा", "अकोला", "यवतमाळ"], a: 1, e: "बुलढाणा" },
+    { q: "8. 'आकाश पाताळ एक करणे' या वाक्यप्रचाराचा अर्थ काय?", o: ["खूप रागावणे", "उडणे", "आटोकाट प्रयत्न करणे / गोंधळ करणे", "शांत बसणे"], a: 2, e: "आटोकाट प्रयत्न करणे" },
+    { q: "9. गोदावरी नदीचा उगम कोठे होतो?", o: ["महाबळेश्वर", "त्र्यंबकेश्वर", "भीमाशंकर", "मुलताई"], a: 1, e: "त्र्यंबकेश्वर (नाशिक)" },
+    { q: "10. महाराष्ट्र राज्याची स्थापना केव्हा झाली?", o: ["1 मे 1960", "15 ऑगस्ट 1947", "26 जानेवारी 1950", "1 नोव्हेंबर 1956"], a: 0, e: "1 मे 1960" },
+    { q: "11. मराठी भाषा गौरव दिन केव्हा साजरा केला जातो?", o: ["27 फेब्रुवारी", "1 मे", "14 सप्टेंबर", "5 सप्टेंबर"], a: 0, e: "27 फेब्रुवारी (कुसुमाग्रज यांचा जन्मदिन)" },
+    { q: "12. 'विद्वान' या शब्दाचे स्त्रीलिंगी रूप कोणते?", o: ["विद्वानी", "विदुषी", "विद्वत्ता", "विद्वानस्त्री"], a: 1, e: "विदुषी" },
+    { q: "13. महाराष्ट्राची उपराजधानी कोणती आहे?", o: ["पुणे", "नागपूर", "छत्रपती संभाजीनगर", "नाशिक"], a: 1, e: "नागपूर" },
+    { q: "14. भारतीय संविधानाचे शिल्पकार कोणाला म्हणतात?", o: ["महात्मा गांधी", "डॉ. बाबासाहेब आंबेडकर", "पंडित नेहरू", "सरदार पटेल"], a: 1, e: "डॉ. बाबासाहेब आंबेडकर" },
+    { q: "15. 'पोपट पेरू खातो' या वाक्यातील कर्म ओळखा.", o: ["पोपट", "पेरू", "खातो", "यापैकी नाही"], a: 1, e: "पेरू" },
+    { q: "16. अजंठा व वेरूळ लेणी कोणत्या जिल्ह्यात आहेत?", o: ["जळगाव", "छत्रपती संभाजीनगर", "अहिल्यानगर", "पुणे"], a: 1, e: "छत्रपती संभाजीनगर" },
+    { q: "17. भारताचे पहिले पंतप्रधान कोण होते?", o: ["डॉ. राजेंद्र प्रसाद", "पंडित जवाहरलाल नेहरू", "लाल बहादूर शास्त्री", "इंदिरा गांधी"], a: 1, e: "पंडित जवाहरलाल नेहरू" },
+    { q: "18. 'सूर्य' या शब्दाचा समानार्थी शब्द कोणता नाही?", o: ["रवी", "भानू", "भास्कर", "शशी"], a: 3, e: "शशी म्हणजे चंद्र" },
+    { q: "19. महाराष्ट्रातील सर्वात लांब नदी कोणती?", o: ["कृष्णा", "गोदावरी", "तापी", "भीमा"], a: 1, e: "गोदावरी" },
+    { q: "20. 'तोंडाला पाणी सुटणे' म्हणजे काय?", o: ["तहान लागणे", "हाव सुटणे / खाण्याची इच्छा होणे", "रागावणे", "रडणे"], a: 1, e: "खाण्याची तीव्र इच्छा होणे" },
+    { q: "21. क्षेत्रफळाच्या दृष्टीने महाराष्ट्रातील सर्वात मोठा जिल्हा कोणता?", o: ["पुणे", "अहिल्यानगर", "नाशिक", "सोलापूर"], a: 1, e: "अहिल्यानगर" },
+    { q: "22. 'अमृत' या शब्दाचा विरुद्धार्थी शब्द कोणता?", o: ["विष", "पाणी", "मध", "दूध"], a: 0, e: "विष" },
+    { q: "23. स्वतंत्र भारताचे पहिले गृहमंत्री कोण होते?", o: ["सरदार वल्लभभाई पटेल", "मौलाना आझाद", "डॉ. आंबेडकर", "राजगोपालाचारी"], a: 0, e: "सरदार वल्लभभाई पटेल" },
+    { q: "24. मराठी वर्णमालेत एकूण किती स्वर आहेत (आधुनिक वर्णमालेनुसार)?", o: ["12", "14", "34", "48"], a: 1, e: "14 स्वर (ॲ आणि ऑ सह)" },
+    { q: "25. कोयना धरण कोणत्या जिल्ह्यात आहे?", o: ["सांगली", "सातारा", "कोल्हापूर", "रत्नागिरी"], a: 1, e: "सातारा (महाराष्ट्राची भाग्यलक्ष्मी)" },
+    { q: "26. 'मी निबंध लिहितो' या वाक्याचा काळ ओळखा.", o: ["भूतकाळ", "वर्तमानकाळ", "भविष्यकाळ", "रीती भूतकाळ"], a: 1, e: "साधा वर्तमानकाळ" },
+    { q: "27. महाराष्ट्राचे पहिले मुख्यमंत्री कोण होते?", o: ["वसंतराव नाईक", "यशवंतराव चव्हाण", "शरद पवार", "मारोतराव कन्नमवार"], a: 1, e: "यशवंतराव चव्हाण" },
+    { q: "28. मानवी शरीरातील सर्वात मोठी ग्रंथी कोणती?", o: ["यकृत (Liver)", "स्वादुपिंड", "पियुषिका", "थायरॉईड"], a: 0, e: "यकृत (Liver)" },
+    { q: "29. 'गाय' या शब्दाचे अनेकवचन काय?", o: ["गायी", "गाय", "गुरे", "गाई"], a: 0, e: "गायी" },
+    { q: "30. गेटवे ऑफ इंडिया (Gateway of India) कोठे आहे?", o: ["दिल्ली", "मुंबई", "कोलकाता", "चेन्नई"], a: 1, e: "मुंबई" },
+    { q: "31. रक्तातील हिमोग्लोबिनमध्ये कोणता धातू असतो?", o: ["कॅल्शियम", "लोह (Iron)", "सोडियम", "मॅग्नेशियम"], a: 1, e: "लोह (Iron)" },
+    { q: "32. 'पाणी' या शब्दाचे लिंग ओळखा.", o: ["पुल्लिंग", "स्त्रीलिंग", "नपुंसकलिंग", "उभयलिंग"], a: 2, e: "ते पाणी - नपुंसकलिंग" },
+    { q: "33. पंढरपूर हे तीर्थक्षेत्र कोणत्या नदीकाठी वसले आहे?", o: ["गोदावरी", "चंद्रभागा (भीमा)", "कृष्णा", "इंद्रायणी"], a: 1, e: "चंद्रभागा (भीमा)" },
+    { q: "34. 15 चा वर्ग (Square) किती?", o: ["125", "225", "250", "175"], a: 1, e: "225 (15 × 15)" },
+    { q: "35. 'देव' या शब्दाचे सामान्यरूप काय होईल (देवास)?", o: ["देव", "देवा", "देवास", "देवी"], a: 1, e: "देवा" },
+    { q: "36. भारताचे राष्ट्रीय फूल कोणते आहे?", o: ["गुलाब", "कमळ", "सूर्यफूल", "जास्वंद"], a: 1, e: "कमळ" },
+    { q: "37. महाराष्ट्रात सर्वात जास्त पाऊस कोणत्या ठिकाणी पडतो?", o: ["महाबळेश्वर", "आंबोली", "माथेरान", "लोणावळा"], a: 1, e: "आंबोली (सिंधुदुर्ग)" },
+    { q: "38. 1 तास म्हणजे किती सेकंद?", o: ["60", "600", "3600", "1200"], a: 2, e: "3600 सेकंद (60 × 60)" },
+    { q: "39. 'पुस्तक' या शब्दाचे अनेकवचन कोणते?", o: ["पुस्तक", "पुस्तके", "पुस्तका", "पुस्तकी"], a: 1, e: "पुस्तके" },
+    { q: "40. महात्मा फुले यांनी 'सत्यशोधक समाजाची' स्थापना केव्हा केली?", o: ["1848", "1873", "1875", "1885"], a: 1, e: "24 सप्टेंबर 1873" },
+    { q: "41. खालीलपैकी सर्वात लहान मूळ संख्या (Prime Number) कोणती?", o: ["1", "2", "3", "5"], a: 1, e: "2 ही सर्वात लहान सम मूळ संख्या आहे." },
+    { q: "42. 'हातचे सोडून पळत्याच्या पाठीस लागणे' या म्हणीचा अर्थ काय?", o: ["खूप मेहनत करणे", "जवळचे सोडून दूरच्या गोष्टीमागे धावणे", "पळून जाणे", "मदत करणे"], a: 1, e: "जवळचे सोडून दूरच्या गोष्टीमागे धावणे" },
+    { q: "43. ताडोबा राष्ट्रीय उद्यान कोणत्या जिल्ह्यात आहे?", o: ["गडचिरोली", "चंद्रपूर", "गोंदिया", "भंडारा"], a: 1, e: "चंद्रपूर" },
+    { q: "44. 1000 चे 15% किती होतात?", o: ["15", "150", "105", "250"], a: 1, e: "150" },
+    { q: "45. 'सज्जन' या शब्दाचा संधी विग्रह करा.", o: ["सत् + जन", "सज् + जन", "स + जन", "सत + जन"], a: 0, e: "सत् + जन (व्यंजन संधी)" },
+    { q: "46. भारताची आर्थिक राजधानी कोणती?", o: ["नवी दिल्ली", "मुंबई", "बेंगळुरू", "चेन्नई"], a: 1, e: "मुंबई" },
+    { q: "47. एका त्रिकोणाच्या तीन कोनांची बेरीज किती अंश असते?", o: ["90°", "180°", "270°", "360°"], a: 1, e: "180°" },
+    { q: "48. 'अरण्यरुदन' या शब्दाचा अर्थ काय?", o: ["जंगलात रडणे", "ज्याचा उपयोग नाही असे कृत्य", "मोठ्याने ओरडणे", "आनंद व्यक्त करणे"], a: 1, e: "ज्याचा काहीही उपयोग नाही असे कृत्य" },
+    { q: "49. राष्ट्रगीत 'जन गण मन' कोणी लिहिले आहे?", o: ["बंकिमचंद्र चटर्जी", "रवींद्रनाथ टागोर", "महात्मा गांधी", "सुभाषचंद्र बोस"], a: 1, e: "रवींद्रनाथ टागोर" },
+    { q: "50. जर 5 पेनांची किंमत 75 रुपये असेल, तर 8 पेनांची किंमत किती?", o: ["100 रुपये", "120 रुपये", "150 रुपये", "90 रुपये"], a: 1, e: "120 रुपये (1 पेन = 15 रुपये; 15 × 8 = 120)" },
+    { q: "51. महाराष्ट्रात विधानसभेचे एकूण किती मतदारसंघ (जागा) आहेत?", o: ["250", "288", "300", "78"], a: 1, e: "288 विधानसभा मतदारसंघ आणि 78 विधानपरिषद जागा आहेत." },
+    { q: "52. 'तळे राखी तो पाणी चाखी' या म्हणीचा अर्थ काय?", o: ["पाणी पिणे", "ज्याची ज्याच्याकडे जबाबदारी असते तो त्यातून थोडा फायदा करून घेतो", "तळ्याचे रक्षण करणे", "चोरी करणे"], a: 1, e: "जबाबदारी असलेला माणूस थोडा फायदा करून घेतो." },
+    { q: "53. खालीलपैकी कोणता दिवस 'महाराष्ट्र दिन' म्हणून साजरा केला जातो?", o: ["15 ऑगस्ट", "1 मे", "26 जानेवारी", "2 ऑक्टोबर"], a: 1, e: "1 मे (1 मे 1960 रोजी महाराष्ट्र राज्याची स्थापना झाली)." },
+    { q: "54. 12, 15 आणि 18 यांचा लसावि (LCM) किती?", o: ["90", "180", "120", "360"], a: 1, e: "180 (180 ला 12, 15 आणि 18 ने पूर्ण भाग जातो)." },
+    { q: "55. 'मीठभाकर' या शब्दाचा समास ओळखा.", o: ["अव्ययीभाव समास", "तत्पुरुष समास", "द्वंद्व समास (समाहार द्वंद्व)", "बहुव्रीही समास"], a: 2, e: "समाहार द्वंद्व समास (मीठ, भाकर व इतर साधे अन्न)." },
+    { q: "56. छत्रपती शिवाजी महाराजांचा जन्म कोणत्या किल्ल्यावर झाला?", o: ["रायगड", "शिवनेरी", "प्रतापगड", "तोर्णा"], a: 1, e: "शिवनेरी किल्ला (19 फेब्रुवारी 1630, जुन्नर, पुणे)." },
+    { q: "57. भारताच्या संविधानात एकूण किती मूलभूत हक्क (Fundamental Rights) दिलेले आहेत?", o: ["5", "6", "7", "8"], a: 1, e: "सध्या 6 मूलभूत हक्क आहेत (मालमत्तेचा हक्क वगळण्यात आला आहे)." },
+    { q: "58. जर A = 1, B = 2, C = 3 असेल, तर CAT बरोबर किती?", o: ["20", "24", "27", "21"], a: 1, e: "24 (C=3 + A=1 + T=20 = 24)." },
+    { q: "59. 'डोळे उघडणे' या वाक्यप्रचाराचा अर्थ काय?", o: ["झोपेतून उठणे", "पश्चात्ताप होणे / खरी परिस्थिती लक्षात येणे", "रागाने पाहणे", "आश्चर्य वाटणे"], a: 1, e: "खरी परिस्थिती लक्षात येणे किंवा चूक उमजणे." },
+    { q: "60. महाराष्ट्रात 'कापसाची बाजारपेठ' म्हणून कोणते शहर प्रसिद्ध आहे?", o: ["नागपूर", "अमरावती", "यवतमाळ", "अकोला"], a: 1, e: "अमरावती (तसेच यवतमाळला पांढरे सोने पिकवणारा जिल्हा म्हणतात)." },
+    { q: "61. एका वस्तूची खरेदी किंमत 500 रुपये आहे आणि ती 600 रुपयांना विकली, तर शेकडा नफा किती?", o: ["10%", "20%", "25%", "15%"], a: 1, e: "20% (नफा = 100 रु.; शेकडा नफा = (100/500) × 100 = 20%)." },
+    { q: "62. 'सूर्यास्त' या शब्दाचा विरुद्धार्थी शब्द कोणता?", o: ["संध्याकाळ", "सूर्योदय", "प्रभात", "दुपार"], a: 1, e: "सूर्योदय." },
+    { q: "63. संत ज्ञानेश्वरांनी 'ज्ञानेश्वरी' हा ग्रंथ कोणत्या ठिकाणी लिहिला?", o: ["आळंदी", "नेवासा", "पैठण", "पंढरपूर"], a: 1, e: "नेवासा (अहिल्यानगर जिल्हा, पैस खांबाला टेकून)." },
+    { q: "64. खालील मालिका पूर्ण करा: 3, 9, 27, 81, ?", o: ["162", "243", "210", "324"], a: 1, e: "243 (प्रत्येक संख्येला 3 ने गुणले आहे: 81 × 3 = 243)." },
+    { q: "65. 'गंगा' या शब्दाचा समानार्थी शब्द कोणता?", o: ["भागीरथी", "यमुना", "सरिता", "नर्मदा"], a: 0, e: "भागीरथी (जान्हवी, मंदाकिनी, सुरनदी)." },
+    { q: "66. महाराष्ट्रातील पहिला साखर कारखाना कोठे सुरू झाला?", o: ["कोल्हापूर", "प्रवरानगर (अहिल्यानगर)", "बारामती", "सांगली"], a: 1, e: "प्रवरानगर (लोणी, पद्मश्री विठ्ठलराव विखे पाटील यांच्या पुढाकाराने)." },
+    { q: "67. मानवी रक्ताचा सामू (pH Value) साधारणपणे किती असतो?", o: ["5.4", "7.4", "8.4", "6.0"], a: 1, e: "7.4 (किंचित अल्कधर्मी)." },
+    { q: "68. 'वाघ' या शब्दाचे स्त्रीलिंगी रूप कोणते?", o: ["वाघीण", "वाघी", "वाघीणी", "सिंहीण"], a: 0, e: "वाघीण." },
+    { q: "69. एका गाडीचा वेग ताशी 60 किमी आहे, तर ती 3 तास 30 मिनिटांत किती अंतर कापेल?", o: ["180 किमी", "210 किमी", "200 किमी", "240 किमी"], a: 1, e: "210 किमी (60 × 3.5 = 210 किमी)." },
+    { q: "70. भारताचे सर्वोच्च न्यायालय (Supreme Court) कोठे आहे?", o: ["मुंबई", "नवी दिल्ली", "कोलकाता", "चेन्नई"], a: 1, e: "नवी दिल्ली." },
+    { q: "71. 'अति तिथे माती' या म्हणीचा अर्थ काय?", o: ["मातीचा ढीग", "कोणत्याही गोष्टीचा अतिरेक वाईट असतो", "खूप काम करणे", "शेती करणे"], a: 1, e: "कोणत्याही गोष्टीचा अतिरेक नुकसानकारक ठरतो." },
+    { q: "72. महाराष्ट्रातील सर्वात मोठे धरण (पाणी साठ्यानुसार) कोणते?", o: ["कोयना", "जायकवाडी (नाथसागर)", "उजनी", "भंडारदरा"], a: 1, e: "जायकवाडी धरण (पैठण, छत्रपती संभाजीनगर)." },
+    { q: "73. खालीलपैकी गटात न बसणारा शब्द ओळखा: गाजर, मुळा, बटाटा, टोमॅटो", o: ["गाजर", "मुळा", "बटाटा", "टोमॅटो"], a: 3, e: "टोमॅटो (इतर सर्व जमिनीखाली येणारे कंदमुळे आहेत)." },
+    { q: "74. 'तो गावाला गेला.' या वाक्यातील क्रियापद ओळखा.", o: ["तो", "गावाला", "गेला", "यापैकी नाही"], a: 2, e: "गेला." },
+    { q: "75. भारतीय रिझर्व्ह बँकेचे (RBI) मुख्यालय कोठे आहे?", o: ["नवी दिल्ली", "मुंबई", "पुणे", "हैदराबाद"], a: 1, e: "मुंबई." },
+    { q: "76. 25 चे 25% किती होतात?", o: ["6.25", "5.25", "12.5", "2.5"], a: 0, e: "6.25 ((25 × 25) / 100 = 6.25)." },
+    { q: "77. 'निरोगी' या शब्दाचा विरुद्धार्थी शब्द कोणता?", o: ["रोगी", "आजार", "वैद्य", "स्वस्थ"], a: 0, e: "रोगी." },
+    { q: "78. महाराष्ट्रात 'संत्र्यांचे शहर' म्हणून कोणते शहर ओळखले जाते?", o: ["अमरावती", "नागपूर", "नाशिक", "जळगाव"], a: 1, e: "नागपूर." },
+    { q: "79. एका चौरसाची बाजू 12 सेमी असल्यास त्याचे क्षेत्रफळ किती?", o: ["48 चौ.सेमी", "144 चौ.सेमी", "120 चौ.सेमी", "24 चौ.सेमी"], a: 1, e: "144 चौ.सेमी (बाजू × बाजू = 12 × 12 = 144)." },
+    { q: "80. 'अकलेचा कांदा' म्हणजे काय?", o: ["खूप हुशार माणूस", "मूर्ख माणूस", "शेतकरी", "रागीट माणूस"], a: 1, e: "मूर्ख माणूस." },
+    { q: "81. भारताचा राष्ट्रीय प्राणी कोणता आहे?", o: ["सिंह", "वाघ", "हत्ती", "चित्ता"], a: 1, e: "वाघ (रॉयल बेंगाल टायगर)." },
+    { q: "82. जर आज सोमवार असेल, तर परवा कोणता वार असेल?", o: ["मंगळवार", "बुधवार", "गुरुवार", "रविवार"], a: 1, e: "बुधवार (उद्या मंगळवार, परवा बुधवार)." },
+    { q: "83. 'पर्वत' या शब्दाचा समानार्थी शब्द ओळखा.", o: ["नग", "सागर", "नभ", "समीर"], a: 0, e: "नग (डोंगर, गिरी, अचल, शैल)." },
+    { q: "84. 'डिस्कव्हरी ऑफ इंडिया' (Discovery of India) हे पुस्तक कोणी लिहिले?", o: ["महात्मा गांधी", "पंडित जवाहरलाल नेहरू", "लोकमान्य टिळक", "स्वातंत्र्यवीर सावरकर"], a: 1, e: "पंडित जवाहरलाल नेहरू." },
+    { q: "85. 3, 6, 9, 12, 15 या संख्यांची सरासरी (Average) किती?", o: ["6", "9", "12", "10"], a: 1, e: "9 (मधली संख्या 9 आहे; किंवा बेरीज 45 / 5 = 9)." },
+    { q: "86. 'देवालय' या शब्दाचा संधी विग्रह करा.", o: ["देव + आलय", "देवा + लय", "देव + लय", "दे + वालय"], a: 0, e: "देव + आलय (दीर्घत्व संधी)." },
+    { q: "87. महाराष्ट्रात 'आंब्याचा जिल्हा' म्हणून कोणता जिल्हा प्रसिद्ध आहे?", o: ["सिंधुदुर्ग", "रत्नागिरी", "रायगड", "ठाणे"], a: 1, e: "रत्नागिरी (हापूस आंब्यासाठी प्रसिद्ध)." },
+    { q: "88. सूर्याच्या सर्वात जवळचा ग्रह कोणता?", o: ["शुक्र", "बुध", "मंगळ", "पृथ्वी"], a: 1, e: "बुध (Mercury)." },
+    { q: "89. 'कान देऊन ऐकणे' म्हणजे काय?", o: ["लक्षपूर्वक ऐकणे", "दुर्लक्ष करणे", "मोठ्याने बोलणे", "भांडण करणे"], a: 0, e: "लक्षपूर्वक ऐकणे." },
+    { q: "90. 1 ते 50 दरम्यान एकूण किती मूळ संख्या (Prime Numbers) आहेत?", o: ["10", "15", "20", "25"], a: 1, e: "15 मूळ संख्या आहेत (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47)." },
+    { q: "91. महाराष्ट्राची सांस्कृतिक राजधानी कोणती?", o: ["मुंबई", "पुणे", "नागपूर", "कोल्हापूर"], a: 1, e: "पुणे." },
+    { q: "92. 'मुलगा' या शब्दाचे अनेकवचन काय?", o: ["मुलगी", "मुलगे", "मुले", "मुला"], a: 1, e: "मुलगे." },
+    { q: "93. 1857 च्या उठावातील पहिला हुतात्मा कोण होता?", o: ["तात्या टोपे", "मंगल पांडे", "झाशीची राणी", "नानासाहेब पेशवे"], a: 1, e: "मंगल पांडे." },
+    { q: "94. एका घड्याळात 3 वाजले असतील, तर तास काटा व मिनिट काटा यांमध्ये किती अंशाचा कोन असेल?", o: ["60°", "90°", "120°", "180°"], a: 1, e: "90° (काटकोन)." },
+    { q: "95. 'उदार' या शब्दाचा विरुद्धार्थी शब्द कोणता?", o: ["कंजूस / कृपण", "दयाळू", "गरीब", "श्रीमंत"], a: 0, e: "कंजूस किंवा कृपण." },
+    { q: "96. 'जय जवान, जय किसान' ही घोषणा कोणी दिली?", o: ["महात्मा गांधी", "लाल बहादूर शास्त्री", "सुभाषचंद्र बोस", "भगतसिंग"], a: 1, e: "लाल बहादूर शास्त्री." },
+    { q: "97. 1 किलोमीटर म्हणजे किती मीटर?", o: ["100 मीटर", "1000 मीटर", "10000 मीटर", "500 मीटर"], a: 1, e: "1000 मीटर." },
+    { q: "98. 'डोके खाजवणे' या वाक्यप्रचाराचा अर्थ काय?", o: ["विचार करणे / आठवण्याचा प्रयत्न करणे", "केस विंचरणे", "रागावणे", "झोप येणे"], a: 0, e: "खोल विचार करणे किंवा आठवण्याचा प्रयत्न करणे." },
+    { q: "99. महाराष्ट्रातील सर्वात लहान जिल्हा (क्षेत्रफळानुसार) कोणता?", o: ["मुंबई उपनगर", "मुंबई शहर", "भंडारा", "हिंगोली"], a: 1, e: "मुंबई शहर." },
+    { q: "100. 'वंदे मातरम्' हे राष्ट्रीय गीत कोणी लिहिले?", o: ["रवींद्रनाथ टागोर", "बंकिमचंद्र चटर्जी", "सरोजिनी नायडू", "अरविंद घोष"], a: 1, e: "बंकिमचंद्र चटर्जी (आनंदमठ कादंबरीतून घेतले आहे)." }
+];
 
-        for (let i = 1; i <= total; i++) {
-            let qName = 'q' + i;
-            let selected = document.querySelector('input[name="' + qName + '"]:checked');
-            if (selected && selected.value === answers[qName]) {
-                score++;
-            }
-            document.getElementById('exp' + i).style.display = 'block';
-        }
+const quizContainer = document.getElementById('quizContainer');
+questions.forEach((item, index) => {
+    let optionsHTML = '';
+    item.o.forEach((opt, i) => {
+        optionsHTML += `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+    });
+    quizContainer.innerHTML += `
+        <div class="question">
+            <h3>${item.q}</h3>
+            <div class="options">${optionsHTML}</div>
+            <div class="explanation" id="exp${index}"><strong>बरोबर उत्तर:</strong> ${item.e}</div>
+        </div>
+    `;
+});
 
-        let resultDiv = document.getElementById('result');
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = "तुमचा निकाल: " + total + " पैकी " + score + " गुण! खाली सर्व प्रश्नांचे स्पष्टीकरण पहा.";
-        resultDiv.scrollIntoView({ behavior: 'smooth' });
+let timeLeft = 90 * 60; // 90 Minutes
+const timerElement = document.getElementById('timer');
+const countdown = setInterval(() => {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+    seconds = seconds < 10 ? '0' + seconds : seconds;
+    timerElement.textContent = `${minutes}:${seconds}`;
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        alert("वेळ संपली! तुमची चाचणी आपोआप सबमिट होत आहे.");
+        submitTest();
     }
-</script>
+    timeLeft--;
+}, 1000);
 
+function submitTest() {
+    clearInterval(countdown);
+    let correct = 0;
+    let wrong = 0;
+    let unattempted = 0;
+
+    questions.forEach((item, index) => {
+        let selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected) {
+            if (parseInt(selected.value) === item.a) {
+                correct++;
+            } else {
+                wrong++;
+            }
+        } else {
+            unattempted++;
+        }
+        document.getElementById(`exp${index}`).style.display = 'block';
+    });
+
+    let resultDiv = document.getElementById('result');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+        <h3>📊 महाराष्ट्र पोलीस भरती - निकाल (100 गुण)</h3>
+        <p>✅ बरोबर उत्तरे: <strong>${correct}</strong> | ❌ चुकीची उत्तरे: <strong>${wrong}</strong> | ⚪ न सोडवलेले: <strong>${unattempted}</strong></p>
+        <p style="font-size: 22px; color: #003366;">एकूण प्राप्त गुण: <strong>${correct} / 100</strong></p>
+        <p style="font-size: 14px;">(सर्व प्रश्नांची बरोबर उत्तरे खाली पिवळ्या बॉक्समध्ये दिली आहेत.)</p>
+    `;
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
 </body>
 </html>
