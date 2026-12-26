@@ -1,1 +1,174 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Army Agniveer Technical Mock Test (50 Questions) - Karan Education</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; }
+        .header { background-color: #1b4d3e; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .header h2 { margin: 0; font-size: 18px; }
+        .timer { background-color: #ff9800; color: #000; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-size: 16px; }
+        .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .section-badge { background: #e8f5e9; color: #1b4d3e; padding: 6px 12px; border-left: 4px solid #1b4d3e; font-weight: bold; margin: 25px 0 15px 0; font-size: 16px; }
+        .question-box { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
+        .question-text { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #222; }
+        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 6px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+        .option:hover { background: #e8f5e9; border-color: #1b4d3e; }
+        input[type="radio"] { margin-right: 10px; }
+        .submit-btn { background-color: #1b4d3e; color: white; border: none; padding: 14px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 20px; }
+        .submit-btn:hover { background-color: #143a2f; }
+        #result-box { display: none; padding: 20px; background: #e8f5e9; border: 2px solid #1b4d3e; border-radius: 8px; margin-top: 20px; text-align: center; }
+        .score-card { font-size: 22px; font-weight: bold; color: #1b4d3e; margin: 10px 0; }
+        .correct { color: green; font-weight: bold; }
+        .wrong { color: red; font-weight: bold; }
+        .home-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
 
+<div class="header">
+    <h2>⚙️ Army Agniveer Technical Mock Test</h2>
+    <div class="timer" id="timer">60:00</div>
+</div>
+
+<div class="container">
+    <p style="color: #444; font-size: 14px; background: #fff8e1; padding: 10px; border-radius: 5px; border: 1px solid #ffe082;">
+        <b>परीक्षा निर्देश:</b> कुल प्रश्न: 50 | कुल अंक: 200 | समय: 60 मिनट<br>
+        प्रत्येक सही उत्तर के लिए <b>+4 अंक</b> मिलेंगे और गलत उत्तर के लिए <b>1.00 अंक</b> काटे जाएंगे।
+    </p>
+    
+    <form id="quiz-form">
+        <div id="questions-container"></div>
+        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test (परीक्षा जमा करें)</button>
+    </form>
+
+    <div id="result-box">
+        <h2>📊 आपका परीक्षा परिणाम (Result)</h2>
+        <div class="score-card" id="final-score"></div>
+        <p id="stats" style="font-size: 16px; font-weight: bold;"></p>
+        <div id="solutions" style="text-align: left; margin-top: 20px; background: white; padding: 15px; border-radius: 8px;"></div>
+        <a href="index.html" class="home-btn">⬅️ होमपेज पर वापस जाएं</a>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // भाग-1: सामान्य ज्ञान और रीजनिंग (GK & Reasoning: 1-10)
+        { section: "भाग-1: सामान्य ज्ञान और रीजनिंग (GK & Reasoning - 40 Marks)", q: "1. भारत के वर्तमान चीफ ऑफ डिफेंस स्टाफ (CDS) कौन हैं?", options: ["जनरल बिपिन रावत", "जनरल अनिल चौहान", "जनरल मनोज पांडे", "जनरल उपेंद्र द्विवेदी"], answer: 1 },
+        { q: "2. भारत की सबसे ऊंची पर्वत चोटी कौन सी है?", options: ["माउंट एवरेस्ट", "कंचनजंगा / K2 (गॉडविन ऑस्टिन)", "नंदा देवी", "धौलागिरी"], answer: 1 },
+        { q: "3. 'अंतरिक्ष में जाने वाले प्रथम भारतीय' कौन थे?", options: ["कल्पना चावला", "राकेश शर्मा", "सुनीता विलियम्स", "रवीश मल्होत्रा"], answer: 1 },
+        { q: "4. भारतीय संविधान में कुल कितनी अनुसूचियां (Schedules) हैं?", options: ["8", "10", "12", "14"], answer: 2 },
+        { q: "5. 'कोणार्क का सूर्य मंदिर' किस राज्य में स्थित है?", options: ["तमिलनाडु", "ओडिशा", "गुजरात", "राजस्थान"], answer: 1 },
+        { q: "6. श्रेणी को पूरा करें: 4, 9, 19, 39, 79, ?", options: ["158", "159", "160", "149"], answer: 1 },
+        { q: "7. यदि 'ARMY' को 'BSNZ' लिखा जाता है, तो 'NAVY' को क्या लिखा जाएगा?", options: ["OBWZ", "OBXZ", "MBWZ", "OCWZ"], answer: 0 },
+        { q: "8. विषम चुनिए (Odd One Out):", options: ["मीटर", "किलोग्राम", "सेकंड", "वोल्टमीटर"], answer: 3 },
+        { q: "9. एक घड़ी में 4:00 बजे दोनों सुइयों के बीच कितने डिग्री का कोण बनेगा?", options: ["90°", "120°", "150°", "60°"], answer: 1 },
+        { q: "10. यदि A, B का भाई है और C, A की माँ है, तो B का C से क्या संबंध हो सकता है?", options: ["बेटा या बेटी", "भाई", "पिता", "चाचा"], answer: 0 },
+
+        // भाग-2: गणित (Mathematics: 11-25)
+        { section: "भाग-2: गणित (Mathematics - 60 Marks)", q: "11. यदि log₂(x) = 5 है, तो x का मान क्या होगा?", options: ["10", "25", "32", "64"], answer: 2 },
+        { q: "12. एक द्विघात समीकरण x² - 5x + 6 = 0 के मूल (Roots) क्या होंगे?", options: ["2, 3", "-2, -3", "1, 6", "2, -3"], answer: 0 },
+        { q: "13. sin 60° × cos 30° का मान क्या होगा?", options: ["1/4", "3/4", "1/2", "1"], answer: 1 },
+        { q: "14. एक गोले (Sphere) की त्रिज्या 7 सेमी है, तो उसका आयतन (Volume) क्या होगा? (π = 22/7)", options: ["1437.33 घन सेमी", "1540 घन सेमी", "616 घन सेमी", "308 घन सेमी"], answer: 0 },
+        { q: "15. किसी समान्तर श्रेणी (AP) का पहला पद 3 और सार्वअंतर (Common Difference) 4 है, तो 10वाँ पद क्या होगा?", options: ["36", "39", "40", "43"], answer: 1 },
+        { q: "16. यदि बिंदु (3, 4) की मूल बिंदु (0, 0) से दूरी निकालनी हो, तो वह कितनी होगी?", options: ["7", "5", "1", "25"], answer: 1 },
+        { q: "17. ⁵P₂ (Permutation) का मान क्या होगा?", options: ["10", "20", "25", "15"], answer: 1 },
+        { q: "18. एक सिक्के को दो बार उछालने पर कम से कम एक चित (Head) आने की प्रायिकता क्या होगी?", options: ["1/4", "1/2", "3/4", "1"], answer: 2 },
+        { q: "19. यदि A = {1, 2, 3} और B = {3, 4, 5}, तो A ∩ B क्या होगा?", options: ["{1, 2, 3, 4, 5}", "{3}", "{1, 2}", "{4, 5}"], answer: 1 },
+        { q: "20. d/dx (sin x) का अवकलन (Differentiation) क्या होता है?", options: ["-cos x", "cos x", "tan x", "sec x"], answer: 1 },
+        { q: "21. ₹ 10,000 पर 10% वार्षिक दर से 2 वर्ष के चक्रवृद्धि ब्याज और साधारण ब्याज का अंतर क्या होगा?", options: ["₹ 50", "₹ 100", "₹ 200", "₹ 150"], answer: 1 },
+        { q: "22. एक शंकु (Cone) की त्रिज्या 3 सेमी और ऊंचाई 4 सेमी है, तो उसकी तिर्यक ऊंचाई (Slant Height) क्या होगी?", options: ["5 सेमी", "7 सेमी", "12 सेमी", "6 सेमी"], answer: 0 },
+        { q: "23. 1 + tan² θ किसके बराबर होता है?", options: ["sin² θ", "cos² θ", "sec² θ", "cosec² θ"], answer: 2 },
+        { q: "24. एक त्रिभुज के तीनों कोणों का अनुपात 2 : 3 : 4 है, तो सबसे बड़ा कोण कितने डिग्री का होगा?", options: ["60°", "80°", "90°", "40°"], answer: 1 },
+        { q: "25. (a + b)² - (a - b)² किसके बराबर होता है?", options: ["2(a² + b²)", "4ab", "2ab", "a² - b²"], answer: 1 },
+
+        // भाग-3: भौतिक विज्ञान (Physics: 26-40)
+        { section: "भाग-3: भौतिक विज्ञान (Physics - 60 Marks)", q: "26. बल (Force) का SI मात्रक क्या है?", options: ["जूल", "न्यूटन (Newton)", "पास्कल", "वाट"], answer: 1 },
+        { q: "27. निम्नलिखित में से कौन सी एक सदिश राशि (Vector Quantity) है?", options: ["द्रव्यमान", "समय", "वेग (Velocity)", "तापमान"], answer: 2 },
+        { q: "28. पलायन वेग (Escape Velocity) का मान पृथ्वी की सतह पर कितना होता है?", options: ["9.8 किमी/सेकंड", "11.2 किमी/सेकंड", "7.9 किमी/सेकंड", "3 × 10⁸ मी./सेकंड"], answer: 1 },
+        { q: "29. ओम का नियम (Ohm's Law) किसके बीच संबंध दर्शाता है?", options: ["विभवांतर और धारा (V = IR)", "बल और त्वरण", "कार्य और ऊर्जा", "द्रव्यमान और वेग"], answer: 0 },
+        { q: "30. आकाश का रंग नीला क्यों दिखाई देता है?", options: ["प्रकाश के अपवर्तन के कारण", "प्रकाश के प्रकीर्णन (Scattering) के कारण", "पूर्ण आंतरिक परावर्तन के कारण", "विवर्तन के कारण"], answer: 1 },
+        { q: "31. पृष्ठ तनाव (Surface Tension) का SI मात्रक क्या है?", options: ["न्यूटन/मीटर (N/m)", "न्यूटन-मीटर", "पास्कल", "जूल/मीटर"], answer: 0 },
+        { q: "32. ट्रांसफार्मर (Transformer) किस सिद्धांत पर कार्य करता है?", options: ["विद्युत चुम्बकीय प्रेरण (Electromagnetic Induction)", "ओम का नियम", "बरनौली का प्रमेय", "पास्कल का नियम"], answer: 0 },
+        { q: "33. एक अश्वशक्ति (1 Horse Power) कितने वाट के बराबर होती है?", options: ["500 वाट", "746 वाट", "1000 वाट", "750 वाट"], answer: 1 },
+        { q: "34. किस तापमान पर सेल्सियस और फारेनहाइट पैमाने का मान समान होता है?", options: ["-40°", "0°", "32°", "-273°"], answer: 0 },
+        { q: "35. डायनेमो (Dynamo) किस ऊर्जा को किस ऊर्जा में बदलता है?", options: ["विद्युत ऊर्जा को यांत्रिक ऊर्जा में", "यांत्रिक ऊर्जा को विद्युत ऊर्जा में", "रासायनिक ऊर्जा को विद्युत ऊर्जा में", "सौर ऊर्जा को विद्युत ऊर्जा में"], answer: 1 },
+        { q: "36. लेंस की क्षमता (Power of Lens) का SI मात्रक क्या है?", options: ["मीटर", "डायोप्टर (Dioptre)", "वाट", "लक्स"], answer: 1 },
+        { q: "37. गुरुत्वाकर्षण का सार्वत्रिक नियम किसने दिया था?", options: ["आइंस्टीन", "गैलीलियो", "आइजैक न्यूटन", "केप्लर"], answer: 2 },
+        { q: "38. यदि किसी वस्तु का वेग दोगुना कर दिया जाए, तो उसकी गतिज ऊर्जा (Kinetic Energy) कितनी हो जाएगी?", options: ["दोगुनी", "चार गुनी (4 times)", "आधी", "समान रहेगी"], answer: 1 },
+        { q: "39. हीरे के चमकने का मुख्य कारण क्या है?", options: ["पूर्ण आंतरिक परावर्तन (Total Internal Reflection)", "अपवर्तन", "प्रकीर्णन", "व्यतिकरण"], answer: 0 },
+        { q: "40. आवृत्ति (Frequency) का SI मात्रक क्या है?", options: ["डेसीबल", "हर्ट्ज (Hertz)", "सेकंड", "मीटर"], answer: 1 },
+
+        // भाग-4: रसायन विज्ञान (Chemistry: 41-50)
+        { section: "भाग-4: रसायन विज्ञान (Chemistry - 40 Marks)", q: "41. परमाणु के नाभिक (Nucleus) में क्या-क्या उपस्थित होते हैं?", options: ["इलेक्ट्रॉन और प्रोटॉन", "प्रोटॉन और न्यूट्रॉन", "इलेक्ट्रॉन और न्यूट्रॉन", "केवल प्रोटॉन"], answer: 1 },
+        { q: "42. सबसे हल्की धातु (Lightest Metal) कौन सी है?", options: ["सोडियम", "लिथियम (Lithium)", "पारा", "एल्युमिनियम"], answer: 1 },
+        { q: "43. अम्ल (Acid) नीले लिटमस पत्र को किस रंग में बदल देता है?", options: ["हरा", "लाल (Red)", "पीला", "काला"], answer: 1 },
+        { q: "44. भारी जल (Heavy Water) का रासायनिक सूत्र क्या है?", options: ["H₂O", "D₂O (ड्यूटेरियम ऑक्साइड)", "H₂O₂", "CO₂"], answer: 1 },
+        { q: "45. शुष्क बर्फ (Dry Ice) किसे कहा जाता है?", options: ["ठोस कार्बन डाइऑक्साइड (Solid CO₂)", "जमा हुआ जल", "ठोस नाइट्रोजन", "कैल्शियम कार्बोनेट"], answer: 0 },
+        { q: "46. आधुनिक आवर्त सारणी (Modern Periodic Table) किस पर आधारित है?", options: ["परमाणु भार पर", "परमाणु क्रमांक (Atomic Number) पर", "न्यूट्रॉन की संख्या पर", "घनत्व पर"], answer: 1 },
+        { q: "47. सिरके (Vinegar) में कौन सा अम्ल पाया जाता है?", options: ["सिट्रिक अम्ल", "एसिटिक अम्ल (Acetic Acid)", "लैक्टिक अम्ल", "फॉर्मिक अम्ल"], answer: 1 },
+        { q: "48. विद्युत का सबसे अच्छा सुचालक (Best Conductor) कौन सी धातु है?", options: ["तांबा", "चाँदी (Silver)", "सोना", "एल्युमिनियम"], answer: 1 },
+        { q: "49. एलपीजी (LPG) गैस सिलेंडर में मुख्य रूप से कौन सी गैसें होती हैं?", options: ["मीथेन और एथेन", "ब्यूटेन और प्रोपेन", "हाइड्रोजन और ऑक्सीजन", "नाइट्रोजन और कार्बन"], answer: 1 },
+        { q: "50. सोने (Gold) की शुद्धता किसमें मापी जाती है?", options: ["कैरेट (Carat)", "ग्राम", "मिलीग्राम", "पास्कल"], answer: 0 }
+    ];
+
+    const container = document.getElementById('questions-container');
+    questions.forEach((item, index) => {
+        let html = "";
+        if (item.section) {
+            html += `<div class="section-badge">${item.section}</div>`;
+        }
+        html += `<div class="question-box"><div class="question-text">${item.q}</div>`;
+        item.options.forEach((opt, i) => {
+            html += `<label class="option"><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        html += `</div>`;
+        container.innerHTML += html;
+    });
+
+    let timeLeft = 60 * 60; 
+    const timerDisplay = document.getElementById('timer');
+    const countdown = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+        timerDisplay.textContent = `${minutes}:${seconds}`;
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            submitTest();
+        }
+        timeLeft--;
+    }, 1000);
+
+    function submitTest() {
+        clearInterval(countdown);
+        let correct = 0, wrong = 0, unattempted = 0;
+        let solutionHTML = "<h3>सही उत्तर (Answer Key):</h3>";
+
+        questions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (!selected) {
+                unattempted++;
+                solutionHTML += `<p>${item.q} <br><span style="color:orange;">छोड़ा गया</span> | सही उत्तर: <b>${item.options[item.answer]}</b></p>`;
+            } else if (parseInt(selected.value) === item.answer) {
+                correct++;
+                solutionHTML += `<p>${item.q} <br><span class="correct">✔ सही: ${item.options[item.answer]}</span></p>`;
+            } else {
+                wrong++;
+                solutionHTML += `<p>${item.q} <br><span class="wrong">✘ गलत</span> | सही उत्तर: <b>${item.options[item.answer]}</b></p>`;
+            }
+        });
+
+        let totalScore = (correct * 4) - (wrong * 1);
+        document.getElementById('quiz-form').style.display = 'none';
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / 200`;
+        document.getElementById('stats').innerText = `सही: ${correct} | गलत: ${wrong} | छोड़े गए: ${unattempted}`;
+        document.getElementById('solutions').innerHTML = solutionHTML;
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
