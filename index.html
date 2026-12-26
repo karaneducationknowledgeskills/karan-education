@@ -134,14 +134,68 @@ footer{text-align:center;padding:25px;color:#65738a}
     </div>
   </div>
 </div>
-<!-- Defence Exams Mock Test Section -->
+<!-- Defence Exams Mock Test Section with Post-wise Popups -->
 <div style="margin: 25px 0; padding: 20px; background-color: #f8f9fa; border-radius: 10px; border: 1px solid #ddd; text-align: center;">
     <h2 style="color: #1b4d3e; margin-bottom: 15px;">🇮🇳 Defence Exams Free Mock Test</h2>
     <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-        <a href="army-mock-test.html" style="background: #1b4d3e; color: white; padding: 12px 20px; text-decoration: none; border-radius: 6px; font-weight: bold;">🪖 Indian Army Mock Test</a>
-        <a href="navy-mock-test.html" style="background: #003366; color: white; padding: 12px 20px; text-decoration: none; border-radius: 6px; font-weight: bold;">⚓ Indian Navy Mock Test</a>
-        <a href="airforce-mock-test.html" style="background: #1565c0; color: white; padding: 12px 20px; text-decoration: none; border-radius: 6px; font-weight: bold;">✈️ Indian Air Force Mock Test</a>
-        <a href="icg-mock-test.html" style="background: #0d47a1; color: white; padding: 12px 20px; text-decoration: none; border-radius: 6px; font-weight: bold;">🚢 Indian Coast Guard (ICG)</a>
+        <button onclick="openModal('armymodal')" style="background: #1b4d3e; color: white; padding: 12px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 15px;">🪖 Indian Army Mock Test</button>
+        <button onclick="openModal('navymodal')" style="background: #003366; color: white; padding: 12px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 15px;">⚓ Indian Navy Mock Test</button>
+        <button onclick="openModal('airforcemodal')" style="background: #1565c0; color: white; padding: 12px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 15px;">✈️ Indian Air Force Mock Test</button>
+        <button onclick="openModal('icgmodal')" style="background: #0d47a1; color: white; padding: 12px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 15px;">🚢 Indian Coast Guard (ICG)</button>
+    </div>
+</div>
+
+<!-- 1. Indian Army Popup Modal -->
+<div id="armymodal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000;">
+    <div style="background:white; color:#111; padding:25px; border-radius:10px; width:90%; max-width:400px; text-align:center; position:relative; margin: 15% auto;">
+        <span onclick="closeModal('armymodal')" style="position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer;">&times;</span>
+        <h3 style="margin-top:0; color:#1b4d3e;">🪖 Indian Army Agniveer</h3>
+        <p>अपनी पोस्ट चुनें:</p>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+            <a href="army-mock-test.html" style="padding:12px; background:#f1f4f6; text-decoration:none; color:#111; border-radius:6px; font-weight:bold;">Agniveer GD (General Duty)</a>
+            <a href="army-tech.html" style="padding:12px; background:#f1f4f6; text-decoration:none; color:#111; border-radius:6px; font-weight:bold;">Agniveer Technical</a>
+            <a href="army-clerk.html" style="padding:12px; background:#f1f4f6; text-decoration:none; color:#111; border-radius:6px; font-weight:bold;">Agniveer Clerk / SKT</a>
+            <a href="army-tradesman.html" style="padding:12px; background:#f1f4f6; text-decoration:none; color:#111; border-radius:6px; font-weight:bold;">Agniveer Tradesman</a>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Indian Navy Popup Modal -->
+<div id="navymodal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000;">
+    <div style="background:white; color:#111; padding:25px; border-radius:10px; width:90%; max-width:400px; text-align:center; position:relative; margin: 15% auto;">
+        <span onclick="closeModal('navymodal')" style="position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer;">&times;</span>
+        <h3 style="margin-top:0; color:#003366;">⚓ Indian Navy Agniveer</h3>
+        <p>अपनी पोस्ट चुनें:</p>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+            <a href="navy-mock-test.html" style="padding:12px; background:#f1f4f6; text-decoration:none; color:#111; border-radius:6px; font-weight:bold;">Agniveer SSR (Senior Secondary)</a>
+            <a href="navy-mr.html" style="padding:12px; background:#f1f4f6; text-decoration:none; color:#111; border-radius:6px; font-weight:bold;">Agniveer MR (Matric Recruit)</a>
+        </div>
+    </div>
+</div>
+
+<!-- 3. Indian Air Force Popup Modal -->
+<div id="airforcemodal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000;">
+    <div style="background:white; color:#111; padding:25px; border-radius:10px; width:90%; max-width:400px; text-align:center; position:relative; margin: 15% auto;">
+        <span onclick="closeModal('airforcemodal')" style="position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer;">&times;</span>
+        <h3 style="margin-top:0; color:#1565c0;">✈️ Indian Air Force Agniveervayu</h3>
+        <p>अपना ग्रुप चुनें:</p>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+            <a href="airforce-science.html" style="padding:12px; background:#f1f4f6; text-decoration:none; color:#111; border-radius:6px; font-weight:bold;">Science Subjects (X Group)</a>
+            <a href="airforce-mock-test.html" style="padding:12px; background:#f1f4f6; text-decoration:none; color:#111; border-radius:6px; font-weight:bold;">Other Than Science (Y Group)</a>
+        </div>
+    </div>
+</div>
+
+<!-- 4. Indian Coast Guard (ICG) Popup Modal -->
+<div id="icgmodal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000;">
+    <div style="background:white; color:#111; padding:25px; border-radius:10px; width:90%; max-width:400px; text-align:center; position:relative; margin: 15% auto;">
+        <span onclick="closeModal('icgmodal')" style="position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer;">&times;</span>
+        <h3 style="margin-top:0; color:#0d47a1;">🚢 Indian Coast Guard (ICG)</h3>
+        <p>अपनी पोस्ट चुनें:</p>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+            <a href="icg-mock-test.html" style="padding:12px; background:#f1f4f6; text-decoration:none; color:#111; border-radius:6px; font-weight:bold;">Navik GD (General Duty)</a>
+            <a href="icg-db.html" style="padding:12px; background:#f1f4f6; text-decoration:none; color:#111; border-radius:6px; font-weight:bold;">Navik DB (Domestic Branch)</a>
+        </div>
     </div>
 </div>
 <script>
