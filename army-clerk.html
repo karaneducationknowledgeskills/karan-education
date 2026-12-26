@@ -1,1 +1,176 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Army Agniveer Clerk / SKT Mock Test (50 Questions) - Karan Education</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; }
+        .header { background-color: #1b4d3e; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .header h2 { margin: 0; font-size: 18px; }
+        .timer { background-color: #ff9800; color: #000; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-size: 16px; }
+        .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .section-badge { background: #e8f5e9; color: #1b4d3e; padding: 6px 12px; border-left: 4px solid #1b4d3e; font-weight: bold; margin: 25px 0 15px 0; font-size: 16px; }
+        .question-box { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
+        .question-text { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #222; }
+        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 6px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+        .option:hover { background: #e8f5e9; border-color: #1b4d3e; }
+        input[type="radio"] { margin-right: 10px; }
+        .submit-btn { background-color: #1b4d3e; color: white; border: none; padding: 14px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 20px; }
+        .submit-btn:hover { background-color: #143a2f; }
+        #result-box { display: none; padding: 20px; background: #e8f5e9; border: 2px solid #1b4d3e; border-radius: 8px; margin-top: 20px; text-align: center; }
+        .score-card { font-size: 22px; font-weight: bold; color: #1b4d3e; margin: 10px 0; }
+        .correct { color: green; font-weight: bold; }
+        .wrong { color: red; font-weight: bold; }
+        .home-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
 
+<div class="header">
+    <h2>💻 Army Agniveer Clerk / SKT Mock Test</h2>
+    <div class="timer" id="timer">60:00</div>
+</div>
+
+<div class="container">
+    <p style="color: #444; font-size: 14px; background: #fff8e1; padding: 10px; border-radius: 5px; border: 1px solid #ffe082;">
+        <b>परीक्षा निर्देश:</b> कुल प्रश्न: 50 | कुल अंक: 200 | समय: 60 मिनट<br>
+        प्रत्येक सही उत्तर के लिए <b>+4 अंक</b> मिलेंगे और गलत उत्तर के लिए <b>1.00 अंक</b> काटे जाएंगे।
+    </p>
+    
+    <form id="quiz-form">
+        <div id="questions-container"></div>
+        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test (परीक्षा जमा करें)</button>
+    </form>
+
+    <div id="result-box">
+        <h2>📊 आपका परीक्षा परिणाम (Result)</h2>
+        <div class="score-card" id="final-score"></div>
+        <p id="stats" style="font-size: 16px; font-weight: bold;"></p>
+        <div id="solutions" style="text-align: left; margin-top: 20px; background: white; padding: 15px; border-radius: 8px;"></div>
+        <a href="index.html" class="home-btn">⬅️ होमपेज पर वापस जाएं</a>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // भाग-1: सामान्य ज्ञान (GK: 1-5)
+        { section: "भाग-1: सामान्य ज्ञान (General Knowledge - 20 Marks)", q: "1. भारत की पहली महिला राष्ट्रपति कौन थीं?", options: ["इंदिरा गांधी", "प्रतिभा पाटिल", "द्रौपदी मुर्मू", "सरोजिनी नायडू"], answer: 1 },
+        { q: "2. 'पंचतंत्र' के लेखक कौन हैं?", options: ["कालिदास", "विष्णु शर्मा", "तुलसीदास", "चाणक्य"], answer: 1 },
+        { q: "3. भारतीय रिजर्व बैंक (RBI) की स्थापना किस वर्ष हुई थी?", options: ["1935", "1947", "1949", "1950"], answer: 0 },
+        { q: "4. 'अंतर्राष्ट्रीय महिला दिवस' कब मनाया जाता है?", options: ["8 मार्च", "5 जून", "10 दिसंबर", "24 जनवरी"], answer: 0 },
+        { q: "5. भारत का सबसे बड़ा मरुस्थल (Desert) कौन सा है?", options: ["सहारा", "थार (Thar)", "गोबी", "कच्छ"], answer: 1 },
+
+        // भाग-2: सामान्य विज्ञान (General Science: 6-10)
+        { section: "भाग-2: सामान्य विज्ञान (General Science - 20 Marks)", q: "6. दूध की शुद्धता मापने के लिए किस यंत्र का उपयोग किया जाता है?", options: ["बैरोमीटर", "लैक्टोमीटर (Lactometer)", "हाइड्रोमीटर", "थर्मामीटर"], answer: 1 },
+        { q: "7. मानव शरीर में कुल कितनी हड्डियाँ होती हैं?", options: ["200", "206", "210", "300"], answer: 1 },
+        { q: "8. निम्नलिखित में से कौन सा ऊर्जा का नवीकरणीय स्रोत (Renewable Source) है?", options: ["कोयला", "पेट्रोलियम", "सौर ऊर्जा (Solar Energy)", "प्राकृतिक गैस"], answer: 2 },
+        { q: "9. प्रकाश संश्लेषण (Photosynthesis) के लिए पौधों को किस गैस की आवश्यकता होती है?", options: ["ऑक्सीजन", "कार्बन डाइऑक्साइड (CO₂)", "नाइट्रोजन", "हाइड्रोजन"], answer: 1 },
+        { q: "10. टेलीविजन का आविष्कार किसने किया था?", options: ["ग्राहम बेल", "जे. एल. बेयर्ड (J.L. Baird)", "थॉमस एडिसन", "मार्कोनी"], answer: 1 },
+
+        // भाग-3: गणित (Mathematics: 11-20)
+        { section: "भाग-3: गणित (Mathematics - 40 Marks)", q: "11. 400 का 25% + 200 का 50% कितना होगा?", options: ["150", "200", "250", "300"], answer: 1 },
+        { q: "12. एक वस्तु को ₹ 800 में खरीदकर ₹ 680 में बेचा गया, तो हानि प्रतिशत क्या होगा?", options: ["10%", "15%", "20%", "12%"], answer: 1 },
+        { q: "13. 36 किमी/घंटा की चाल से चल रही एक ट्रेन 10 सेकंड में एक खंभे को पार करती है, तो ट्रेन की लंबाई क्या है?", options: ["80 मीटर", "100 मीटर", "120 मीटर", "360 मीटर"], answer: 1 },
+        { q: "14. यदि A : B = 3 : 5 और A + B = 80 है, तो B का मान क्या होगा?", options: ["30", "50", "40", "60"], answer: 1 },
+        { q: "15. एक आयत (Rectangle) का परिमाप 40 सेमी है और लंबाई 12 सेमी है, तो उसकी चौड़ाई क्या होगी?", options: ["6 सेमी", "8 सेमी", "10 सेमी", "14 सेमी"], answer: 1 },
+        { q: "16. 18, 24 और 36 का महत्तम समापवर्तक (HCF) क्या होगा?", options: ["4", "6", "8", "12"], answer: 1 },
+        { q: "17. प्रथम 4 सम संख्याओं (Even Numbers) का औसत क्या होगा?", options: ["4", "5", "6", "4.5"], answer: 1 },
+        { q: "18. यदि 3x + 7 = 22 है, तो x का मान क्या होगा?", options: ["3", "5", "7", "15"], answer: 1 },
+        { q: "19. ₹ 4000 पर 5% वार्षिक दर से 2 वर्ष का साधारण ब्याज क्या होगा?", options: ["₹ 200", "₹ 400", "₹ 500", "₹ 800"], answer: 1 },
+        { q: "20. √225 + √169 का मान क्या होगा?", options: ["26", "28", "30", "32"], answer: 1 },
+
+        // भाग-4: कंप्यूटर विज्ञान (Computer Science: 21-25)
+        { section: "भाग-4: कंप्यूटर विज्ञान (Computer Science - 20 Marks)", q: "21. कंप्यूटर में 'RAM' का पूरा नाम (Full Form) क्या है?", options: ["Read Access Memory", "Random Access Memory", "Run Access Memory", "Real Access Memory"], answer: 1 },
+        { q: "22. निम्नलिखित में से कौन सा एक इनपुट डिवाइस (Input Device) है?", options: ["मॉनिटर", "कीबोर्ड (Keyboard)", "प्रिंटर", "स्पीकर"], answer: 1 },
+        { q: "23. 1 बाइट (1 Byte) में कितने बिट्स (Bits) होते हैं?", options: ["4 बिट्स", "8 बिट्स", "16 बिट्स", "32 बिट्स"], answer: 1 },
+        { q: "24. कंप्यूटर में किसी फाइल को कॉपी (Copy) करने की शॉर्टकट कुंजी (Shortcut Key) क्या है?", options: ["Ctrl + V", "Ctrl + C", "Ctrl + X", "Ctrl + Z"], answer: 1 },
+        { q: "25. WWW का पूरा नाम क्या है?", options: ["World Wide Web", "World Web Wide", "Wide World Web", "Web World Wide"], answer: 0 },
+
+        // भाग-5: सामान्य अंग्रेजी (General English: 26-50 - सबसे महत्वपूर्ण 25 सवाल)
+        { section: "भाग-5: सामान्य अंग्रेजी (General English - 100 Marks)", q: "26. Fill in the blank with appropriate article: He is _____ M.L.A.", options: ["a", "an", "the", "no article"], answer: 1 },
+        { q: "27. Choose the correct synonym of 'ENORMOUS':", options: ["Tiny", "Huge", "Weak", "Soft"], answer: 1 },
+        { q: "28. Choose the correct antonym of 'FLEXIBLE':", options: ["Soft", "Rigid", "Elastic", "Bending"], answer: 1 },
+        { q: "29. Fill in the blank: The dog jumped _____ the river.", options: ["in", "into", "on", "at"], answer: 1 },
+        { q: "30. Spot the error: 'Each of the boys have done their homework.'", options: ["Each of", "the boys", "have done", "their homework"], answer: 2 },
+        { q: "31. One word substitution: 'A person who cannot read or write'", options: ["Literate", "Illiterate", "Scholar", "Blind"], answer: 1 },
+        { q: "32. Idiom meaning: 'To burn the midnight oil'", options: ["To waste oil", "To work or study late at night", "To sleep early", "To light a lamp"], answer: 1 },
+        { q: "33. Change into Passive Voice: 'They are playing football.'", options: ["Football is played by them.", "Football is being played by them.", "Football was played by them.", "Football has been played by them."], answer: 1 },
+        { q: "34. Change into Indirect Speech: He said, 'I am busy now.'", options: ["He said that he is busy now.", "He said that he was busy then.", "He said that I was busy then.", "He told that he was busy now."], answer: 1 },
+        { q: "35. Find the correctly spelt word:", options: ["Goverment", "Government", "Govarnment", "Govermant"], answer: 1 },
+        { q: "36. Fill in the blank: She has been ill _____ Monday.", options: ["for", "since", "from", "by"], answer: 1 },
+        { q: "37. Choose the correct preposition: I agree _____ your proposal.", options: ["with", "to", "on", "for"], answer: 1 },
+        { q: "38. Choose the correct synonym of 'RELUCTANT':", options: ["Eager", "Unwilling", "Ready", "Happy"], answer: 1 },
+        { q: "39. Choose the correct antonym of 'ARROGANT':", options: ["Proud", "Humble", "Rude", "Cruel"], answer: 1 },
+        { q: "40. Fill in the blank: Neither you nor he _____ to blame.", options: ["are", "is", "were", "have"], answer: 1 },
+        { q: "41. One word substitution: 'A medicine that kills germs'", options: ["Antibiotic", "Antiseptic", "Antidote", "Analgesic"], answer: 1 },
+        { q: "42. Idiom meaning: 'At the eleventh hour'", options: ["At 11 o'clock", "At the last moment", "Very early", "In the morning"], answer: 1 },
+        { q: "43. Fill in the blank: Gold is _____ precious metal.", options: ["a", "an", "the", "no article"], answer: 0 },
+        { q: "44. Identify the adverb in the sentence: 'She runs very fast.'", options: ["She", "runs", "fast", "None"], answer: 2 },
+        { q: "45. Choose the correct verb form: The sun _____ in the east.", options: ["rise", "rises", "rising", "rose"], answer: 1 },
+        { q: "46. Fill in the blank: He is good _____ Mathematics.", options: ["in", "at", "on", "with"], answer: 1 },
+        { q: "47. Plural of 'TOOTH' is:", options: ["Tooths", "Teeth", "Teeths", "Toothes"], answer: 1 },
+        { q: "48. Choose the correct synonym of 'CANDID':", options: ["Secret", "Frank", "Shy", "False"], answer: 1 },
+        { q: "49. Choose the correct antonym of 'ATTRACT':", options: ["Pull", "Repel", "Invite", "Charm"], answer: 1 },
+        { q: "50. Fill in the blank: Unless you work hard, you _____ pass.", options: ["will", "will not", "shall", "can"], answer: 1 }
+    ];
+
+    const container = document.getElementById('questions-container');
+    questions.forEach((item, index) => {
+        let html = "";
+        if (item.section) {
+            html += `<div class="section-badge">${item.section}</div>`;
+        }
+        html += `<div class="question-box"><div class="question-text">${item.q}</div>`;
+        item.options.forEach((opt, i) => {
+            html += `<label class="option"><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        html += `</div>`;
+        container.innerHTML += html;
+    });
+
+    let timeLeft = 60 * 60; 
+    const timerDisplay = document.getElementById('timer');
+    const countdown = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+        timerDisplay.textContent = `${minutes}:${seconds}`;
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            submitTest();
+        }
+        timeLeft--;
+    }, 1000);
+
+    function submitTest() {
+        clearInterval(countdown);
+        let correct = 0, wrong = 0, unattempted = 0;
+        let solutionHTML = "<h3>सही उत्तर (Answer Key):</h3>";
+
+        questions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (!selected) {
+                unattempted++;
+                solutionHTML += `<p>${item.q} <br><span style="color:orange;">छोड़ा गया</span> | सही उत्तर: <b>${item.options[item.answer]}</b></p>`;
+            } else if (parseInt(selected.value) === item.answer) {
+                correct++;
+                solutionHTML += `<p>${item.q} <br><span class="correct">✔ सही: ${item.options[item.answer]}</span></p>`;
+            } else {
+                wrong++;
+                solutionHTML += `<p>${item.q} <br><span class="wrong">✘ गलत</span> | सही उत्तर: <b>${item.options[item.answer]}</b></p>`;
+            }
+        });
+
+        let totalScore = (correct * 4) - (wrong * 1);
+        document.getElementById('quiz-form').style.display = 'none';
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / 200`;
+        document.getElementById('stats').innerText = `सही: ${correct} | गलत: ${wrong} | छोड़े गए: ${unattempted}`;
+        document.getElementById('solutions').innerHTML = solutionHTML;
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
