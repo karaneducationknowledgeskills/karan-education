@@ -1,1 +1,192 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Air Force X Group (Science) Mock Test (70 Questions) - Karan Education</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #eef5fc; margin: 0; padding: 0; }
+        .header { background-color: #1565c0; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .header h2 { margin: 0; font-size: 18px; }
+        .timer { background-color: #ffca28; color: #000; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-size: 16px; }
+        .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .section-badge { background: #e3f2fd; color: #1565c0; padding: 6px 12px; border-left: 4px solid #1565c0; font-weight: bold; margin: 25px 0 15px 0; font-size: 16px; }
+        .question-box { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
+        .question-text { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #222; }
+        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 6px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+        .option:hover { background: #e3f2fd; border-color: #1565c0; }
+        input[type="radio"] { margin-right: 10px; }
+        .submit-btn { background-color: #1565c0; color: white; border: none; padding: 14px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 20px; }
+        .submit-btn:hover { background-color: #0d47a1; }
+        #result-box { display: none; padding: 20px; background: #e3f2fd; border: 2px solid #1565c0; border-radius: 8px; margin-top: 20px; text-align: center; }
+        .score-card { font-size: 22px; font-weight: bold; color: #1565c0; margin: 10px 0; }
+        .correct { color: green; font-weight: bold; }
+        .wrong { color: red; font-weight: bold; }
+        .home-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
 
+<div class="header">
+    <h2>✈️ Air Force X Group (Science) Mock Test</h2>
+    <div class="timer" id="timer">60:00</div>
+</div>
+
+<div class="container">
+    <p style="color: #444; font-size: 14px; background: #fff8e1; padding: 10px; border-radius: 5px; border: 1px solid #ffe082;">
+        <b>परीक्षा निर्देश:</b> कुल प्रश्न: 70 | कुल अंक: 70 | समय: 60 मिनट<br>
+        प्रत्येक सही उत्तर के लिए <b>+1 अंक</b> मिलेगा और गलत उत्तर के लिए <b>0.25 अंक</b> काटे जाएंगे।
+    </p>
+    
+    <form id="quiz-form">
+        <div id="questions-container"></div>
+        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test (परीक्षा जमा करें)</button>
+    </form>
+
+    <div id="result-box">
+        <h2>📊 आपका परीक्षा परिणाम (Result)</h2>
+        <div class="score-card" id="final-score"></div>
+        <p id="stats" style="font-size: 16px; font-weight: bold;"></p>
+        <div id="solutions" style="text-align: left; margin-top: 20px; background: white; padding: 15px; border-radius: 8px;"></div>
+        <a href="index.html" class="home-btn">⬅️ होमपेज पर वापस जाएं</a>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // भाग-1: अंग्रेजी (English: 1-20)
+        { section: "भाग-1: अंग्रेजी (English - 20 Marks)", q: "1. Fill in the blank: No sooner did the teacher enter the class _____ the students stood up.", options: ["when", "than", "then", "while"], answer: 1 },
+        { q: "2. Choose the correct synonym of 'AUDACIOUS':", options: ["Timid", "Bold", "Weak", "Gentle"], answer: 1 },
+        { q: "3. Choose the correct antonym of 'MITIGATE':", options: ["Lessen", "Aggravate", "Reduce", "Calm"], answer: 1 },
+        { q: "4. Spot the error: 'Scarcely had he gone than a policeman knocked at the door.'", options: ["Scarcely had", "he gone", "than a policeman", "knocked at the door"], answer: 2 },
+        { q: "5. One word substitution: 'A person who hates mankind'", options: ["Philanthropist", "Misanthrope", "Misogynist", "Optimist"], answer: 1 },
+        { q: "6. Idiom meaning: 'To nip in the bud'", options: ["To water a plant", "To stop something at the very beginning", "To pluck flowers", "To encourage growth"], answer: 1 },
+        { q: "7. Change into Passive Voice: 'Who taught you English?'", options: ["By whom were you taught English?", "By whom was you taught English?", "Who was taught you English?", "By whom you were taught English?"], answer: 0 },
+        { q: "8. Change into Indirect Speech: He said to me, 'Please help me.'", options: ["He ordered me to help him.", "He requested me to help him.", "He asked me if I help him.", "He told me that please help him."], answer: 1 },
+        { q: "9. Find the correctly spelt word:", options: ["Lieutenant", "Leutenant", "Lieutinant", "Liutenant"], answer: 0 },
+        { q: "10. Fill in the blank: He is addicted _____ gambling.", options: ["with", "to", "in", "for"], answer: 1 },
+        { q: "11. Fill in the blank: Hardly had I reached the station _____ the train left.", options: ["than", "when", "then", "after"], answer: 1 },
+        { q: "12. Choose the correct synonym of 'VIGILANT':", options: ["Careless", "Watchful", "Sleepy", "Ignorant"], answer: 1 },
+        { q: "13. Choose the correct antonym of 'BENEVOLENT':", options: ["Kind", "Malevolent", "Generous", "Helpful"], answer: 1 },
+        { q: "14. Fill in the blank: One of my friends _____ going to London tomorrow.", options: ["are", "is", "were", "have"], answer: 1 },
+        { q: "15. One word substitution: 'A speech delivered without any previous preparation'", options: ["Debate", "Extempore", "Soliloquy", "Dialogue"], answer: 1 },
+        { q: "16. Idiom meaning: 'To blow one's own trumpet'", options: ["To play music", "To praise oneself", "To make noise", "To warn others"], answer: 1 },
+        { q: "17. Fill in the blank: He prevented me _____ going there.", options: ["to", "from", "with", "against"], answer: 1 },
+        { q: "18. Identify the adjective form of 'DANGER':", options: ["Dangerously", "Dangerous", "Endanger", "Dangers"], answer: 1 },
+        { q: "19. Plural of 'PHENOMENON' is:", options: ["Phenomenons", "Phenomena", "Phenomenas", "Phenomenon"], answer: 1 },
+        { q: "20. Fill in the blank: Make hay _____ the sun shines.", options: ["when", "while", "where", "until"], answer: 1 },
+
+        // भाग-2: भौतिक विज्ञान (Physics: 21-45)
+        { section: "भाग-2: भौतिक विज्ञान (Physics - 25 Marks)", q: "21. श्यानता गुणांक (Coefficient of Viscosity) का विमीय सूत्र (Dimensional Formula) क्या है?", options: ["[M L⁻¹ T⁻¹]", "[M L T⁻¹]", "[M L⁻¹ T⁻²]", "[M L² T⁻¹]"], answer: 0 },
+        { q: "22. यदि पृथ्वी की त्रिज्या 1% सिकुड़ जाए और द्रव्यमान वही रहे, तो पृथ्वी की सतह पर गुरुत्वीय त्वरण (g) का मान:", options: ["1% घट जाएगा", "2% बढ़ जाएगा", "1% बढ़ जाएगा", "अपरिवर्तित रहेगा"], answer: 1 },
+        { q: "23. किसी प्रक्षेप्य (Projectile) को अधिकतम क्षैतिज परास (Maximum Range) प्राप्त करने के लिए कितने कोण पर फेंकना चाहिए?", options: ["30°", "45°", "60°", "90°"], answer: 1 },
+        { q: "24. ऊष्मागतिकी का प्रथम नियम (First Law of Thermodynamics) किसके संरक्षण पर आधारित है?", options: ["संवेग संरक्षण", "ऊर्जा संरक्षण (Conservation of Energy)", "द्रव्यमान संरक्षण", "आवेश संरक्षण"], answer: 1 },
+        { q: "25. किसी तार को खींचकर उसकी लंबाई दोगुनी कर दी जाए, तो उसका प्रतिरोध (Resistance) कितने गुना हो जाएगा?", options: ["2 गुना", "4 गुना", "8 गुना", "आधा"], answer: 1 },
+        { q: "26. विद्युत चुम्बकीय तरंगों (Electromagnetic Waves) की प्रकृति कैसी होती है?", options: ["अनुदैर्ध्य (Longitudinal)", "अनुप्रस्थ (Transverse)", "यांत्रिक", "अप्रगामी"], answer: 1 },
+        { q: "27. लेंज का नियम (Lenz's Law) किसके संरक्षण के नियम का पालन करता है?", options: ["आवेश", "ऊर्जा (Energy)", "संवेग", "द्रव्यमान"], answer: 1 },
+        { q: "28. एक आदर्श वोल्टमीटर (Ideal Voltmeter) का प्रतिरोध कितना होता है?", options: ["शून्य (Zero)", "अनंत (Infinite)", "100 ओम", "1 ओम"], answer: 1 },
+        { q: "29. प्रकाश का ध्रुवण (Polarization of Light) प्रकाश की किस प्रकृति को सिद्ध करता है?", options: ["कण प्रकृति", "अनुप्रस्थ तरंग प्रकृति (Transverse Wave Nature)", "अनुदैर्ध्य तरंग प्रकृति", "द्वैत प्रकृति"], answer: 1 },
+        { q: "30. नाभिकीय रिएक्टर (Nuclear Reactor) में मंदक (Moderator) के रूप में किसका उपयोग किया जाता है?", options: ["कैडमियम की छड़", "भारी जल (D₂O) या ग्रेफाइट", "यूरेनियम", "थोरियम"], answer: 1 },
+        { q: "31. P-टाइप अर्धचालक (P-type Semiconductor) बनाने के लिए शुद्ध सिलिकॉन में कौन सी अशुद्धि मिलाई जाती है?", options: ["पंचसंयोजी (फास्फोरस)", "त्रिसंयोजी (बोरॉन/एल्युमिनियम)", "चतुःसंयोजी", "इनमें से कोई नहीं"], answer: 1 },
+        { q: "32. चुम्बकीय फ्लक्स (Magnetic Flux) का SI मात्रक क्या है?", options: ["टेस्ला", "वेबर (Weber)", "हेनरी", "गॉस"], answer: 1 },
+        { q: "33. सरल आवर्त गति (SHM) करते हुए कण का त्वरण अधिकतम कहाँ होता है?", options: ["माध्य स्थिति पर", "चरम बिंदुओं (Extreme Positions) पर", "सभी जगह समान", "शून्य होता है"], answer: 1 },
+        { q: "34. साबुन के बुलबुले के अंदर का दाब वायुमंडलीय दाब से:", options: ["कम होता है", "अधिक होता है", "बराबर होता है", "शून्य होता है"], answer: 1 },
+        { q: "35. किरचॉफ का प्रथम नियम (धारा नियम) किसके संरक्षण पर आधारित है?", options: ["ऊर्जा", "आवेश (Charge)", "संवेग", "द्रव्यमान"], answer: 1 },
+        { q: "36. 1 इलेक्ट्रॉन वोल्ट (1 eV) कितने जूल के बराबर होता है?", options: ["1.6 × 10⁻¹⁹ J", "9.1 × 10⁻³¹ J", "6.63 × 10⁻³⁴ J", "3 × 10⁸ J"], answer: 0 },
+        { q: "37. यदि दो सदिशों A और B का अदिश गुणनफल (A · B) शून्य है, तो उनके बीच का कोण क्या होगा?", options: ["0°", "90°", "180°", "45°"], answer: 1 },
+        { q: "38. पराबैंगनी किरणों (UV Rays) की खोज किसने की थी?", options: ["न्यूटन", "रिटर (Ritter)", "हर्शेल", "मार्कोनी"], answer: 1 },
+        { q: "39. किस ताप पर पानी का घनत्व (Density) अधिकतम होता है?", options: ["0°C", "4°C", "100°C", "-4°C"], answer: 1 },
+        { q: "40. प्रत्यावर्ती धारा (AC) को दिष्ट धारा (DC) में बदलने के लिए किस उपकरण का प्रयोग होता है?", options: ["ट्रांसफार्मर", "दिष्टकारी (Rectifier)", "डायनेमो", "मोटर"], answer: 1 },
+        { q: "41. हाइड्रोजन परमाणु की प्रथम कक्षा की त्रिज्या (Bohr Radius) लगभग कितनी होती है?", options: ["0.53 Å", "1.53 Å", "5.3 Å", "0.053 Å"], answer: 0 },
+        { q: "42. संधारित्र (Capacitor) की धारिता का SI मात्रक क्या है?", options: ["हेनरी", "फैराड (Farad)", "ओम", "कूलॉम"], answer: 1 },
+        { q: "43. न्यूटन के शीतलन नियम के अनुसार, ठंडा होने की दर किसके समानुपाती होती है?", options: ["वस्तु के ताप के", "वस्तु और वातावरण के तापांतर के", "वातावरण के ताप के", "वस्तु के द्रव्यमान के"], answer: 1 },
+        { q: "44. किस रंग के प्रकाश का अपवर्तनांक (Refractive Index) काँच में सबसे अधिक होता है?", options: ["लाल", "बैंगनी (Violet)", "पीला", "हरा"], answer: 1 },
+        { q: "45. कोणीय संवेग (Angular Momentum) का SI मात्रक क्या है?", options: ["kg·m/s", "kg·m²/s", "N·m", "J·s⁻¹"], answer: 1 },
+
+        // भाग-3: गणित (Mathematics: 46-70)
+        { section: "भाग-3: गणित (Mathematics - 25 Marks)", q: "46. lim (x→0) (sin 5x / x) का मान क्या होगा?", options: ["1", "5", "1/5", "0"], answer: 1 },
+        { q: "47. d/dx (log x) का अवकलन क्या होता है?", options: ["eˣ", "1/x", "x", "-1/x²"], answer: 1 },
+        { q: "48. ∫ sec² x dx का समाकलन (Integration) क्या होगा?", options: ["sec x + c", "tan x + c", "cot x + c", "sin x + c"], answer: 1 },
+        { q: "49. यदि A = [2 3; 4 5] एक 2×2 आव्यूह (Matrix) है, तो सारणिक |A| का मान क्या होगा?", options: ["2", "-2", "22", "-22"], answer: 1 },
+        { q: "50. सम्मिश्र संख्या (Complex Number) i⁴ + i⁸ का मान क्या होगा? (जहाँ i = √-1)", options: ["0", "2", "-2", "2i"], answer: 1 },
+        { q: "51. (1 + x)¹⁰ के प्रसार (Expansion) में कुल कितने पद (Terms) होंगे?", options: ["10", "11", "9", "12"], answer: 1 },
+        { q: "52. वृत्त x² + y² = 25 की त्रिज्या (Radius) क्या होगी?", options: ["25", "5", "10", "√5"], answer: 1 },
+        { q: "53. परवलय (Parabola) y² = 12x की नाभि (Focus) के निर्देशांक क्या होंगे?", options: ["(0, 3)", "(3, 0)", "(-3, 0)", "(0, -3)"], answer: 1 },
+        { q: "54. रेखाओं 3x + 4y = 5 और 4x - 3y = 7 के बीच का कोण कितना है?", options: ["45°", "90°", "60°", "30°"], answer: 1 },
+        { q: "55. यदि ⁿC₈ = ⁿC₂ है, तो n का मान क्या होगा?", options: ["6", "10", "8", "16"], answer: 1 },
+        { q: "56. सदिश a = 2i + 3j + 6k का परिमाण (Magnitude) क्या होगा?", options: ["11", "7", "6", "√11"], answer: 1 },
+        { q: "57. sin 15° का मान क्या होता है?", options: ["(√3 + 1)/2√2", "(√3 - 1)/2√2", "√3/2", "1/2"], answer: 1 },
+        { q: "58. एक पासे को फेंकने पर अभाज्य संख्या (Prime Number) आने की प्रायिकता क्या होगी?", options: ["1/6", "1/2", "1/3", "2/3"], answer: 1 },
+        { q: "59. अवकल समीकरण dy/dx + y = 0 की घात (Degree) और कोटि (Order) क्रमशः क्या हैं?", options: ["1, 2", "1, 1", "2, 1", "0, 1"], answer: 1 },
+        { q: "60. यदि A और B दो स्वतंत्र घटनाएं हैं तथा P(A) = 0.4 और P(B) = 0.5 है, तो P(A ∩ B) क्या होगा?", options: ["0.9", "0.2", "0.1", "0.45"], answer: 1 },
+        { q: "61. गुणोत्तर श्रेणी (GP) 2, 4, 8, 16, ... का 6वाँ पद क्या होगा?", options: ["32", "64", "128", "48"], answer: 1 },
+        { q: "62. tan⁻¹(1) + cos⁻¹(-1/2) का मुख्य मान क्या होगा?", options: ["3π/4", "11π/12", "π/2", "2π/3"], answer: 1 },
+        { q: "63. x के किस मान के लिए फलन f(x) = x² - 4x + 7 न्यूनतम (Minimum) होगा?", options: ["4", "2", "-2", "0"], answer: 1 },
+        { q: "64. ∫₀¹ x² dx का मान क्या होगा?", options: ["1/2", "1/3", "1", "2/3"], answer: 1 },
+        { q: "65. दो बिंदुओं (1, 2, 3) और (4, 6, 3) के बीच की दूरी क्या होगी?", options: ["3", "5", "7", "25"], answer: 1 },
+        { q: "66. यदि sin θ + cosec θ = 2 है, तो sin² θ + cosec² θ का मान क्या होगा?", options: ["4", "2", "1", "0"], answer: 1 },
+        { q: "67. 1! + 2! + 3! + 4! का मान क्या होगा?", options: ["24", "33", "30", "10"], answer: 1 },
+        { q: "68. दीर्घवृत्त (Ellipse) x²/25 + y²/16 = 1 की उत्केंद्रता (Eccentricity) क्या होगी?", options: ["4/5", "3/5", "3/4", "2/5"], answer: 1 },
+        { q: "69. यदि f(x) = 3x - 2 है, तो f⁻¹(x) क्या होगा?", options: ["(x - 2)/3", "(x + 2)/3", "3x + 2", "2x - 3"], answer: 1 },
+        { q: "70. समांतर रेखाओं 3x - 4y + 7 = 0 और 3x - 4y + 2 = 0 के बीच की दूरी क्या होगी?", options: ["5", "1", "9/5", "5/3"], answer: 1 }
+    ];
+
+    const container = document.getElementById('questions-container');
+    questions.forEach((item, index) => {
+        let html = "";
+        if (item.section) {
+            html += `<div class="section-badge">${item.section}</div>`;
+        }
+        html += `<div class="question-box"><div class="question-text">${item.q}</div>`;
+        item.options.forEach((opt, i) => {
+            html += `<label class="option"><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        html += `</div>`;
+        container.innerHTML += html;
+    });
+
+    let timeLeft = 60 * 60; 
+    const timerDisplay = document.getElementById('timer');
+    const countdown = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+        timerDisplay.textContent = `${minutes}:${seconds}`;
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            submitTest();
+        }
+        timeLeft--;
+    }, 1000);
+
+    function submitTest() {
+        clearInterval(countdown);
+        let correct = 0, wrong = 0, unattempted = 0;
+        let solutionHTML = "<h3>सही उत्तर (Answer Key):</h3>";
+
+        questions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (!selected) {
+                unattempted++;
+                solutionHTML += `<p>${item.q} <br><span style="color:orange;">छोड़ा गया</span> | सही उत्तर: <b>${item.options[item.answer]}</b></p>`;
+            } else if (parseInt(selected.value) === item.answer) {
+                correct++;
+                solutionHTML += `<p>${item.q} <br><span class="correct">✔ सही: ${item.options[item.answer]}</span></p>`;
+            } else {
+                wrong++;
+                solutionHTML += `<p>${item.q} <br><span class="wrong">✘ गलत</span> | सही उत्तर: <b>${item.options[item.answer]}</b></p>`;
+            }
+        });
+
+        let totalScore = (correct * 1) - (wrong * 0.25);
+        document.getElementById('quiz-form').style.display = 'none';
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / 70`;
+        document.getElementById('stats').innerText = `सही: ${correct} | गलत: ${wrong} | छोड़े गए: ${unattempted}`;
+        document.getElementById('solutions').innerHTML = solutionHTML;
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
