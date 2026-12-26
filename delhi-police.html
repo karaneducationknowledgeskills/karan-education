@@ -3,172 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delhi Police Constable Mock Test 2026 - Karan Education</title>
+    <title>Delhi Police Constable Full 100 Questions Mock Test 2026 - Karan Education</title>
     <!-- Google AdSense Code -->
     <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; }
         header { background-color: #003366; color: white; padding: 15px 20px; text-align: center; }
-        header h1 { margin: 0; font-size: 24px; }
+        header h1 { margin: 0; font-size: 22px; }
         .nav-bar { background-color: #002244; padding: 10px; text-align: center; }
-        .nav-bar a { color: white; text-decoration: none; margin: 0 12px; font-weight: bold; }
-        .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .info-box { background-color: #eef5ff; padding: 15px; border-left: 4px solid #003366; margin-bottom: 20px; line-height: 1.6; }
+        .nav-bar a { color: white; text-decoration: none; margin: 0 10px; font-weight: bold; font-size: 14px; }
+        .timer-bar { position: sticky; top: 0; background-color: #d9534f; color: white; padding: 10px; text-align: center; font-size: 18px; font-weight: bold; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .container { max-width: 850px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .exam-details { background-color: #eef5ff; padding: 15px; border-left: 5px solid #003366; margin-bottom: 20px; border-radius: 4px; }
+        .exam-details h2 { margin-top: 0; color: #003366; font-size: 20px; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; font-size: 14px; }
+        .detail-item { background: white; padding: 10px; border-radius: 5px; border: 1px solid #cce0ff; }
         .question { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
-        .question h3 { font-size: 18px; margin-bottom: 10px; color: #003366; }
-        .options label { display: block; margin: 8px 0; cursor: pointer; padding: 8px; background: #f9f9f9; border-radius: 4px; border: 1px solid #e0e0e0; }
+        .question h3 { font-size: 17px; margin-bottom: 10px; color: #003366; }
+        .options label { display: block; margin: 6px 0; cursor: pointer; padding: 8px; background: #f9f9f9; border-radius: 4px; border: 1px solid #e0e0e0; }
         .options label:hover { background: #e9ecef; }
-        .btn { background-color: #28a745; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; display: block; width: 100%; margin-top: 20px; }
+        .btn { background-color: #28a745; color: white; border: none; padding: 15px; font-size: 18px; border-radius: 5px; cursor: pointer; display: block; width: 100%; margin-top: 20px; font-weight: bold; }
         .btn:hover { background-color: #218838; }
-        #result { margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; font-size: 18px; font-weight: bold; display: none; text-align: center; }
-        .explanation { display: none; margin-top: 10px; padding: 10px; background-color: #fff3cd; border-left: 4px solid #ffc107; font-size: 14px; }
+        #result { margin-top: 20px; padding: 20px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; font-size: 18px; display: none; text-align: center; }
+        .explanation { display: none; margin-top: 10px; padding: 8px; background-color: #fff3cd; border-left: 4px solid #ffc107; font-size: 14px; }
         footer { text-align: center; padding: 15px; background: #003366; color: white; margin-top: 30px; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>Karan Education - Delhi Police Mock Test</h1>
+    <h1>Karan Education - Delhi Police Constable Full Mock Test (100 Marks)</h1>
 </header>
 
 <div class="nav-bar">
-    <a href="index.html">Home (होमपेज)</a>
+    <a href="index.html">Home</a>
     <a href="up-police.html">UP Police</a>
     <a href="mp-police.html">MP Police</a>
-    <a href="maharashtra-police.html">Maharashtra Police</a>
+    <a href="maharashtra-police.html">Maharashtra</a>
     <a href="delhi-police.html">Delhi Police</a>
+    <a href="rajasthan-police.html">Rajasthan</a>
+    <a href="bihar-police.html">Bihar</a>
+    <a href="cg-police.html">CG Police</a>
+</div>
+
+<div class="timer-bar">
+    ⏳ शेष समय (Exam Time): <span id="timer">90:00</span> | कुल प्रश्न: 100 | नेगेटिव मार्किंग: -0.25
 </div>
 
 <div class="container">
-    <div class="info-box">
-        <h2>दिल्ली पुलिस कांस्टेबल मॉक टेस्ट (SSC Delhi Police Practice Set)</h2>
-        <p>कर्मचारी चयन आयोग (SSC) द्वारा आयोजित दिल्ली पुलिस कांस्टेबल भर्ती परीक्षा की तैयारी के लिए यह विशेष मॉक टेस्ट तैयार किया गया है। इसमें सामान्य ज्ञान (GK/GS), कंप्यूटर ज्ञान (Computer Knowledge), और तर्कशक्ति के महत्वपूर्ण प्रश्न शामिल हैं। टेस्ट पूरा करने के बाद सबमिट बटन पर क्लिक करके अपना स्कोर और सही उत्तरों की व्याख्या देखें।</p>
+    <div class="exam-details">
+        <h2>दिल्ली पुलिस कांस्टेबल भर्ती परीक्षा 2026 - संपूर्ण 100 प्रश्नों का मॉक टेस्ट</h2>
+        <p>कर्मचारी चयन आयोग (SSC) द्वारा आयोजित दिल्ली पुलिस कांस्टेबल (Executive - Male/Female) परीक्षा के नवीनतम पैटर्न पर आधारित 100 प्रश्नों का पूर्ण मॉक टेस्ट:</p>
+        <div class="details-grid">
+            <div class="detail-item"><strong>📌 पद (Posts):</strong> कांस्टेबल (Executive)</div>
+            <div class="detail-item"><strong>📝 कुल प्रश्न:</strong> 100 प्रश्न (100 अंक)</div>
+            <div class="detail-item"><strong>⏱️ कुल समय:</strong> 90 मिनट (1.5 घंटे)</div>
+            <div class="detail-item"><strong>❌ नेगेटिव मार्किंग:</strong> हाँ (0.25 अंक कटौती)</div>
+            <div class="detail-item"><strong>✅ सही उत्तर:</strong> +1 अंक प्रति प्रश्न</div>
+            <div class="detail-item"><strong>📚 विषय:</strong> GK/GS, कंप्यूटर, गणित, रीजनिंग</div>
+        </div>
     </div>
 
-    <form id="quizForm">
-        <!-- Question 1 -->
-        <div class="question">
-            <h3>1. दिल्ली पुलिस का आदर्श वाक्य (Motto) क्या है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q1" value="a"> सेवा परमो धर्मः</label>
-                <label><input type="radio" name="q1" value="b"> शांति, सेवा, न्याय</label>
-                <label><input type="radio" name="q1" value="c"> सत्यमेव जयते</label>
-                <label><input type="radio" name="q1" value="d"> सदैव तत्पर</label>
-            </div>
-            <div class="explanation" id="exp1"><strong>सही उत्तर:</strong> शांति, सेवा, न्याय (Shanti, Seva, Nyaya)।</div>
-        </div>
-
-        <!-- Question 2 -->
-        <div class="question">
-            <h3>2. कंप्यूटर में 'CPU' का पूर्ण रूप (Full Form) क्या है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q2" value="a"> Central Process Unit</label>
-                <label><input type="radio" name="q2" value="b"> Central Processing Unit</label>
-                <label><input type="radio" name="q2" value="c"> Computer Personal Unit</label>
-                <label><input type="radio" name="q2" value="d"> Central Processor Utility</label>
-            </div>
-            <div class="explanation" id="exp2"><strong>सही उत्तर:</strong> Central Processing Unit। इसे कंप्यूटर का मस्तिष्क (Brain) भी कहा जाता है।</div>
-        </div>
-
-        <!-- Question 3 -->
-        <div class="question">
-            <h3>3. दिल्ली को भारत की राजधानी बनाने की घोषणा किस वर्ष की गई थी?</h3>
-            <div class="options">
-                <label><input type="radio" name="q3" value="a"> 1905</label>
-                <label><input type="radio" name="q3" value="b"> 1911</label>
-                <label><input type="radio" name="q3" value="c"> 1921</label>
-                <label><input type="radio" name="q3" value="d"> 1947</label>
-            </div>
-            <div class="explanation" id="exp3"><strong>सही उत्तर:</strong> 1911 (दिल्ली दरबार में जॉर्ज पंचम द्वारा घोषणा की गई थी, और 1912 में राजधानी बनी)।</div>
-        </div>
-
-        <!-- Question 4 -->
-        <div class="question">
-            <h3>4. MS Word में किसी चुने हुए टेक्स्ट को 'Bold' करने की शॉर्टकट कुंजी (Shortcut Key) क्या है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q4" value="a"> Ctrl + U</label>
-                <label><input type="radio" name="q4" value="b"> Ctrl + I</label>
-                <label><input type="radio" name="q4" value="c"> Ctrl + B</label>
-                <label><input type="radio" name="q4" value="d"> Ctrl + P</label>
-            </div>
-            <div class="explanation" id="exp4"><strong>सही उत्तर:</strong> Ctrl + B। (Ctrl + I से इटैलिक और Ctrl + U से अंडरलाइन होता है।)</div>
-        </div>
-
-        <!-- Question 5 -->
-        <div class="question">
-            <h3>5. भारत के संविधान में 'मौलिक कर्तव्य' (Fundamental Duties) किस देश से लिए गए हैं?</h3>
-            <div class="options">
-                <label><input type="radio" name="q5" value="a"> अमेरिका (USA)</label>
-                <label><input type="radio" name="q5" value="b"> रूस (सोवियत संघ - USSR)</label>
-                <label><input type="radio" name="q5" value="c"> ब्रिटेन (UK)</label>
-                <label><input type="radio" name="q5" value="d"> आयरलैंड</label>
-            </div>
-            <div class="explanation" id="exp5"><strong>सही उत्तर:</strong> रूस (सोवियत संघ - USSR)। इन्हें 42वें संविधान संशोधन (1976) द्वारा जोड़ा गया था।</div>
-        </div>
-
-        <!-- Question 6 -->
-        <div class="question">
-            <h3>6. 'कुतुब मीनार' का निर्माण कार्य किस शासक ने पूरा करवाया था?</h3>
-            <div class="options">
-                <label><input type="radio" name="q6" value="a"> कुतुबुद्दीन ऐबक</label>
-                <label><input type="radio" name="q6" value="b"> इल्तुतमिश</label>
-                <label><input type="radio" name="q6" value="c"> अलाउद्दीन खिलजी</label>
-                <label><input type="radio" name="q6" value="d"> बलबन</label>
-            </div>
-            <div class="explanation" id="exp6"><strong>सही उत्तर:</strong> इल्तुतमिश। (नींव कुतुबुद्दीन ऐबक ने रखी थी, लेकिन निर्माण इल्तुतमिश ने पूरा करवाया।)</div>
-        </div>
-
-        <!-- Question 7 -->
-        <div class="question">
-            <h3>7. इंटरनेट पर भेजे जाने वाले अवांछित ईमेल (Unsolicited Emails) को क्या कहा जाता है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q7" value="a"> स्पैम (Spam)</label>
-                <label><input type="radio" name="q7" value="b"> वायरस (Virus)</label>
-                <label><input type="radio" name="q7" value="c"> कुकीज़ (Cookies)</label>
-                <label><input type="radio" name="q7" value="d"> फ़ायरवॉल (Firewall)</label>
-            </div>
-            <div class="explanation" id="exp7"><strong>सही उत्तर:</strong> स्पैम (Spam) या जंक मेल।</div>
-        </div>
-
-        <!-- Question 8 -->
-        <div class="question">
-            <h3>8. दिल्ली किस नदी के किनारे बसी हुई है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q8" value="a"> गंगा</label>
-                <label><input type="radio" name="q8" value="b"> यमुना</label>
-                <label><input type="radio" name="q8" value="c"> गोमती</label>
-                <label><input type="radio" name="q8" value="d"> सतलुज</label>
-            </div>
-            <div class="explanation" id="exp8"><strong>सही उत्तर:</strong> यमुना नदी।</div>
-        </div>
-
-        <!-- Question 9 -->
-        <div class="question">
-            <h3>9. किस विटामिन की कमी से 'रतौंधी' (Night Blindness) रोग होता है?</h3>
-            <div class="options">
-                <label><input type="radio" name="q9" value="a"> विटामिन A</label>
-                <label><input type="radio" name="q9" value="b"> विटामिन B</label>
-                <label><input type="radio" name="q9" value="c"> विटामिन C</label>
-                <label><input type="radio" name="q9" value="d"> विटामिन D</label>
-            </div>
-            <div class="explanation" id="exp9"><strong>सही उत्तर:</strong> विटामिन A (रेटिनॉल)।</div>
-        </div>
-
-        <!-- Question 10 -->
-        <div class="question">
-            <h3>10. श्रेणी को पूरा करें: 2, 6, 12, 20, 30, ?</h3>
-            <div class="options">
-                <label><input type="radio" name="q10" value="a"> 40</label>
-                <label><input type="radio" name="q10" value="b"> 42</label>
-                <label><input type="radio" name="q10" value="c"> 44</label>
-                <label><input type="radio" name="q10" value="d"> 38</label>
-            </div>
-            <div class="explanation" id="exp10"><strong>सही उत्तर:</strong> 42। (अंतर क्रमशः +4, +6, +8, +10, +12 बढ़ रहा है: 30 + 12 = 42)।</div>
-        </div>
-
-        <button type="button" class="btn" onclick="checkQuiz()">सबमिट करें और रिजल्ट देखें (Submit Test)</button>
-    </form>
-
+    <div id="quizContainer"></div>
+    <button type="button" class="btn" onclick="submitTest()">टेस्ट सबमिट करें और स्कोर देखें (Submit 100 Marks Test)</button>
     <div id="result"></div>
 </div>
 
@@ -177,29 +74,173 @@
 </footer>
 
 <script>
-    function checkQuiz() {
-        const answers = {
-            q1: 'b', q2: 'b', q3: 'b', q4: 'c', q5: 'b',
-            q6: 'b', q7: 'a', q8: 'b', q9: 'a', q10: 'b'
-        };
-        let score = 0;
-        let total = 10;
+const questions = [
+    { q: "1. दिल्ली पुलिस का आदर्श वाक्य (Motto) क्या है?", o: ["सेवा परमो धर्मः", "शांति, सेवा, न्याय", "सत्यमेव जयते", "सदैव तत्पर"], a: 1, e: "शांति, सेवा, न्याय" },
+    { q: "2. कंप्यूटर में 'CPU' का पूर्ण रूप क्या है?", o: ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Central Processor Utility"], a: 1, e: "Central Processing Unit" },
+    { q: "3. दिल्ली को भारत की राजधानी बनाने की घोषणा किस वर्ष की गई थी?", o: ["1905", "1911", "1921", "1947"], a: 1, e: "1911 (दिल्ली दरबार में)" },
+    { q: "4. MS Word में चुने हुए टेक्स्ट को 'Bold' करने की शॉर्टकट कुंजी क्या है?", o: ["Ctrl + U", "Ctrl + I", "Ctrl + B", "Ctrl + P"], a: 2, e: "Ctrl + B" },
+    { q: "5. भारतीय संविधान में 'मौलिक कर्तव्य' किस देश से लिए गए हैं?", o: ["अमेरिका", "रूस (USSR)", "ब्रिटेन", "आयरलैंड"], a: 1, e: "रूस (सोवियत संघ)" },
+    { q: "6. 'कुतुब मीनार' का निर्माण कार्य किस शासक ने पूरा करवाया था?", o: ["कुतुबुद्दीन ऐबक", "इल्तुतमिश", "अलाउद्दीन खिलजी", "बलबन"], a: 1, e: "इल्तुतमिश" },
+    { q: "7. इंटरनेट पर अवांछित ईमेल (Unsolicited Emails) को क्या कहा जाता है?", o: ["स्पैम (Spam)", "वायरस", "कुकीज़", "फ़ायरवॉल"], a: 0, e: "स्पैम (Spam)" },
+    { q: "8. दिल्ली किस नदी के किनारे बसी हुई है?", o: ["गंगा", "यमुना", "गोमती", "सतलुज"], a: 1, e: "यमुना नदी" },
+    { q: "9. किस विटामिन की कमी से 'रतौंधी' (Night Blindness) रोग होता है?", o: ["विटामिन A", "विटामिन B", "विटामिन C", "विटामिन D"], a: 0, e: "विटामिन A" },
+    { q: "10. श्रेणी को पूरा करें: 2, 6, 12, 20, 30, ?", o: ["40", "42", "44", "38"], a: 1, e: "42 (+4, +6, +8, +10, +12)" },
+    { q: "11. भारत के संविधान की प्रारूप समिति (Drafting Committee) के अध्यक्ष कौन थे?", o: ["डॉ. राजेंद्र प्रसाद", "डॉ. बी.आर. आंबेडकर", "जवाहरलाल नेहरू", "बी.एन. राव"], a: 1, e: "डॉ. बी.आर. आंबेडकर" },
+    { q: "12. MS Excel में कोई भी फॉर्मूला (Formula) किस चिह्न से शुरू होता है?", o: ["#", "@", "=", "&"], a: 2, e: "बराबर (=) चिह्न से" },
+    { q: "13. पानीपत का प्रथम युद्ध किस वर्ष लड़ा गया था?", o: ["1526", "1556", "1761", "1576"], a: 0, e: "1526 (बाबर और इब्राहिम लोदी के बीच)" },
+    { q: "14. भारत का राष्ट्रीय खेल दिवस किसकी याद में मनाया जाता है?", o: ["मिल्खा सिंह", "मेजर ध्यानचंद", "सचिन तेंदुलकर", "कपिल देव"], a: 1, e: "मेजर ध्यानचंद (29 अगस्त)" },
+    { q: "15. HTTP का पूर्ण रूप क्या है?", o: ["Hyper Text Transfer Protocol", "High Text Transfer Protocol", "Hyper Tabular Text Protocol", "None"], a: 0, e: "Hyper Text Transfer Protocol" },
+    { q: "16. संसद के दोनों सदनों की संयुक्त बैठक की अध्यक्षता कौन करता है?", o: ["राष्ट्रपति", "उपराष्ट्रपति", "लोकसभा अध्यक्ष", "प्रधानमंत्री"], a: 2, e: "लोकसभा अध्यक्ष (Speaker)" },
+    { q: "17. यदि 15 वस्तुओं का क्रय मूल्य 12 वस्तुओं के विक्रय मूल्य के बराबर है, तो लाभ प्रतिशत क्या होगा?", o: ["20%", "25%", "15%", "30%"], a: 1, e: "25% ((3/12) × 100 = 25%)" },
+    { q: "18. 'इंडिया गेट' का डिजाइन किसने तैयार किया था?", o: ["एडविन लुटियंस", "ली कार्बुजिए", "हर्बर्ट बेकर", "उस्ताद अहमद लाहौरी"], a: 0, e: "सर एडविन लुटियंस" },
+    { q: "19. कंप्यूटर की सबसे छोटी मेमोरी इकाई कौन सी है?", o: ["Byte", "Bit", "KB", "MB"], a: 1, e: "Bit (Binary Digit)" },
+    { q: "20. मौलिक अधिकार संविधान के किस भाग में वर्णित हैं?", o: ["भाग 2", "भाग 3", "भाग 4", "भाग 5"], a: 1, e: "भाग 3 (अनुच्छेद 12 से 35)" },
+    { q: "21. विश्व पर्यावरण दिवस प्रतिवर्ष कब मनाया जाता है?", o: ["5 जून", "22 अप्रैल", "16 सितंबर", "1 दिसंबर"], a: 0, e: "5 जून" },
+    { q: "22. एक बाइट (1 Byte) में कितने बिट्स (Bits) होते हैं?", o: ["4", "8", "16", "32"], a: 1, e: "8 Bits" },
+    { q: "23. 'असहयोग आंदोलन' महात्मा गांधी द्वारा किस वर्ष शुरू किया गया था?", o: ["1919", "1920", "1930", "1942"], a: 1, e: "1920" },
+    { q: "24. मानव हृदय में कितने कक्ष (Chambers) होते हैं?", o: ["2", "3", "4", "5"], a: 2, e: "4 कक्ष" },
+    { q: "25. किसी दस्तावेज़ को सेव (Save) करने की शॉर्टकट कुंजी क्या है?", o: ["Ctrl + S", "Ctrl + C", "Ctrl + V", "Ctrl + X"], a: 0, e: "Ctrl + S" },
+    { q: "26. राष्ट्रपति पद के लिए न्यूनतम आयु सीमा कितनी है?", o: ["25 वर्ष", "30 वर्ष", "35 वर्ष", "21 वर्ष"], a: 2, e: "35 वर्ष" },
+    { q: "27. यदि किसी संख्या का 30%, 90 है, तो उस संख्या का 50% क्या होगा?", o: ["120", "150", "180", "200"], a: 1, e: "150 (संख्या 300 है, उसका 50% = 150)" },
+    { q: "28. लाल किला (दिल्ली) का निर्माण किस मुगल शासक ने करवाया था?", o: ["अकबर", "जहाँगीर", "शाहजहाँ", "औरंगजेब"], a: 2, e: "शाहजहाँ" },
+    { q: "29. WWW (World Wide Web) के आविष्कारक कौन हैं?", o: ["बिल गेट्स", "टिम बर्नर्स-ली", "चार्ल्स बैबेज", "स्टीव जॉब्स"], a: 1, e: "टिम बर्नर्स-ली" },
+    { q: "30. भारत का सबसे बड़ा नागरिक सम्मान कौन सा है?", o: ["पद्म विभूषण", "भारत रत्न", "पद्म भूषण", "अशोक चक्र"], a: 1, e: "भारत रत्न" },
+    { q: "31. वायुमंडल में सर्वाधिक मात्रा में पाई जाने वाली गैस कौन सी है?", o: ["ऑक्सीजन", "नाइट्रोजन", "कार्बन डाइऑक्साइड", "आर्गन"], a: 1, e: "नाइट्रोजन (78%)" },
+    { q: "32. MS PowerPoint में स्लाइड शो (Slide Show) शुरू करने की शॉर्टकट कुंजी क्या है?", o: ["F2", "F5", "F7", "F12"], a: 1, e: "F5" },
+    { q: "33. किस संविधान संशोधन को 'लघु संविधान' (Mini Constitution) कहा जाता है?", o: ["42वां संशोधन", "44वां संशोधन", "73वां संशोधन", "86वां संशोधन"], a: 0, e: "42वां संविधान संशोधन (1976)" },
+    { q: "34. एक ट्रेन 72 किमी/घंटा की चाल से चल रही है। उसकी चाल मीटर/सेकंड में क्या होगी?", o: ["15 मी/से", "20 मी/से", "25 मी/से", "30 मी/से"], a: 1, e: "20 मी/से (72 × 5/18 = 20)" },
+    { q: "35. 'करो या मरो' का नारा किसने दिया था?", o: ["सुभाषचंद्र बोस", "महात्मा गांधी", "भगत सिंह", "बाल गंगाधर तिलक"], a: 1, e: "महात्मा गांधी (1942 भारत छोड़ो आंदोलन)" },
+    { q: "36. निम्नलिखित में से कौन सा एक आउटपुट डिवाइस (Output Device) है?", o: ["कीबोर्ड", "माउस", "मॉनिटर", "स्कैनर"], a: 2, e: "मॉनिटर" },
+    { q: "37. काजीरंगा राष्ट्रीय उद्यान किस राज्य में स्थित है?", o: ["असम", "पश्चिम बंगाल", "उत्तराखंड", "गुजरात"], a: 0, e: "असम (एक सींग वाले गैंडे के लिए प्रसिद्ध)" },
+    { q: "38. भारत के प्रथम उपराष्ट्रपति कौन थे?", o: ["डॉ. जाकिर हुसैन", "डॉ. सर्वपल्ली राधाकृष्णन", "वी.वी. गिरि", "डॉ. राजेंद्र प्रसाद"], a: 1, e: "डॉ. सर्वपल्ली राधाकृष्णन" },
+    { q: "39. URL का पूर्ण रूप क्या है?", o: ["Uniform Resource Locator", "Universal Resource Link", "Uniform Registered Link", "Unified Resource Locator"], a: 0, e: "Uniform Resource Locator" },
+    { q: "40. 10000 रुपये पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज क्या होगा?", o: ["1000 रुपये", "2000 रुपये", "2100 रुपये", "1500 रुपये"], a: 1, e: "2000 रुपये ((10000 × 10 × 2) / 100)" },
+    { q: "41. 'सत्यमेव जयते' शब्द किस उपनिषद से लिया गया है?", o: ["कठोपनिषद", "मुण्डकोपनिषद", "छान्दोग्योपनिषद", "ईशावास्योपनिषद"], a: 1, e: "मुण्डकोपनिषद" },
+    { q: "42. कंप्यूटर का जनक (Father of Computer) किसे कहा जाता है?", o: ["एलन ट्यूरिंग", "चार्ल्स बैबेज", "जॉन वॉन न्यूमैन", "ब्लेज़ पास्कल"], a: 1, e: "चार्ल्स बैबेज" },
+    { q: "43. भारत में 'हरित क्रांति' का जनक किसे माना जाता है?", o: ["वर्गीज कुरियन", "एम.एस. स्वामीनाथन", "नॉर्मन बोरलॉग", "सी. सुब्रमण्यम"], a: 1, e: "डॉ. एम.एस. स्वामीनाथन" },
+    { q: "44. दिल्ली में 'अक्षरधाम मंदिर' किस नदी के तट पर स्थित है?", o: ["गंगा", "यमुना", "हिंडन", "गोमती"], a: 1, e: "यमुना नदी" },
+    { q: "45. PDF का पूर्ण रूप क्या है?", o: ["Portable Document Format", "Public Document File", "Printed Data Format", "Personal Digital File"], a: 0, e: "Portable Document Format" },
+    { q: "46. राज्यसभा के सदस्यों का कार्यकाल कितने वर्ष का होता है?", o: ["4 वर्ष", "5 वर्ष", "6 वर्ष", "2 वर्ष"], a: 2, e: "6 वर्ष" },
+    { q: "47. यदि किसी आयत की लंबाई 15 सेमी और चौड़ाई 8 सेमी है, तो उसका परिमाप क्या होगा?", o: ["23 सेमी", "46 सेमी", "120 सेमी", "30 सेमी"], a: 1, e: "46 सेमी (2 × (15 + 8) = 46)" },
+    { q: "48. 'गुलाम वंश' का संस्थापक कौन था?", o: ["इल्तुतमिश", "कुतुबुद्दीन ऐबक", "रजिया सुल्तान", "बलबन"], a: 1, e: "कुतुबुद्दीन ऐबक (1206 ई.)" },
+    { q: "49. E-mail में 'CC' का पूर्ण रूप क्या होता है?", o: ["Carbon Copy", "Computer Copy", "Common Copy", "Central Copy"], a: 0, e: "Carbon Copy" },
+    { q: "50. सौरमंडल का सबसे बड़ा ग्रह कौन सा है?", o: ["शनि", "बृहस्पति (Jupiter)", "पृथ्वी", "मंगल"], a: 1, e: "बृहस्पति (Jupiter)" },
+    { q: "51. भारत के किस राज्य की तटरेखा (Coastline) सबसे लंबी है?", o: ["महाराष्ट्र", "गुजरात", "तमिलनाडु", "आंध्र प्रदेश"], a: 1, e: "गुजरात" },
+    { q: "52. कंप्यूटर में 'ROM' का पूर्ण रूप क्या है?", o: ["Random Only Memory", "Read Only Memory", "Read Online Memory", "Random Open Memory"], a: 1, e: "Read Only Memory" },
+    { q: "53. भारतीय संविधान का कौन सा अनुच्छेद 'ग्राम पंचायतों के संगठन' से संबंधित है?", o: ["अनुच्छेद 32", "अनुच्छेद 40", "अनुच्छेद 44", "अनुच्छेद 50"], a: 1, e: "अनुच्छेद 40 (राज्य के नीति निदेशक तत्व)" },
+    { q: "54. यदि A किसी काम को 10 दिन में और B उसी काम को 15 दिन में करता है, तो दोनों मिलकर कितने दिन में करेंगे?", o: ["5 दिन", "6 दिन", "8 दिन", "12 दिन"], a: 1, e: "6 दिन ((10 × 15) / (10 + 15) = 150 / 25 = 6 दिन)" },
+    { q: "55. 'स्वराज मेरा जन्मसिद्ध अधिकार है और मैं इसे लेकर रहूँगा' यह नारा किसने दिया था?", o: ["लाला लाजपत राय", "बाल गंगाधर तिलक", "बिपिन चंद्र पाल", "गोपाल कृष्ण गोखले"], a: 1, e: "बाल गंगाधर तिलक" },
+    { q: "56. MS Word में पूरे डॉक्यूमेंट को एक साथ सेलेक्ट (Select All) करने की शॉर्टकट कुंजी क्या है?", o: ["Ctrl + A", "Ctrl + S", "Ctrl + E", "Ctrl + W"], a: 0, e: "Ctrl + A" },
+    { q: "57. 'भाखड़ा नांगल बांध' किस नदी पर बनाया गया है?", o: ["व्यास", "सतलुज", "रावी", "चिनाब"], a: 1, e: "सतलुज नदी (हिमाचल प्रदेश/पंजाब सीमा)" },
+    { q: "58. मनुष्य के शरीर की सबसे बड़ी हड्डी कौन सी है?", o: ["स्टेपीज", "फीमर (जाँघ की हड्डी)", "टिबिआ", "ह्यूमरस"], a: 1, e: "फीमर (Femur), और सबसे छोटी स्टेपीज (कान में) है।" },
+    { q: "59. श्रृंखला पूरी करें: 5, 11, 23, 47, 95, ?", o: ["190", "191", "185", "195"], a: 1, e: "191 (प्रत्येक संख्या को 2 से गुणा करके 1 जोड़ा गया है: 95 × 2 + 1 = 191)" },
+    { q: "60. 'अकबरनामा' किसके द्वारा लिखा गया था?", o: ["बीरबल", "अबुल फजल", "टोडरमल", "फैजी"], a: 1, e: "अबुल फजल" },
+    { q: "61. कंप्यूटर की किस पीढ़ी (Generation) में 'माइक्रोप्रोसेसर' का उपयोग शुरू हुआ?", o: ["पहली पीढ़ी", "दूसरी पीढ़ी", "तीसरी पीढ़ी", "चौथी पीढ़ी"], a: 3, e: "चौथी पीढ़ी (Fourth Generation)" },
+    { q: "62. भारत के संविधान में 'समानता का अधिकार' किन अनुच्छेदों में दिया गया है?", o: ["अनुच्छेद 14 से 18", "अनुच्छेद 19 से 22", "अनुच्छेद 23 से 24", "अनुच्छेद 25 से 28"], a: 0, e: "अनुच्छेद 14 से 18" },
+    { q: "63. 450 रुपये की वस्तु को 540 रुपये में बेचने पर कितने प्रतिशत का लाभ होगा?", o: ["15%", "20%", "25%", "10%"], a: 1, e: "20% (लाभ = 90 रुपये; लाभ % = (90 / 450) × 100 = 20%)" },
+    { q: "64. 'विश्व स्वास्थ्य संगठन' (WHO) का मुख्यालय कहाँ स्थित है?", o: ["न्यूयॉर्क", "जिनेवा (स्विट्ज़रलैंड)", "पेरिस", "लंदन"], a: 1, e: "जिनेवा (स्विट्ज़रलैंड)" },
+    { q: "65. इंटरनेट ब्राउज़र में किसी वेबपेज को रीलोड (Refresh) करने की शॉर्टकट कुंजी क्या है?", o: ["F1", "F3", "F5", "F9"], a: 2, e: "F5" },
+    { q: "66. भारत में 'राष्ट्रीय मतदाता दिवस' कब मनाया जाता है?", o: ["24 जनवरी", "25 जनवरी", "26 जनवरी", "30 जनवरी"], a: 1, e: "25 जनवरी" },
+    { q: "67. यदि 8 व्यक्तियों की औसत आयु 25 वर्ष है, तो उनकी कुल आयु का योग क्या होगा?", o: ["150 वर्ष", "200 वर्ष", "225 वर्ष", "175 वर्ष"], a: 1, e: "200 वर्ष (8 × 25 = 200)" },
+    { q: "68. 'दांडी मार्च' (नमक सत्याग्रह) किस वर्ष शुरू हुआ था?", o: ["1920", "1930", "1932", "1942"], a: 1, e: "12 मार्च 1930" },
+    { q: "69. निम्नलिखित में से कौन सा एक 'सर्च इंजन' (Search Engine) नहीं है?", o: ["Google", "Bing", "Yahoo", "Windows"], a: 3, e: "Windows एक ऑपरेटिंग सिस्टम है, सर्च इंजन नहीं।" },
+    { q: "70. किस ग्रह को 'पृथ्वी की जुड़वां बहन' कहा जाता है?", o: ["मंगल", "शुक्र (Venus)", "बुध", "शनि"], a: 1, e: "शुक्र (Venus)" },
+    { q: "71. भारत के मुख्य चुनाव आयुक्त की नियुक्ति कौन करता है?", o: ["प्रधानमंत्री", "राष्ट्रपति", "मुख्य न्यायाधीश", "संसद"], a: 1, e: "भारत के राष्ट्रपति" },
+    { q: "72. किसी संख्या के 60% में से 60 घटाने पर 60 प्राप्त होता है, तो वह संख्या क्या है?", o: ["150", "200", "250", "300"], a: 1, e: "200 (60% = 120, इसलिए 100% = 200)" },
+    { q: "73. 'आर्य समाज' की स्थापना किसने की थी?", o: ["राजा राममोहन राय", "स्वामी दयानंद सरस्वती", "स्वामी विवेकानंद", "ज्योतिबा फुले"], a: 1, e: "स्वामी दयानंद सरस्वती (1875 में)" },
+    { q: "74. MS Excel में वर्तमान सेल को एडिट (Edit) करने की शॉर्टकट कुंजी क्या है?", o: ["F1", "F2", "F4", "F8"], a: 1, e: "F2" },
+    { q: "75. 'हीराकुंड बांध' किस राज्य में और किस नदी पर स्थित है?", o: ["ओडिशा - महानदी", "पंजाब - सतलुज", "गुजरात - नर्मदा", "बिहार - कोसी"], a: 0, e: "ओडिशा में महानदी पर (भारत का सबसे लंबा बांध)" },
+    { q: "76. रक्त के शुद्धिकरण (Filtration of Blood) की प्रक्रिया कहाँ होती है?", o: ["हृदय में", "गुर्दे (Kidney) में", "फेफड़ों में", "यकृत में"], a: 1, e: "गुर्दे (Kidney) में" },
+    { q: "77. यदि DOG = 26 और CAT = 24 है, तो BAT बराबर क्या होगा?", o: ["21", "23", "25", "20"], a: 1, e: "23 (B=2 + A=1 + T=20 = 23)" },
+    { q: "78. भारत में पहली यात्री रेलगाड़ी किस वर्ष चलाई गई थी?", o: ["1850", "1853", "1857", "1861"], a: 1, e: "16 अप्रैल 1853 (मुंबई से ठाणे के बीच)" },
+    { q: "79. 1 गीगाबाइट (1 GB) कितने मेगाबाइट (MB) के बराबर होता है?", o: ["1000 MB", "1024 MB", "512 MB", "2048 MB"], a: 1, e: "1024 MB" },
+    { q: "80. भारतीय संविधान में 'आपातकाल' (Emergency) का प्रावधान किस देश से लिया गया है?", o: ["अमेरिका", "जर्मनी (वाइमर संविधान)", "कनाडा", "ऑस्ट्रेलिया"], a: 1, e: "जर्मनी" },
+    { q: "81. 18 और 24 का महत्तम समापवर्तक (HCF) क्या होगा?", o: ["4", "6", "8", "12"], a: 1, e: "6" },
+    { q: "82. 'तराइन का प्रथम युद्ध' (1191 ई.) किसके बीच लड़ा गया था?", o: ["पृथ्वीराज चौहान और मोहम्मद गोरी", "अकबर और हेमू", "बाबर और राणा सांगा", "अशोक और कलिंग"], a: 0, e: "पृथ्वीराज चौहान और मोहम्मद गोरी (इसमें पृथ्वीराज चौहान विजयी हुए थे)" },
+    { q: "83. कीबोर्ड पर सबसे लंबी कुंजी (Longest Key) कौन सी होती है?", o: ["Enter", "Spacebar", "Shift", "Backspace"], a: 1, e: "Spacebar" },
+    { q: "84. मानव शरीर का सामान्य तापमान फारेनहाइट (Fahrenheit) में कितना होता है?", o: ["96.4°F", "98.6°F", "100.2°F", "97.5°F"], a: 1, e: "98.6°F (या 37°C)" },
+    { q: "85. 'दक्षिण भारत की गंगा' किस नदी को कहा जाता है?", o: ["कृष्णा", "गोदावरी", "कावेरी", "तुंगभद्रा"], a: 1, e: "गोदावरी (वृद्ध गंगा / दक्षिण गंगा)" },
+    { q: "86. एक व्यक्ति पूर्व की ओर 5 किमी चलता है, फिर बाएं मुड़कर 3 किमी चलता है। अब उसका मुख किस दिशा में है?", o: ["दक्षिण", "उत्तर", "पश्चिम", "पूर्व"], a: 1, e: "उत्तर दिशा (North)" },
+    { q: "87. 'भारतीय राष्ट्रीय कांग्रेस' की स्थापना किस वर्ष हुई थी?", o: ["1880", "1885", "1905", "1911"], a: 1, e: "28 दिसंबर 1885 (ए.ओ. ह्यूम द्वारा)" },
+    { q: "88. MS Word में 'Undo' (पिछला कार्य वापस लाने) की शॉर्टकट कुंजी क्या है?", o: ["Ctrl + Y", "Ctrl + Z", "Ctrl + X", "Ctrl + U"], a: 1, e: "Ctrl + Z (और Redo के लिए Ctrl + Y)" },
+    { q: "89. भारत का सबसे ऊँचा जलप्रपात 'कुंचिकल जलप्रपात' किस राज्य में है?", o: ["केरल", "कर्नाटक", "तमिलनाडु", "महाराष्ट्र"], a: 1, e: "कर्नाटक (वराही नदी पर)" },
+    { q: "90. यदि 3x + 5 = 20 है, तो x का मान क्या होगा?", o: ["3", "5", "4", "6"], a: 1, e: "5 (3x = 15, इसलिए x = 5)" },
+    { q: "91. संविधान सभा की प्रथम बैठक कब हुई थी?", o: ["9 दिसंबर 1946", "11 दिसंबर 1946", "26 नवंबर 1949", "26 जनवरी 1950"], a: 0, e: "9 दिसंबर 1946 (अस्थायी अध्यक्ष डॉ. सच्चिदानंद सिन्हा)" },
+    { q: "92. निम्नलिखित में से कौन सा एक वेब ब्राउज़र (Web Browser) है?", o: ["Google Chrome", "MS Excel", "Adobe Photoshop", "Windows 11"], a: 0, e: "Google Chrome" },
+    { q: "93. 'प्रोजेक्ट टाइगर' (Project Tiger) भारत में किस वर्ष शुरू किया गया था?", o: ["1970", "1973", "1980", "1985"], a: 1, e: "1973" },
+    { q: "94. 'लोथल' (सिंधु घाटी सभ्यता का बंदरगाह) किस राज्य में स्थित है?", o: ["राजस्थान", "गुजरात", "हरियाणा", "पंजाब"], a: 1, e: "गुजरात (भोगवा नदी के किनारे)" },
+    { q: "95. 1 से 20 तक की सभी सम संख्याओं (Even Numbers) का औसत क्या होगा?", o: ["10", "11", "12", "10.5"], a: 1, e: "11 ((पहली सम संख्या 2 + अंतिम सम संख्या 20) / 2 = 22 / 2 = 11)" },
+    { q: "96. ध्वनि की तीव्रता (Intensity of Sound) मापने की इकाई क्या है?", o: ["हर्ट्ज़", "डेसीबल (Decibel)", "पास्कल", "न्यूटन"], a: 1, e: "डेसीबल (dB)" },
+    { q: "97. 'फॉरवर्ड ब्लॉक' (Forward Bloc) की स्थापना किसने की थी?", o: ["भगत सिंह", "सुभाषचंद्र बोस", "चंद्रशेखर आजाद", "रासबिहारी बोस"], a: 1, e: "सुभाषचंद्र बोस (1939 में)" },
+    { q: "98. ईमेल पते (Email Address) के दो भागों को कौन सा चिह्न अलग करता है?", o: ["#", "@", "$", "&"], a: 1, e: "@ (At the rate)" },
+    { q: "99. भारत के किस राज्य में 'मानस राष्ट्रीय उद्यान' स्थित है?", o: ["मेघालय", "असम", "मणिपुर", "मिजोरम"], a: 1, e: "असम" },
+    { q: "100. 'बक्सर का युद्ध' किस वर्ष लड़ा गया था?", o: ["1757", "1764", "1761", "1857"], a: 1, e: "1764 ई. में" }
+];
 
-        for (let i = 1; i <= total; i++) {
-            let qName = 'q' + i;
-            let selected = document.querySelector('input[name="' + qName + '"]:checked');
-            if (selected && selected.value === answers[qName]) {
-                score++;
-            }
-            document.getElementById('exp' + i).style.display = 'block';
-        }
+const quizContainer = document.getElementById('quizContainer');
+questions.forEach((item, index) => {
+    let optionsHTML = '';
+    item.o.forEach((opt, i) => {
+        optionsHTML += `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+    });
+    quizContainer.innerHTML += `
+        <div class="question">
+            <h3>${item.q}</h3>
+            <div class="options">${optionsHTML}</div>
+            <div class="explanation" id="exp${index}"><strong>सही उत्तर:</strong> ${item.e}</div>
+        </div>
+    `;
+});
 
-        let resultDiv = document.getElementById('result');
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = "आपका स्कोर: " + total + " में से " + score + " अंक! नीचे सभी प्रश्नों की व्याख्या देखें।";
-        resultDiv.scrollIntoView({ behavior: 'smooth' });
+let timeLeft = 90 * 60; // 90 Minutes
+const timerElement = document.getElementById('timer');
+const countdown = setInterval(() => {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+    seconds = seconds < 10 ? '0' + seconds : seconds;
+    timerElement.textContent = `${minutes}:${seconds}`;
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        alert("समय समाप्त! आपका टेस्ट स्वतः सबमिट हो रहा है।");
+        submitTest();
     }
-</script>
+    timeLeft--;
+}, 1000);
 
+function submitTest() {
+    clearInterval(countdown);
+    let correct = 0;
+    let wrong = 0;
+    let unattempted = 0;
+
+    questions.forEach((item, index) => {
+        let selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected) {
+            if (parseInt(selected.value) === item.a) {
+                correct++;
+            } else {
+                wrong++;
+            }
+        } else {
+            unattempted++;
+        }
+        document.getElementById(`exp${index}`).style.display = 'block';
+    });
+
+    // Delhi Police Negative Marking: 0.25 per wrong answer
+    let negativeMarks = wrong * 0.25;
+    let finalScore = correct - negativeMarks;
+
+    let resultDiv = document.getElementById('result');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+        <h3>📊 दिल्ली पुलिस कांस्टेबल - परीक्षा परिणाम (100 अंक)</h3>
+        <p>✅ सही उत्तर: <strong>${correct}</strong> (+${correct} अंक) | ❌ गलत उत्तर: <strong>${wrong}</strong> (-${negativeMarks} अंक) | ⚪ छोड़े गए: <strong>${unattempted}</strong></p>
+        <p style="font-size: 22px; color: #003366;">कुल प्राप्त अंक (नेगेटिव मार्किंग के बाद): <strong>${finalScore} / 100</strong></p>
+        <p style="font-size: 14px;">(सभी 100 प्रश्नों के सही उत्तर नीचे पीले बॉक्स में दिए गए हैं।)</p>
+    `;
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
 </body>
 </html>
