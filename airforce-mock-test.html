@@ -3,21 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indian Air Force Agniveervayu Mock Test - Karan Education</title>
+    <title>Indian Air Force Agniveervayu Mock Test (50 Questions) - Karan Education</title>
     <style>
         body { font-family: Arial, sans-serif; background-color: #eef5fc; margin: 0; padding: 0; }
         .header { background-color: #1565c0; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
         .header h2 { margin: 0; font-size: 18px; }
         .timer { background-color: #ffca28; color: #000; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-size: 16px; }
         .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .question-box { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
-        .question-text { font-size: 17px; font-weight: bold; margin-bottom: 12px; color: #333; }
-        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; }
+        .section-badge { background: #e3f2fd; color: #1565c0; padding: 6px 12px; border-left: 4px solid #1565c0; font-weight: bold; margin: 25px 0 15px 0; font-size: 16px; }
+        .question-box { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
+        .question-text { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #222; }
+        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 6px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
         .option:hover { background: #e3f2fd; border-color: #1565c0; }
         input[type="radio"] { margin-right: 10px; }
-        .submit-btn { background-color: #1565c0; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        .submit-btn { background-color: #1565c0; color: white; border: none; padding: 14px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 20px; }
+        .submit-btn:hover { background-color: #0d47a1; }
         #result-box { display: none; padding: 20px; background: #e3f2fd; border: 2px solid #1565c0; border-radius: 8px; margin-top: 20px; text-align: center; }
-        .score-card { font-size: 20px; font-weight: bold; color: #1565c0; margin: 10px 0; }
+        .score-card { font-size: 22px; font-weight: bold; color: #1565c0; margin: 10px 0; }
         .correct { color: green; font-weight: bold; }
         .wrong { color: red; font-weight: bold; }
         .home-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px; }
@@ -31,32 +33,91 @@
 </div>
 
 <div class="container">
-    <p style="color: #555; font-size: 14px;"><b>निर्देश:</b> प्रत्येक सही उत्तर के लिए +1 अंक मिलेगा और प्रत्येक गलत उत्तर के लिए 0.25 (1/4) अंक काटे जाएंगे।</p>
-    <hr>
+    <p style="color: #444; font-size: 14px; background: #fff8e1; padding: 10px; border-radius: 5px; border: 1px solid #ffe082;">
+        <b>परीक्षा निर्देश:</b> कुल प्रश्न: 50 | कुल अंक: 50 | समय: 45 मिनट<br>
+        प्रत्येक सही उत्तर के लिए <b>+1 अंक</b> मिलेगा और गलत उत्तर के लिए <b>0.25 अंक</b> काटे जाएंगे।
+    </p>
+    
     <form id="quiz-form">
         <div id="questions-container"></div>
-        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test</button>
+        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test (परीक्षा जमा करें)</button>
     </form>
 
     <div id="result-box">
         <h2>📊 आपका परीक्षा परिणाम (Result)</h2>
         <div class="score-card" id="final-score"></div>
-        <p id="stats"></p>
-        <div id="solutions" style="text-align: left; margin-top: 20px;"></div>
+        <p id="stats" style="font-size: 16px; font-weight: bold;"></p>
+        <div id="solutions" style="text-align: left; margin-top: 20px; background: white; padding: 15px; border-radius: 8px;"></div>
         <a href="index.html" class="home-btn">⬅️ होमपेज पर वापस जाएं</a>
     </div>
 </div>
 
 <script>
     const questions = [
-        { q: "1. भारतीय वायुसेना दिवस (Indian Air Force Day) कब मनाया जाता है?", options: ["8 अक्टूबर", "15 जनवरी", "4 दिसंबर", "26 जनवरी"], answer: 0 },
-        { q: "2. Fill in the blank: He is senior _____ me.", options: ["than", "to", "from", "with"], answer: 1 },
-        { q: "3. भारत का पहला स्वदेशी हल्का लड़ाकू विमान (LCA) कौन सा है?", options: ["राफेल", "तेजस (Tejas)", "मिग-21", "सुखोई"], answer: 1 }
+        // भाग-1: अंग्रेजी (English: 1-20)
+        { section: "भाग-1: अंग्रेजी (English Language)", q: "1. Fill in the blank: He is senior _____ me.", options: ["than", "to", "from", "with"], answer: 1 },
+        { q: "2. Choose the correct synonym of 'ABANDON':", options: ["Keep", "Forsake", "Adopt", "Support"], answer: 1 },
+        { q: "3. Choose the correct antonym of 'OPTIMIST':", options: ["Idealist", "Pessimist", "Realist", "Activist"], answer: 1 },
+        { q: "4. Find the correctly spelt word:", options: ["Occassion", "Occasion", "Ocasion", "Occassionn"], answer: 1 },
+        { q: "5. One word substitution: 'A life history written by oneself'", options: ["Biography", "Autobiography", "Bibliography", "Calligraphy"], answer: 1 },
+        { q: "6. Fill in the blank: Neither Ram nor his friends _____ present today.", options: ["was", "were", "is", "has"], answer: 1 },
+        { q: "7. Idiom meaning: 'Once in a blue moon'", options: ["Very frequently", "Very rarely", "Every night", "Always"], answer: 1 },
+        { q: "8. Change into Passive Voice: 'Open the door.'", options: ["Let the door be opened.", "The door is opened.", "Let the door open.", "Door should be open."], answer: 0 },
+        { q: "9. Fill in the blank: He died _____ cancer.", options: ["from", "of", "by", "with"], answer: 1 },
+        { q: "10. Choose the correct preposition: The cat jumped _____ the table.", options: ["in", "upon", "at", "between"], answer: 1 },
+        { q: "11. Identify the noun form of 'STRONG':", options: ["Strongly", "Strength", "Strengthen", "Stronger"], answer: 1 },
+        { q: "12. Fill in the blank: If I _____ a bird, I would fly in the sky.", options: ["was", "were", "am", "had"], answer: 1 },
+        { q: "13. Choose the correct synonym of 'DILIGENT':", options: ["Lazy", "Hardworking", "Careless", "Weak"], answer: 1 },
+        { q: "14. Choose the correct antonym of 'TRANSPARENT':", options: ["Clear", "Opaque", "Bright", "Glass"], answer: 1 },
+        { q: "15. Fill in the blank: Honesty is _____ best policy.", options: ["a", "an", "the", "no article"], answer: 2 },
+        { q: "16. One word substitution: 'One who knows everything'", options: ["Omnipotent", "Omniscient", "Omnipresent", "Optimist"], answer: 1 },
+        { q: "17. Spot the error: 'He is one of the best player in the team.'", options: ["He is", "one of the", "best player", "in the team"], answer: 2 },
+        { q: "18. Fill in the blank: Look! It _____ outside.", options: ["rains", "is raining", "rained", "has rained"], answer: 1 },
+        { q: "19. Plural of 'OX' is:", options: ["Oxes", "Oxen", "Oxs", "Oxens"], answer: 1 },
+        { q: "20. Fill in the blank: She prefers tea _____ coffee.", options: ["than", "to", "over", "from"], answer: 1 },
+
+        // भाग-2: सामान्य ज्ञान, गणित और रीजनिंग (RAGA: 21-50)
+        { section: "भाग-2: सामान्य ज्ञान, गणित और रीजनिंग (RAGA)", q: "21. भारतीय वायुसेना दिवस (Indian Air Force Day) कब मनाया जाता है?", options: ["8 अक्टूबर", "15 जनवरी", "4 दिसंबर", "26 जनवरी"], answer: 0 },
+        { q: "22. भारतीय वायुसेना का आदर्श वाक्य (Motto) क्या है?", options: ["शं नो वरुणः", "नभः स्पृशं दीप्तम्", "वयं रक्षामः", "सेवा परमो धर्मः"], answer: 1 },
+        { q: "23. भारत का पहला स्वदेशी हल्का लड़ाकू विमान (LCA) कौन सा है?", options: ["राफेल", "तेजस (Tejas)", "मिग-21", "सुखोई-30"], answer: 1 },
+        { q: "24. वायुमंडल की किस परत में हवाई जहाज उड़ाना सबसे आदर्श माना जाता है?", options: ["क्षोभमंडल (Troposphere)", "समतापमंडल (Stratosphere)", "मध्यमंडल (Mesosphere)", "आयनमंडल (Ionosphere)"], answer: 1 },
+        { q: "25. भारत के प्रथम वायुसेना अध्यक्ष (Chief of Air Staff) कौन थे?", options: ["अर्जन सिंह", "सुब्रतो मुखर्जी", "राकेश कुमार सिंह भदौरिया", "विवेक राम चौधरी"], answer: 1 },
+        { q: "26. 'राफेल' लड़ाकू विमान भारत ने किस देश से खरीदे हैं?", options: ["रूस", "अमेरिका", "फ्रांस", "इज़राइल"], answer: 2 },
+        { q: "27. भारत में 'मिसाइल मैन' (Missile Man of India) के नाम से किसे जाना जाता है?", options: ["डॉ. विक्रम साराभाई", "डॉ. ए. पी. जे. अब्दुल कलाम", "डॉ. होमी जहांगीर भाभा", "सी. वी. रमन"], answer: 1 },
+        { q: "28. 'अंतर्राष्ट्रीय योग दिवस' प्रतिवर्ष कब मनाया जाता है?", options: ["21 जून", "5 जून", "1 मई", "12 जनवरी"], answer: 0 },
+        { q: "29. भारत का सबसे ऊंचा जलप्रपात (Waterfall) 'कुंचिकल' किस राज्य में है?", options: ["केरल", "कर्नाटक", "तमिलनाडु", "महाराष्ट्र"], answer: 1 },
+        { q: "30. 'नीति आयोग' (NITI Aayog) का अध्यक्ष कौन होता है?", options: ["राष्ट्रपति", "प्रधानमंत्री", "वित्त मंत्री", "आरबीआई गवर्नर"], answer: 1 },
+        { q: "31. पृथ्वी के सबसे नजदीक वायुमंडल की परत कौन सी है?", options: ["क्षोभमंडल (Troposphere)", "समतापमंडल", "बाह्यमंडल", "ओजोन मंडल"], answer: 0 },
+        { q: "32. ओलंपिक खेलों में व्यक्तिगत स्वर्ण पदक जीतने वाले पहले भारतीय कौन थे?", options: ["नीरज चोपड़ा", "अभिनव बिंद्रा", "सुशील कुमार", "राज्यवर्धन सिंह राठौड़"], answer: 1 },
+        { q: "33. 'आनंदमठ' उपन्यास के रचयिता कौन हैं?", options: ["रवींद्रनाथ टैगोर", "बंकिमचंद्र चटर्जी", "प्रेमचंद", "शरदचंद्र चट्टोपाध्याय"], answer: 1 },
+        { q: "34. कंप्यूटर का मस्तिष्क (Brain of Computer) किसे कहा जाता है?", options: ["RAM", "CPU", "Monitor", "Hard Disk"], answer: 1 },
+        { q: "35. 'जय जवान, जय किसान' का नारा किसने दिया था?", options: ["महात्मा गांधी", "लाल बहादुर शास्त्री", "सुभाष चंद्र बोस", "बाल गंगाधर तिलक"], answer: 1 },
+
+        // गणित और रीजनिंग (36-50)
+        { q: "36. यदि किसी संख्या का 25%, 75 है, तो उस संख्या का 40% कितना होगा?", options: ["100", "120", "150", "90"], answer: 1 },
+        { q: "37. 200 मीटर लंबी एक रेलगाड़ी 36 किमी/घंटा की चाल से एक खंभे को कितने सेकंड में पार करेगी?", options: ["10 सेकंड", "15 सेकंड", "20 सेकंड", "25 सेकंड"], answer: 2 },
+        { q: "38. A किसी काम को 12 दिन में और B उसी काम को 24 दिन में करता है। दोनों मिलकर उस काम को कितने दिन में करेंगे?", options: ["6 दिन", "8 दिन", "10 दिन", "12 दिन"], answer: 1 },
+        { q: "39. यदि cos θ = 4/5 है, तो tan θ का मान क्या होगा?", options: ["3/4", "4/3", "3/5", "5/3"], answer: 0 },
+        { q: "40. 1 से 20 तक की सभी सम संख्याओं (Even Numbers) का औसत क्या होगा?", options: ["10", "11", "12", "10.5"], answer: 1 },
+        { q: "41. एक आयत (Rectangle) की लंबाई 15 सेमी और चौड़ाई 10 सेमी है, तो उसका क्षेत्रफल क्या होगा?", options: ["50 वर्ग सेमी", "150 वर्ग सेमी", "25 वर्ग सेमी", "300 वर्ग सेमी"], answer: 1 },
+        { q: "42. ₹ 2000 पर 10% वार्षिक चक्रवृद्धि ब्याज (Compound Interest) की दर से 2 वर्ष का ब्याज क्या होगा?", options: ["₹ 400", "₹ 420", "₹ 440", "₹ 2420"], answer: 1 },
+        { q: "43. श्रेणी को पूरा करें: 3, 9, 27, 81, ?", options: ["162", "243", "324", "210"], answer: 1 },
+        { q: "44. विषम चुनिए (Odd One Out): 8, 27, 64, 100, 125", options: ["27", "64", "100", "125"], answer: 2 },
+        { q: "45. यदि 'DELHI' को '73541' और 'CALCUTTA' को '82589662' लिखा जाता है, तो 'CALICUT' को क्या लिखा जाएगा?", options: ["8251896", "8251869", "8521896", "8258196"], answer: 0 },
+        { q: "46. एक तस्वीर की ओर इशारा करते हुए मोहन ने कहा, 'वह मेरे पिता के इकलौते बेटे की बेटी है।' तस्वीर वाली लड़की मोहन की कौन है?", options: ["बहन", "बेटी (Daughter)", "माँ", "भतीजी"], answer: 1 },
+        { q: "47. घड़ी में 3:30 बजे दोनों सुइयों (घंटे और मिनट) के बीच कितने डिग्री का कोण बनेगा?", options: ["60°", "75°", "90°", "105°"], answer: 1 },
+        { q: "48. यदि '+' का अर्थ '×', '-' का अर्थ '÷', '×' का अर्थ '-' और '÷' का अर्थ '+' है, तो 16 ÷ 4 + 2 - 4 × 2 का मान क्या होगा?", options: ["16", "18", "14", "20"], answer: 0 },
+        { q: "49. अंग्रेजी वर्णमाला में बाएं से 15वें अक्षर के बाएं 5वां अक्षर कौन सा होगा?", options: ["J", "K", "T", "I"], answer: 0 },
+        { q: "50. जिस प्रकार 'हवाई जहाज' का संबंध 'हैंगर' (Hangar) से है, उसी प्रकार 'कार' का संबंध किससे है?", options: ["सड़क", "गैराज (Garage)", "पेट्रोल", "ड्राइवर"], answer: 1 }
     ];
 
     const container = document.getElementById('questions-container');
     questions.forEach((item, index) => {
-        let html = `<div class="question-box"><div class="question-text">${item.q}</div>`;
+        let html = "";
+        if (item.section) {
+            html += `<div class="section-badge">${item.section}</div>`;
+        }
+        html += `<div class="question-box"><div class="question-text">${item.q}</div>`;
         item.options.forEach((opt, i) => {
             html += `<label class="option"><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
         });
@@ -71,7 +132,10 @@
         let seconds = timeLeft % 60;
         seconds = seconds < 10 ? '0' + seconds : seconds;
         timerDisplay.textContent = `${minutes}:${seconds}`;
-        if (timeLeft <= 0) { clearInterval(countdown); submitTest(); }
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            submitTest();
+        }
         timeLeft--;
     }, 1000);
 
@@ -97,11 +161,12 @@
         let totalScore = (correct * 1) - (wrong * 0.25);
         document.getElementById('quiz-form').style.display = 'none';
         document.getElementById('result-box').style.display = 'block';
-        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / ${questions.length}`;
+        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / 50`;
         document.getElementById('stats').innerText = `सही: ${correct} | गलत: ${wrong} | छोड़े गए: ${unattempted}`;
         document.getElementById('solutions').innerHTML = solutionHTML;
         window.scrollTo(0, 0);
     }
 </script>
+
 </body>
 </html>
