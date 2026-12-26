@@ -5,41 +5,143 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Study Tutor - Karan Education</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; }
-    .container { max-width: 700px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    h1 { color: #1a73e8; text-align: center; margin-bottom: 5px; }
-    p.subtitle { text-align: center; color: #555; margin-bottom: 20px; }
-    .chat-box { height: 350px; overflow-y: auto; border: 1px solid #ddd; padding: 15px; border-radius: 8px; background: #fafafa; margin-bottom: 15px; }
+    body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 15px; }
+    .container { max-width: 700px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: relative; }
+    h1 { color: #1a73e8; text-align: center; margin-bottom: 5px; font-size: 24px; }
+    p.subtitle { text-align: center; color: #555; margin-bottom: 15px; font-size: 14px; }
+    .chat-box { height: 350px; overflow-y: auto; border: 1px solid #ddd; padding: 15px; border-radius: 8px; background: #fafafa; margin-bottom: 12px; }
     .msg { margin-bottom: 12px; padding: 10px 14px; border-radius: 8px; line-height: 1.5; white-space: pre-wrap; }
     .user-msg { background: #1a73e8; color: white; text-align: right; margin-left: 20%; }
+    .user-msg img { max-width: 100%; border-radius: 6px; margin-top: 6px; display: block; margin-left: auto; }
     .ai-msg { background: #e8f0fe; color: #222; margin-right: 15%; }
-    .input-area { display: flex; gap: 8px; }
-    input { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
-    button { padding: 12px 18px; background: #1a73e8; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
-    button:hover { background: #1557b0; }
-    .mic-btn { background: #34a853; font-size: 18px; padding: 12px 15px; }
+    
+    .preview-box { display: none; align-items: center; gap: 10px; background: #eef3fc; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #c6dafc; }
+    .preview-box img { height: 48px; border-radius: 6px; }
+    .remove-btn { background: #ea4335; color: white; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-weight: bold; }
+
+    .attach-menu { display: none; gap: 8px; background: #fff; border: 1px solid #ddd; padding: 10px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); margin-bottom: 10px; justify-content: space-around; }
+    .attach-option { flex: 1; padding: 10px 6px; border: 1px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; color: #222; font-size: 13px; font-weight: bold; cursor: pointer; text-align: center; }
+    .attach-option:hover { background: #e8f0fe; border-color: #1a73e8; }
+
+    .input-area { display: flex; gap: 6px; align-items: center; }
+    input[type="text"] { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; min-width: 0; }
+    button.send-btn { padding: 12px 16px; background: #1a73e8; color: white; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; font-weight: bold; }
+    button.send-btn:hover { background: #1557b0; }
+    .plus-btn { background: #fbbc04; color: #222; border: none; border-radius: 8px; font-size: 20px; font-weight: bold; padding: 10px 14px; cursor: pointer; }
+    .mic-btn { background: #34a853; color: white; border: none; border-radius: 8px; font-size: 18px; padding: 11px 13px; cursor: pointer; }
     .mic-btn.listening { background: #ea4335; animation: pulse 1s infinite; }
     @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
-    .back-link { display: block; text-align: center; margin-top: 15px; color: #1a73e8; text-decoration: none; }
+    .back-link { display: block; text-align: center; margin-top: 15px; color: #1a73e8; text-decoration: none; font-size: 14px; }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>🤖 Karan Education AI Tutor</h1>
-    <p class="subtitle">पढ़ाई से जुड़ा कोई भी सवाल लिखें या माइक दबाकर बोलें!</p>
+    <p class="subtitle">सवाल लिखें, बोलें (🎤) या फोटो/फाइल अपलोड करें (+)!</p>
+    
     <div class="chat-box" id="chatBox">
-      <div class="msg ai-msg">नमस्ते! मैं Karan Education का AI टीचर हूँ। आज आप किस विषय या सवाल के बारे में जानना चाहते हैं?</div>
+      <div class="msg ai-msg">नमस्ते! मैं Karan Education का AI टीचर हूँ। आप अपना सवाल लिखकर, बोलकर, कैमरा से फोटो खींचकर या गैलरी/फाइल अपलोड करके पूछ सकते हैं!</div>
     </div>
+
+    <!-- चयनित फोटो या फाइल का प्रीव्यू -->
+    <div class="preview-box" id="previewBox">
+      <img id="previewImg" src="" alt="Preview" style="display:none;">
+      <span id="previewText" style="font-size: 13px; color: #333; flex: 1;">फाइल जुड़ गई है!</span>
+      <button class="remove-btn" onclick="clearAttachment()" title="हटाएं">✕</button>
+    </div>
+
+    <!-- 3 विकल्पों वाला मेन्यू: कैमरा, गैलरी, फाइल -->
+    <div class="attach-menu" id="attachMenu">
+      <button class="attach-option" onclick="document.getElementById('cameraInput').click()">📸 कैमरा<br><small>(Camera)</small></button>
+      <button class="attach-option" onclick="document.getElementById('galleryInput').click()">🖼️ गैलरी<br><small>(Photos)</small></button>
+      <button class="attach-option" onclick="document.getElementById('fileInput').click()">📁 फाइलें<br><small>(Files / PDF)</small></button>
+    </div>
+
+    <!-- छुपी हुई फाइल इनपुट -->
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display: none;" onchange="handleFile(event)">
+    <input type="file" id="galleryInput" accept="image/*" style="display: none;" onchange="handleFile(event)">
+    <input type="file" id="fileInput" accept="image/*,application/pdf" style="display: none;" onchange="handleFile(event)">
+
     <div class="input-area">
-      <input type="text" id="userInput" placeholder="यहाँ लिखें या 🎤 दबाकर बोलें..." onkeypress="if(event.key==='Enter') askAI()">
+      <button class="plus-btn" onclick="toggleAttachMenu()" title="फोटो या फाइल जोड़ें">+</button>
+      <input type="text" id="userInput" placeholder="यहाँ लिखें, 🎤 बोलें या + दबाएं..." onkeypress="if(event.key==='Enter') askAI()">
       <button class="mic-btn" id="micBtn" onclick="startVoice()" title="बोलकर पूछें">🎤</button>
-      <button onclick="askAI()">पूछें</button>
+      <button class="send-btn" onclick="askAI()">पूछें</button>
     </div>
+
     <a href="index.html" class="back-link">← मुख्य पेज (Home) पर वापस जाएं</a>
   </div>
 
   <script>
     const WORKER_URL = "https://" + "silent-pond-201d.karaneducation59.workers.dev";
+    let selectedFileBase64 = null;
+    let selectedFileMime = null;
+    let selectedFileName = null;
+
+    function toggleAttachMenu() {
+      const menu = document.getElementById("attachMenu");
+      menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+    }
+
+    function handleFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      document.getElementById("attachMenu").style.display = "none";
+      selectedFileName = file.name;
+
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement("canvas");
+            const MAX_WIDTH = 800;
+            let width = img.width;
+            let height = img.height;
+            if (width > MAX_WIDTH) {
+              height *= MAX_WIDTH / width;
+              width = MAX_WIDTH;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            
+            const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.8);
+            selectedFileBase64 = compressedDataUrl.split(",")[1];
+            selectedFileMime = "image/jpeg";
+            
+            const previewImg = document.getElementById("previewImg");
+            previewImg.src = compressedDataUrl;
+            previewImg.style.display = "block";
+            document.getElementById("previewText").innerText = "📷 फोटो जुड़ गई! अब सवाल लिखें या 'पूछें' दबाएं।";
+            document.getElementById("previewBox").style.display = "flex";
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          selectedFileBase64 = e.target.result.split(",")[1];
+          selectedFileMime = file.type || "application/pdf";
+          document.getElementById("previewImg").style.display = "none";
+          document.getElementById("previewText").innerText = "📄 फाइल जुड़ी: " + file.name;
+          document.getElementById("previewBox").style.display = "flex";
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function clearAttachment() {
+      selectedFileBase64 = null;
+      selectedFileMime = null;
+      selectedFileName = null;
+      document.getElementById("cameraInput").value = "";
+      document.getElementById("galleryInput").value = "";
+      document.getElementById("fileInput").value = "";
+      document.getElementById("previewBox").style.display = "none";
+    }
 
     function startVoice() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -61,8 +163,7 @@
       };
 
       recognition.onresult = function(event) {
-        const transcript = event.results[0][0].transcript;
-        input.value = transcript;
+        input.value = event.results[0][0].transcript;
         askAI();
       };
 
@@ -72,7 +173,7 @@
 
       recognition.onend = function() {
         micBtn.classList.remove("listening");
-        input.placeholder = "यहाँ लिखें या 🎤 दबाकर बोलें...";
+        input.placeholder = "यहाँ लिखें, 🎤 बोलें या + दबाएं...";
       };
 
       recognition.start();
@@ -82,19 +183,33 @@
       const input = document.getElementById("userInput");
       const chatBox = document.getElementById("chatBox");
       const question = input.value.trim();
-      if (!question) return;
+      if (!question && !selectedFileBase64) return;
 
-      chatBox.innerHTML += `<div class="msg user-msg">${question}</div>`;
+      let userHtml = `<div class="msg user-msg">${question || (selectedFileMime?.startsWith("image/") ? "📷 फोटो वाला सवाल" : "📄 " + selectedFileName)}`;
+      if (selectedFileBase64 && selectedFileMime?.startsWith("image/")) {
+        userHtml += `<img src="data:${selectedFileMime};base64,${selectedFileBase64}" alt="Uploaded">`;
+      }
+      userHtml += `</div>`;
+      chatBox.innerHTML += userHtml;
+
+      const payload = {
+        question: question,
+        fileData: selectedFileBase64,
+        mimeType: selectedFileMime
+      };
+
       input.value = "";
+      clearAttachment();
+
       const loadingId = "loading-" + Date.now();
-      chatBox.innerHTML += `<div class="msg ai-msg" id="${loadingId}">सोच रहा हूँ... ⏳</div>`;
+      chatBox.innerHTML += `<div class="msg ai-msg" id="${loadingId}">फाइल और सवाल पढ़ रहा हूँ... ⏳</div>`;
       chatBox.scrollTop = chatBox.scrollHeight;
 
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question })
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
         document.getElementById(loadingId).innerText = data.answer;
