@@ -1,1 +1,174 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Army Agniveer Tradesman Mock Test (50 Questions) - Karan Education</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; }
+        .header { background-color: #1b4d3e; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .header h2 { margin: 0; font-size: 18px; }
+        .timer { background-color: #ff9800; color: #000; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-size: 16px; }
+        .container { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .section-badge { background: #e8f5e9; color: #1b4d3e; padding: 6px 12px; border-left: 4px solid #1b4d3e; font-weight: bold; margin: 25px 0 15px 0; font-size: 16px; }
+        .question-box { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
+        .question-text { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #222; }
+        .option { display: block; background: #f9f9f9; padding: 10px 15px; margin: 6px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+        .option:hover { background: #e8f5e9; border-color: #1b4d3e; }
+        input[type="radio"] { margin-right: 10px; }
+        .submit-btn { background-color: #1b4d3e; color: white; border: none; padding: 14px 25px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 20px; }
+        .submit-btn:hover { background-color: #143a2f; }
+        #result-box { display: none; padding: 20px; background: #e8f5e9; border: 2px solid #1b4d3e; border-radius: 8px; margin-top: 20px; text-align: center; }
+        .score-card { font-size: 22px; font-weight: bold; color: #1b4d3e; margin: 10px 0; }
+        .correct { color: green; font-weight: bold; }
+        .wrong { color: red; font-weight: bold; }
+        .home-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
 
+<div class="header">
+    <h2>🪖 Army Agniveer Tradesman Mock Test</h2>
+    <div class="timer" id="timer">60:00</div>
+</div>
+
+<div class="container">
+    <p style="color: #444; font-size: 14px; background: #fff8e1; padding: 10px; border-radius: 5px; border: 1px solid #ffe082;">
+        <b>परीक्षा निर्देश:</b> कुल प्रश्न: 50 | कुल अंक: 100 | समय: 60 मिनट<br>
+        प्रत्येक सही उत्तर के लिए <b>+2 अंक</b> मिलेंगे और गलत उत्तर के लिए <b>0.50 अंक</b> काटे जाएंगे।
+    </p>
+    
+    <form id="quiz-form">
+        <div id="questions-container"></div>
+        <button type="button" class="submit-btn" onclick="submitTest()">Submit Mock Test (परीक्षा जमा करें)</button>
+    </form>
+
+    <div id="result-box">
+        <h2>📊 आपका परीक्षा परिणाम (Result)</h2>
+        <div class="score-card" id="final-score"></div>
+        <p id="stats" style="font-size: 16px; font-weight: bold;"></p>
+        <div id="solutions" style="text-align: left; margin-top: 20px; background: white; padding: 15px; border-radius: 8px;"></div>
+        <a href="index.html" class="home-btn">⬅️ होमपेज पर वापस जाएं</a>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // भाग-1: सामान्य ज्ञान (GK: 1-15)
+        { section: "भाग-1: सामान्य ज्ञान (General Knowledge - 30 Marks)", q: "1. भारत के राष्ट्रीय ध्वज (तिरंगे) की लंबाई और चौड़ाई का अनुपात क्या है?", options: ["2 : 3", "3 : 2", "4 : 3", "3 : 4"], answer: 1 },
+        { q: "2. 'जन-गण-मन' (राष्ट्रगान) के रचयिता कौन हैं?", options: ["बंकिमचंद्र चटर्जी", "रवींद्रनाथ टैगोर", "महात्मा गांधी", "सरोजिनी नायडू"], answer: 1 },
+        { q: "3. भारत की राजधानी कोलकाता से दिल्ली कब स्थानांतरित की गई थी?", options: ["1905", "1911", "1947", "1950"], answer: 1 },
+        { q: "4. 'ताजमहल' किस नदी के किनारे स्थित है?", options: ["गंगा", "यमुना", "गोदावरी", "सरयू"], answer: 1 },
+        { q: "5. भारत का सबसे बड़ा राज्य (जनसंख्या की दृष्टि से) कौन सा है?", options: ["महाराष्ट्र", "बिहार", "उत्तर प्रदेश", "राजस्थान"], answer: 2 },
+        { q: "6. 'जय हिंद' का नारा किसने दिया था?", options: ["भगत सिंह", "सुभाष चंद्र बोस", "चंद्रशेखर आजाद", "बाल गंगाधर तिलक"], answer: 1 },
+        { q: "7. 'भांगड़ा' किस राज्य का प्रसिद्ध लोक नृत्य है?", options: ["हरियाणा", "पंजाब", "गुजरात", "राजस्थान"], answer: 1 },
+        { q: "8. भारत के प्रथम प्रधानमंत्री कौन थे?", options: ["डॉ. राजेंद्र प्रसाद", "पंडित जवाहरलाल नेहरू", "सरदार पटेल", "लाल बहादुर शास्त्री"], answer: 1 },
+        { q: "9. 'शिक्षक दिवस' (Teachers' Day) प्रतिवर्ष कब मनाया जाता है?", options: ["5 सितंबर", "14 नवंबर", "2 अक्टूबर", "15 अगस्त"], answer: 0 },
+        { q: "10. विश्व का सबसे ऊंचा पर्वत शिखर 'माउंट एवरेस्ट' किस देश में स्थित है?", options: ["भारत", "नेपाल", "चीन", "भूटान"], answer: 1 },
+        { q: "11. 'गुलाबी शहर' (Pink City) के नाम से किस शहर को जाना जाता है?", options: ["उदयपुर", "जयपुर", "जोधपुर", "आगरा"], answer: 1 },
+        { q: "12. गेटवे ऑफ इंडिया (Gateway of India) कहाँ स्थित है?", options: ["नई दिल्ली", "मुंबई", "कोलकाता", "चेन्नई"], answer: 1 },
+        { q: "13. भारतीय संविधान कब लागू हुआ था?", options: ["15 अगस्त 1947", "26 नवंबर 1949", "26 जनवरी 1950", "2 अक्टूबर 1950"], answer: 2 },
+        { q: "14. 'गीतांजलि' पुस्तक के लेखक कौन हैं?", options: ["प्रेमचंद", "रवींद्रनाथ टैगोर", "महादेवी वर्मा", "हरिवंश राय बच्चन"], answer: 1 },
+        { q: "15. भारत का राष्ट्रीय पशु कौन सा है?", options: ["शेर", "बाघ (Tiger)", "हाथी", "मोर"], answer: 1 },
+
+        // भाग-2: सामान्य विज्ञान (General Science: 16-30)
+        { section: "भाग-2: सामान्य विज्ञान (General Science - 30 Marks)", q: "16. जल का रासायनिक सूत्र (Chemical Formula) क्या है?", options: ["CO₂", "H₂O", "O₂", "NaCl"], answer: 1 },
+        { q: "17. सूर्य किस दिशा में उगता है?", options: ["पश्चिम", "पूर्व (East)", "उत्तर", "दक्षिण"], answer: 1 },
+        { q: "18. मनुष्य के मुंह में कुल कितने दाँत होते हैं (वयस्क मनुष्य में)?", options: ["28", "30", "32", "34"], answer: 2 },
+        { q: "19. पौधों का कौन सा भाग जमीन के नीचे रहता है?", options: ["तना", "पत्ती", "जड़ (Root)", "फूल"], answer: 2 },
+        { q: "20. थर्मामीटर का उपयोग क्या मापने के लिए किया जाता है?", options: ["रक्तचाप", "शरीर का तापमान", "वजन", "लंबाई"], answer: 1 },
+        { q: "21. लोहे को आकर्षित करने वाला पदार्थ कौन सा है?", options: ["तांबा", "चुंबक (Magnet)", "प्लास्टिक", "लकड़ी"], answer: 1 },
+        { q: "22. विटामिन A की कमी से कौन सा रोग होता है?", options: ["स्कर्वी", "रतौंधी (Night Blindness)", "बेरी-बेरी", "घेंघा"], answer: 1 },
+        { q: "23. हमारे सौरमंडल का सबसे बड़ा ग्रह कौन सा है?", options: ["पृथ्वी", "शनि", "बृहस्पति (Jupiter)", "मंगल"], answer: 2 },
+        { q: "24. बर्फ के पिघलने पर वह किस रूप में बदल जाती है?", options: ["गैस", "द्रव (जल)", "ठोस", "भाप"], answer: 1 },
+        { q: "25. वायुमंडल में ऑक्सीजन की मात्रा लगभग कितने प्रतिशत है?", options: ["78%", "21%", "0.03%", "50%"], answer: 1 },
+        { q: "26. प्रकाश का सबसे बड़ा प्राकृतिक स्रोत क्या है?", options: ["चंद्रमा", "सूर्य (Sun)", "बल्ब", "तारे"], answer: 1 },
+        { q: "27. मछली किस अंग के द्वारा सांस लेती है?", options: ["फेफड़े", "गलफड़े (Gills)", "त्वचा", "नाक"], answer: 1 },
+        { q: "28. साधारण नमक का रासायनिक नाम क्या है?", options: ["सोडियम क्लोराइड (NaCl)", "कैल्शियम कार्बोनेट", "पोटैशियम नाइट्रेट", "सोडियम बाइकार्बोनेट"], answer: 0 },
+        { q: "29. पृथ्वी पर गुरुत्वाकर्षण बल की खोज किसने की थी?", options: ["गैलीलियो", "न्यूटन (Newton)", "आइंस्टीन", "एडिसन"], answer: 1 },
+        { q: "30. घेंघा (Goitre) रोग किसकी कमी से होता है?", options: ["लोहा", "आयोडीन (Iodine)", "कैल्शियम", "विटामिन D"], answer: 1 },
+
+        // भाग-3: गणित (Mathematics: 31-45)
+        { section: "भाग-3: गणित (Mathematics - 30 Marks)", q: "31. 125 + 375 - 150 का मान क्या होगा?", options: ["300", "350", "400", "250"], answer: 1 },
+        { q: "32. 15 × 12 का मान क्या होगा?", options: ["160", "180", "190", "170"], answer: 1 },
+        { q: "33. 500 का 20% कितना होगा?", options: ["50", "100", "150", "200"], answer: 1 },
+        { q: "34. एक दर्जन केलों का मूल्य ₹ 60 है, तो 5 केलों का मूल्य क्या होगा?", options: ["₹ 20", "₹ 25", "₹ 30", "₹ 35"], answer: 1 },
+        { q: "35. 144 का वर्गमूल (Square Root) क्या होता है?", options: ["11", "12", "13", "14"], answer: 1 },
+        { q: "36. 8 का घन (Cube) क्या होता है?", options: ["64", "256", "512", "128"], answer: 2 },
+        { q: "37. 10, 20 और 30 का औसत (Average) क्या होगा?", options: ["15", "20", "25", "30"], answer: 1 },
+        { q: "38. एक वर्ग की भुजा 5 सेमी है, तो उसका क्षेत्रफल (Area) क्या होगा?", options: ["20 वर्ग सेमी", "25 वर्ग सेमी", "10 वर्ग सेमी", "15 वर्ग सेमी"], answer: 1 },
+        { q: "39. यदि x - 8 = 12 है, तो x का मान क्या होगा?", options: ["4", "20", "16", "24"], answer: 1 },
+        { q: "40. 2 घंटे में कितने मिनट होते हैं?", options: ["60 मिनट", "100 मिनट", "120 मिनट", "180 मिनट"], answer: 2 },
+        { q: "41. एक पेन ₹ 15 में खरीदकर ₹ 18 में बेचा गया, तो कितने रुपये का लाभ हुआ?", options: ["₹ 2", "₹ 3", "₹ 4", "₹ 5"], answer: 1 },
+        { q: "42. 4, 6 और 8 का लघुत्तम समापवर्त्य (LCM) क्या होगा?", options: ["12", "24", "36", "48"], answer: 1 },
+        { q: "43. सबसे छोटी अभाज्य संख्या (Smallest Prime Number) कौन सी है?", options: ["1", "2", "3", "5"], answer: 1 },
+        { q: "44. 3/4 को प्रतिशत (Percentage) में बदलने पर क्या प्राप्त होगा?", options: ["50%", "75%", "25%", "80%"], answer: 1 },
+        { q: "45. त्रिभुज के तीनों कोणों का योग कितने डिग्री होता है?", options: ["90°", "180°", "270°", "360°"], answer: 1 },
+
+        // भाग-4: रीजनिंग (Reasoning: 46-50)
+        { section: "भाग-4: तर्कशक्ति (Reasoning - 10 Marks)", q: "46. श्रेणी को पूरा करें: 5, 10, 15, 20, ?", options: ["22", "25", "30", "35"], answer: 1 },
+        { q: "47. विषम शब्द चुनिए (Odd One Out):", options: ["कुत्ता", "बिल्ली", "गाय", "कबूतर"], answer: 3 },
+        { q: "48. यदि 'A' = 1, 'B' = 2, तो 'BAT' का मान क्या होगा?", options: ["20", "23", "25", "21"], answer: 1 },
+        { q: "49. जिस प्रकार 'दिन' का संबंध 'रात' से है, उसी प्रकार 'सफेद' का संबंध किससे है?", options: ["लाल", "काला (Black)", "नीला", "हरा"], answer: 1 },
+        { q: "50. अंग्रेजी वर्णमाला में 'M' के ठीक बाद कौन सा अक्षर आता है?", options: ["L", "N", "O", "P"], answer: 1 }
+    ];
+
+    const container = document.getElementById('questions-container');
+    questions.forEach((item, index) => {
+        let html = "";
+        if (item.section) {
+            html += `<div class="section-badge">${item.section}</div>`;
+        }
+        html += `<div class="question-box"><div class="question-text">${item.q}</div>`;
+        item.options.forEach((opt, i) => {
+            html += `<label class="option"><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        html += `</div>`;
+        container.innerHTML += html;
+    });
+
+    let timeLeft = 60 * 60; 
+    const timerDisplay = document.getElementById('timer');
+    const countdown = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+        timerDisplay.textContent = `${minutes}:${seconds}`;
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            submitTest();
+        }
+        timeLeft--;
+    }, 1000);
+
+    function submitTest() {
+        clearInterval(countdown);
+        let correct = 0, wrong = 0, unattempted = 0;
+        let solutionHTML = "<h3>सही उत्तर (Answer Key):</h3>";
+
+        questions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (!selected) {
+                unattempted++;
+                solutionHTML += `<p>${item.q} <br><span style="color:orange;">छोड़ा गया</span> | सही उत्तर: <b>${item.options[item.answer]}</b></p>`;
+            } else if (parseInt(selected.value) === item.answer) {
+                correct++;
+                solutionHTML += `<p>${item.q} <br><span class="correct">✔ सही: ${item.options[item.answer]}</span></p>`;
+            } else {
+                wrong++;
+                solutionHTML += `<p>${item.q} <br><span class="wrong">✘ गलत</span> | सही उत्तर: <b>${item.options[item.answer]}</b></p>`;
+            }
+        });
+
+        let totalScore = (correct * 2) - (wrong * 0.50);
+        document.getElementById('quiz-form').style.display = 'none';
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('final-score').innerText = `कुल स्कोर: ${totalScore} / 100`;
+        document.getElementById('stats').innerText = `सही: ${correct} | गलत: ${wrong} | छोड़े गए: ${unattempted}`;
+        document.getElementById('solutions').innerHTML = solutionHTML;
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
