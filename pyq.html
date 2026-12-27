@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Year Question Papers (SSC, Railway, Police PYQ) - Karan Education</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .nav-bar {
+            background-color: #2563eb;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 950px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-top: 4px solid #2563eb;
+        }
+        .box h2 {
+            margin-top: 0;
+            color: #1e3a8a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            text-align: left;
+            font-size: 15px;
+        }
+        th {
+            background-color: #eff6ff;
+            color: #1e3a8a;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .exam-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .tab-btn {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .tab-btn.active {
+            background-color: #1e3a8a;
+            border: 2px solid #facc15;
+        }
+        .q-card {
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            background: #f8fafc;
+        }
+        .q-tag {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1e3a8a;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        .opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        @media (max-width: 600px) {
+            .opts { grid-template-columns: 1fr; }
+        }
+        .opt-btn {
+            padding: 10px;
+            border: 1px solid #94a3b8;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+        }
+        .opt-btn:hover:not(:disabled) { background: #e2e8f0; }
+        .correct { background: #16a34a !important; color: white !important; border-color: #15803d !important; font-weight: bold; }
+        .wrong { background: #dc2626 !important; color: white !important; border-color: #b91c1c !important; }
+        .practice-link {
+            background-color: #16a34a;
+            color: white;
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #1e3a8a;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Previous Year Question Papers (PYQ)</h1>
+    <p>SSC, Railway और State Police परीक्षाओं में पूछे गए पिछले वर्षों के असली प्रश्न</p>
+</header>
+
+<div class="nav-bar">
+    <a href="index.html">🏠 मुख्य पेज (Home)</a>
+    <a href="cet-exam.html">📝 All State CET</a>
+    <a href="current-affairs.html">📰 Current Affairs</a>
+    <a href="school.html">🎒 School Zone</a>
+</div>
+
+<div class="container">
+
+    <div class="box">
+        <h2>1. परीक्षा के अनुसार PYQ प्रैक्टिस सेट चुनें (Live Practice)</h2>
+        <p>नीचे दिए गए किसी भी परीक्षा वर्ग पर क्लिक करें और पिछले सालों में पूछे गए असली सवाल हल करें:</p>
+        
+        <div class="exam-tabs">
+            <button class="tab-btn active" onclick="loadPYQ('ssc', this)">🏛️ SSC (CGL, CHSL, MTS, GD)</button>
+            <button class="tab-btn" onclick="loadPYQ('railway', this)">🚆 Railway (NTPC & Group D)</button>
+            <button class="tab-btn" onclick="loadPYQ('police', this)">👮 State Police & Constable</button>
+        </div>
+
+        <div id="pyq-container"></div>
+    </div>
+
+    <div class="box">
+        <h2>2. प्रमुख परीक्षाओं के पिछले वर्षों के पेपर (Exam-Wise List)</h2>
+        <table>
+            <tr>
+                <th>परीक्षा का नाम (Exam)</th>
+                <th>विषय (Subjects)</th>
+                <th>प्रैक्टिस लिंक</th>
+            </tr>
+            <tr>
+                <td><strong>SSC GD Constable PYQ</strong></td>
+                <td>GK, Reasoning, Maths, Hindi/English</td>
+                <td><a href="#pyq-container" onclick="loadPYQ('ssc', null)" class="practice-link">हल करें ➡️</a></td>
+            </tr>
+            <tr>
+                <td><strong>Railway NTPC & Group D PYQ</strong></td>
+                <td>General Science, GK, Maths, Reasoning</td>
+                <td><a href="#pyq-container" onclick="loadPYQ('railway', null)" class="practice-link">हल करें ➡️</a></td>
+            </tr>
+            <tr>
+                <td><strong>SSC CHSL & MTS PYQ</strong></td>
+                <td>GK/GS, English, Quantitative Aptitude</td>
+                <td><a href="#pyq-container" onclick="loadPYQ('ssc', null)" class="practice-link">हल करें ➡️</a></td>
+            </tr>
+            <tr>
+                <td><strong>UP / MP / Rajasthan / Maharashtra Police PYQ</strong></td>
+                <td>सामान्य ज्ञान, रीजनिंग, गणित, हिंदी/मराठी</td>
+                <td><a href="#pyq-container" onclick="loadPYQ('police', null)" class="practice-link">हल करें ➡️</a></td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Karan Education - Knowledge & Skills</p>
+</footer>
+
+<script>
+    const pyqData = {
+        ssc: [
+            { tag: "SSC CGL / CHSL PYQ", q: "1. भारतीय संविधान में 'मौलिक कर्तव्य' (Fundamental Duties) किस देश के संविधान से लिए गए हैं?", opts: ["अमेरिका (USA)", "रूस (USSR)", "ब्रिटेन (UK)", "आयरलैंड"], ans: 1 },
+            { tag: "SSC MTS PYQ", q: "2. 'पानीपत का द्वितीय युद्ध' (1556) किनके बीच लड़ा गया था?", opts: ["बाबर और इब्राहिम लोदी", "अकबर और हेमू", "अहमद शाह अब्दाली और मराठा", "हुमायूँ और शेरशाह"], ans: 1 },
+            { tag: "SSC GD PYQ", q: "3. 'उज्ज्वल' शब्द की सही वर्तनी (Spelling) कौन-सी है?", opts: ["उज्वल", "उज्जवल", "उज्ज्वल", "उज्व्ल"], ans: 2 },
+            { tag: "SSC CHSL PYQ", q: "4. यदि A : B = 2 : 3 और B : C = 4 : 5 है, तो A : C का मान क्या होगा?", opts: ["8 : 15", "6 : 15", "8 : 12", "2 : 5"], ans: 0 },
+            { tag: "SSC CGL PYQ", q: "5. मानव रक्त का लाल रंग किस प्रोटीन की उपस्थिति के कारण होता है?", opts: ["इंसुलिन", "हीमोग्लोबिन", "केराटिन", "एल्ब्यूमिन"], ans: 1 }
+        ],
+        railway: [
+            { tag: "RRB NTPC PYQ", q: "1. ध्वनि की चाल (Speed of Sound) सबसे अधिक किस माध्यम में होती है?", opts: ["वायु (Gas)", "जल (Liquid)", "इस्पात / ठोस (Solid)", "निर्वात (Vacuum)"], ans: 2 },
+            { tag: "RRB Group D PYQ", q: "2. विद्युत प्रतिरोध (Electrical Resistance) का SI मात्रक क्या है?", opts: ["एम्पियर", "वोल्ट", "ओम (Ohm)", "वाट"], ans: 2 },
+            { tag: "RRB NTPC PYQ", q: "3. भारत में पहली रेलगाड़ी कब और कहाँ से कहाँ तक चली थी?", opts: ["1853 (मुंबई से ठाणे)", "1857 (दिल्ली से आगरा)", "1850 (कोलकाता से हावड़ा)", "1860 (चेन्नई से बेंगलुरु)"], ans: 0 },
+            { tag: "RRB Group D PYQ", q: "4. आवर्त सारणी (Periodic Table) का जनक किसे कहा जाता है?", opts: ["न्यूटन", "मेंडलीफ", "रदरफोर्ड", "डाल्टन"], ans: 1 },
+            { tag: "RRB ALP / Tech PYQ", q: "5. सूर्य के प्रकाश से हमें कौन-सा विटामिन प्राप्त होता है?", opts: ["विटामिन A", "विटामिन B", "विटामिन C", "विटामिन D"], ans: 3 }
+        ],
+        police: [
+            { tag: "State Police Constable PYQ", q: "1. भारत के प्रथम उप-प्रधानमंत्री एवं गृह मंत्री कौन थे?", opts: ["पं. जवाहरलाल नेहरू", "सरदार वल्लभभाई पटेल", "डॉ. राजेंद्र प्रसाद", "मौलाना अबुल कलाम आज़ाद"], ans: 1 },
+            { tag: "Police Exam PYQ", q: "2. 'काजीरंगा राष्ट्रीय उद्यान' किस राज्य में स्थित है और किसके लिए प्रसिद्ध है?", opts: ["गुजरात (बब्बर शेर)", "असम (एक सींग वाला गैंडा)", "मध्य प्रदेश (बाघ)", "उत्तराखंड (हाथी)"], ans: 1 },
+            { tag: "Constable PYQ", q: "3. किसी घड़ी में 3:00 बजे हैं, तो घंटे और मिनट की सुई के बीच कितने डिग्री का कोण बनेगा?", opts: ["60°", "90°", "120°", "180°"], ans: 1 },
+            { tag: "Police Exam PYQ", q: "4. 'असहयोग आंदोलन' (Non-Cooperation Movement) महात्मा गांधी द्वारा कब शुरू किया गया था?", opts: ["1919", "1920", "1930", "1942"], ans: 1 },
+            { tag: "Constable PYQ", q: "5. उत्तर प्रदेश, मध्य प्रदेश और राजस्थान की सीमा से लगने वाला प्रमुख राष्ट्रीय राजमार्ग कौन-सा है?", opts: ["NH-44", "NH-19", "NH-27", "NH-8"], ans: 0 }
+        ]
+    };
+
+    function loadPYQ(category, btnElement) {
+        if (btnElement) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+        const container = document.getElementById('pyq-container');
+        container.innerHTML = '';
+
+        pyqData[category].forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'q-card';
+
+            const tag = document.createElement('span');
+            tag.className = 'q-tag';
+            tag.innerText = item.tag;
+            card.appendChild(tag);
+
+            const qText = document.createElement('h4');
+            qText.style.margin = '5px 0 10px 0';
+            qText.innerText = item.q;
+            card.appendChild(qText);
+
+            const optsDiv = document.createElement('div');
+            optsDiv.className = 'opts';
+
+            item.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    optsDiv.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+                    if (idx === item.ans) {
+                        btn.classList.add('correct');
+                    } else {
+                        btn.classList.add('wrong');
+                        optsDiv.querySelectorAll('.opt-btn')[item.ans].classList.add('correct');
+                    }
+                };
+                optsDiv.appendChild(btn);
+            });
+
+            card.appendChild(optsDiv);
+            container.appendChild(card);
+        });
+    }
+
+    loadPYQ('ssc', null);
+</script>
+
+</body>
+</html>
