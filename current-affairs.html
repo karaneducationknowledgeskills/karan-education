@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Current Affairs & Quiz (SSC, Railway, State Exams) - Karan Education</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .nav-bar {
+            background-color: #2563eb;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+        .ca-box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-top: 4px solid #2563eb;
+        }
+        .ca-box h2 {
+            margin-top: 0;
+            color: #1e3a8a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+        .news-item {
+            background-color: #f8fafc;
+            border-left: 4px solid #2563eb;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        .news-item strong {
+            color: #1e3a8a;
+            font-size: 16px;
+        }
+        .q-card {
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            background: #f8fafc;
+        }
+        .opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        @media (max-width: 600px) {
+            .opts { grid-template-columns: 1fr; }
+        }
+        .opt-btn {
+            padding: 10px;
+            border: 1px solid #94a3b8;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+        }
+        .opt-btn:hover:not(:disabled) { background: #e2e8f0; }
+        .correct { background: #16a34a !important; color: white !important; border-color: #15803d !important; font-weight: bold; }
+        .wrong { background: #dc2626 !important; color: white !important; border-color: #b91c1c !important; }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #1e3a8a;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📰 Daily Current Affairs & Quiz</h1>
+    <p>SSC, Railway, Banking और State Police परीक्षाओं के लिए महत्वपूर्ण करेंट अफेयर्स</p>
+</header>
+
+<div class="nav-bar">
+    <a href="index.html">🏠 मुख्य पेज (Home)</a>
+    <a href="cet-exam.html">📝 All State CET</a>
+    <a href="school.html">🎒 School Zone</a>
+    <a href="result.html">📊 Result</a>
+</div>
+
+<div class="container">
+
+    <div class="ca-box">
+        <h2>📅 महत्वपूर्ण करेंट अफेयर्स (One-Liner Notes)</h2>
+        
+        <div class="news-item">
+            <strong>1. राष्ट्रीय (National):</strong> भारत में डिजिटल शिक्षा और प्रतियोगी परीक्षाओं की पारदर्शिता बढ़ाने के लिए कई राज्य बोर्डों द्वारा ऑनलाइन CBT आधारित परीक्षा प्रणाली का विस्तार किया जा रहा है।
+        </div>
+        
+        <div class="news-item">
+            <strong>2. अंतरिक्ष और विज्ञान (Science & Tech):</strong> भारतीय अंतरिक्ष अनुसंधान संगठन (ISRO) के आगामी मिशनों में गगनयान और चंद्रयान श्रृंखला के नए चरणों पर तेजी से काम चल रहा है।
+        </div>
+        
+        <div class="news-item">
+            <strong>3. खेल जगत (Sports):</strong> अंतरराष्ट्रीय क्रिकेट और एथलेटिक्स प्रतियोगिताओं में भारतीय युवा खिलाड़ियों का शानदार प्रदर्शन जारी है।
+        </div>
+        
+        <div class="news-item">
+            <strong>4. अर्थव्यवस्था (Economy):</strong> भारतीय रिजर्व बैंक (RBI) द्वारा डिजिटल भुगतान (UPI) को और अधिक सुरक्षित व तेज़ बनाने के लिए नए सुरक्षा मानक लागू किए गए हैं।
+        </div>
+        
+        <div class="news-item">
+            <strong>5. महत्वपूर्ण दिवस (Important Days):</strong> सुशासन दिवस (Good Governance Day) हर साल 25 दिसंबर को पूर्व प्रधानमंत्री अटल बिहारी वाजपेयी की जयंती पर मनाया जाता है।
+        </div>
+    </div>
+
+    <div class="ca-box">
+        <h2>🧠 करेंट अफेयर्स प्रैक्टिस क्विज़ (Practice Quiz)</h2>
+        <div id="ca-quiz"></div>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Karan Education - Knowledge & Skills</p>
+</footer>
+
+<script>
+    const caQuestions = [
+        { q: "1. भारत में 'सुशासन दिवस' (Good Governance Day) किस तिथि को मनाया जाता है?", opts: ["23 दिसंबर", "25 दिसंबर", "12 जनवरी", "26 नवंबर"], ans: 1 },
+        { q: "2. ISRO (भारतीय अंतरिक्ष अनुसंधान संगठन) का मुख्यालय कहाँ स्थित है?", opts: ["मुंबई", "नई दिल्ली", "बेंगलुरु", "चेन्नई"], ans: 2 },
+        { q: "3. भारत में मौद्रिक नीति (Monetary Policy) किसके द्वारा जारी की जाती है?", opts: ["नीति आयोग", "वित्त मंत्रालय", "भारतीय रिजर्व बैंक (RBI)", "SEBI"], ans: 2 },
+        { q: "4. 'राष्ट्रीय युवा दिवस' किस महापुरुष की जयंती पर मनाया जाता है?", opts: ["स्वामी विवेकानंद", "महात्मा गांधी", "सुभाष चंद्र बोस", "भगत सिंह"], ans: 0 },
+        { q: "5. भारत का सबसे बड़ा नागरिक सम्मान कौन-सा है?", opts: ["पद्म विभूषण", "भारत रत्न", "पद्म भूषण", "अशोक चक्र"], ans: 1 }
+    ];
+
+    const container = document.getElementById('ca-quiz');
+
+    caQuestions.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        
+        const h4 = document.createElement('h4');
+        h4.style.margin = '0';
+        h4.innerText = item.q;
+        card.appendChild(h4);
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'opts';
+
+        item.opts.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.innerText = opt;
+            btn.onclick = () => {
+                optsDiv.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+                if (idx === item.ans) {
+                    btn.classList.add('correct');
+                } else {
+                    btn.classList.add('wrong');
+                    optsDiv.querySelectorAll('.opt-btn')[item.ans].classList.add('correct');
+                }
+            };
+            optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+        container.appendChild(card);
+    });
+</script>
+
+</body>
+</html>
