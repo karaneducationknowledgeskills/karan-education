@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks Percentage Calculator - Karan Education</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; text-align: center; }
+        header { background: #1e3a8a; color: white; padding: 15px; }
+        .tool-box { max-width: 450px; margin: 30px auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        button { width: 95%; padding: 12px; background: #16a34a; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #15803d; }
+        #result { margin-top: 20px; font-size: 20px; font-weight: bold; color: #1e3a8a; }
+        .back-link { display: inline-block; margin-top: 15px; color: #1e3a8a; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>KARAN EDUCATION - Student Tools</h2>
+</header>
+
+<div class="tool-box">
+    <h3>📊 Marks Percentage Calculator</h3>
+    <p>अपने प्राप्तांक (Obtained Marks) और पूर्णांक (Total Marks) डालकर प्रतिशत निकालें:</p>
+    
+    <input type="number" id="obtained" placeholder="प्राप्तांक डालें (जैसे: 420)">
+    <input type="number" id="total" placeholder="कुल अंक डालें (जैसे: 500)">
+    
+    <button onclick="calculatePercentage()">प्रतिशत निकालें (Calculate)</button>
+    
+    <div id="result"></div>
+    <a href="index.html" class="back-link">← होमपेज पर वापस जाएं</a>
+</div>
+
+<script>
+    function calculatePercentage() {
+        let obtained = parseFloat(document.getElementById('obtained').value);
+        let total = parseFloat(document.getElementById('total').value);
+        
+        if (isNaN(obtained) || isNaN(total) || total <= 0) {
+            document.getElementById('result').innerHTML = "⚠️ कृपया सही अंक डालें!";
+            return;
+        }
+        
+        let percent = (obtained / total) * 100;
+        let division = "";
+        
+        if (percent >= 60) division = "First Division (प्रथम श्रेणी) 🎉";
+        else if (percent >= 45) division = "Second Division (द्वितीय श्रेणी)";
+        else if (percent >= 33) division = "Third Division (तृतीय श्रेणी)";
+        else division = "Fail (अनुत्तीर्ण)";
+
+        document.getElementById('result').innerHTML = 
+            "आपका प्रतिशत: " + percent.toFixed(2) + "% <br><span style='font-size:16px; color:#16a34a;'>" + division + "</span>";
+    }
+</script>
+
+</body>
+</html>
