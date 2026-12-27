@@ -179,7 +179,7 @@ footer{text-align:center;padding:25px;color:#65738a}
     📲 अपना Study Streak कार्ड WhatsApp पर शेयर करें
   </button>
 </div>
-
+</main>
 <script>
 (function() {
   const today = new Date().toDateString();
@@ -217,18 +217,19 @@ footer{text-align:center;padding:25px;color:#65738a}
   const optsDiv = document.getElementById('daily-q-options');
   currentQ.opts.forEach((opt, idx) => {
     const btn = document.createElement('button');
+    btn.type = "button";
     btn.innerText = opt;
-    btn.style.cssText = "padding: 7px; font-size: 13px; border: 1px solid #ccc; border-radius: 5px; background: #f9f9f9; cursor: pointer; text-align: center;";
+    btn.style.cssText = "padding: 8px; font-size: 13px; color: #222222 !important; font-weight: bold; border: 1px solid #ccc; border-radius: 5px; background: #f9f9f9 !important; cursor: pointer; text-align: center;";
     btn.onclick = function() {
       const resDiv = document.getElementById('daily-q-result');
       resDiv.style.display = 'block';
       if (idx === currentQ.ans) {
-        btn.style.background = '#c8e6c9';
+        btn.style.setProperty('background', '#c8e6c9', 'important');
         btn.style.borderColor = '#2e7d32';
         resDiv.style.color = '#2e7d32';
         resDiv.innerText = "✅ बिल्कुल सही जवाब! शाबाश, आपकी आज की हाज़िरी पक्की हो गई।";
       } else {
-        btn.style.background = '#ffcdd2';
+        btn.style.setProperty('background', '#ffcdd2', 'important');
         btn.style.borderColor = '#c62828';
         resDiv.style.color = '#c62828';
         resDiv.innerText = "❌ गलत जवाब! सही उत्तर है: " + currentQ.opts[currentQ.ans];
@@ -240,10 +241,11 @@ footer{text-align:center;padding:25px;color:#65738a}
   window.shareStreakCard = function() {
     const currentStreak = localStorage.getItem('ke_streak') || '1';
     const text = `🔥 *मेरी Karan Education Study Streak: ${currentStreak} दिन लगातार!* 📚\n\nमैं रोज़ *Karan Education App* पर फ्री मॉक टेस्ट और GK की तैयारी कर रहा हूँ। आप भी आज ही जुड़ें और अपनी तैयारी परखें:\n👉 https://karaneducation.com`;
-    window.open('https://whatsapp.com' + encodeURIComponent(text), '_blank');
+    window.open('https://' + 'whatsapp.com' + '/' + 'send?text=' + encodeURIComponent(text), '_blank');
   };
 })();
-</script>  
+</script>
+</body>   
 
 <!-- SSC Exams Popup Modal -->
 <div id="sscModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
