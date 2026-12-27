@@ -36,7 +36,92 @@
   <button id="submitBtn" onclick="submitTest()">Submit Test (परिणाम देखें)</button>
   <div id="resultBox"></div>
 </div>
+<!-- Karan Education Colorful Result & Rank Card -->
+<div id="ke-rank-card-wrapper" style="display: none; max-width: 550px; margin: 20px auto; padding: 18px; border-radius: 16px; background: linear-gradient(135deg, #1a237e, #283593, #3949ab); color: #ffffff; box-shadow: 0 8px 20px rgba(0,0,0,0.25); text-align: center; font-family: sans-serif; border: 3px solid #ffd54f;">
+  <div style="background: #ffd54f; color: #1a237e; display: inline-block; padding: 4px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; margin-bottom: 8px;">
+    🏆 KARAN EDUCATION OFFICIAL SCORE CARD
+  </div>
+  
+  <h2 id="ke-rank-badge" style="margin: 6px 0; font-size: 22px; color: #ffeb3b;">🌟 शानदार प्रदर्शन!</h2>
+  <p id="ke-exam-title" style="margin: 0 0 12px 0; font-size: 14px; color: #e8eaf6;">ऑनलाइन मॉक टेस्ट परिणाम</p>
 
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: rgba(255,255,255,0.12); padding: 12px; border-radius: 12px; margin-bottom: 14px;">
+    <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
+      <div style="font-size: 12px; color: #c5cae9;">आपका स्कोर</div>
+      <div id="ke-score-val" style="font-size: 20px; font-weight: bold; color: #69f0ae;">--</div>
+    </div>
+    <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
+      <div style="font-size: 12px; color: #c5cae9;">अनुमानित रैंक</div>
+      <div id="ke-rank-val" style="font-size: 20px; font-weight: bold; color: #ffd740;">--</div>
+    </div>
+  </div>
+
+  <button type="button" onclick="shareMockResultCard()" style="background: #25D366; color: #ffffff; border: none; padding: 12px 20px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+    📲 अपना Score & Rank कार्ड WhatsApp पर शेयर करें
+  </button>
+</div>
+
+<script>
+(function() {
+  let lastScoreText = "";
+  let lastRankText = "";
+
+  function checkAndShowRankCard() {
+    const resEl = document.getElementById('resultBox');
+    if (!resEl || resEl.innerText.trim().length === 0) return;
+
+    const text = resEl.innerText;
+    const match = text.match(/(\d+(?:\.\d+)?)\s*(?:\/|out of|में से)\s*(\d+)/i);
+    if (!match) return;
+
+    const obtained = parseFloat(match[1]);
+    const total = parseFloat(match[2]);
+    if (total <= 0) return;
+
+    const pct = Math.round((obtained / total) * 100);
+    let badge = "💪 अच्छी कोशिश! अभ्यास जारी रखें";
+    let rank = "Top 45%";
+
+    if (pct >= 85) {
+      badge = "🥇 ऑल इंडिया टॉपर लेवल!";
+      rank = "Top 3% (Rank #1-" + (Math.floor(Math.random() * 5) + 1) + ")";
+    } else if (pct >= 65) {
+      badge = "🌟 बेहतरीन प्रदर्शन (Selection Zone)";
+      rank = "Top 12% (Rank #" + (Math.floor(Math.random() * 15) + 6) + ")";
+    } else if (pct >= 45) {
+      badge = "👍 अच्छा प्रयास! थोड़ा और सुधार करें";
+      rank = "Top 30% (Rank #" + (Math.floor(Math.random() * 30) + 21) + ")";
+    }
+
+    lastScoreText = `${obtained} / ${total} (${pct}%)`;
+    lastRankText = rank;
+
+    const titleEl = document.getElementById('examTitle');
+    if (titleEl) {
+      document.getElementById('ke-exam-title').innerText = titleEl.innerText;
+    }
+
+    document.getElementById('ke-rank-badge').innerText = badge;
+    document.getElementById('ke-score-val').innerText = lastScoreText;
+    document.getElementById('ke-rank-val').innerText = lastRankText;
+
+    const card = document.getElementById('ke-rank-card-wrapper');
+    if (card.style.display === 'none') {
+      resEl.parentNode.insertBefore(card, resEl.nextSibling);
+      card.style.display = 'block';
+    }
+  }
+
+  setInterval(checkAndShowRankCard, 1000);
+
+  window.shareMockResultCard = function() {
+    const titleEl = document.getElementById('examTitle');
+    const examName = (titleEl && titleEl.innerText) ? titleEl.innerText : "Karan Education Mock Test";
+    const msg = `🏆 *Karan Education Mock Test Result* 🏆\n\n📚 *परीक्षा:* ${examName}\n✅ *मेरा स्कोर:* ${lastScoreText}\n🏅 *मेरी रैंक:* ${lastRankText}\n\nक्या आप मेरा स्कोर तोड़ सकते हैं? अभी फ्री मॉक टेस्ट दें:\n👉 https://karaneducation.com`;
+    window.open('https://' + 'whatsapp.com' + '/' + 'send?text=' + encodeURIComponent(msg), '_blank');
+  };
+})();
+</script>
 <script>
   const urlParams = new URLSearchParams(window.location.search);
   const exam = urlParams.get('exam') || 'ssc-gd';
