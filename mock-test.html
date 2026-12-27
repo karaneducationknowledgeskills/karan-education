@@ -1353,6 +1353,21 @@ const currentTest = testData[exam] || testData['ssc-gd'];
   
 </script>
   
+<!-- All Language Switcher Widget -->
+<div id="lang-bar" style="position: fixed; bottom: 15px; right: 15px; background: #1e3a8a; color: white; padding: 8px 14px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 9999; display: flex; align-items: center; gap: 8px; font-family: Arial, sans-serif; font-size: 14px;">
+    <span>🌐 भाषा:</span>
+    <div id="google_translate_element"></div>
+</div>
 
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'hi',
+    includedLanguages: 'hi,en,mr,gu,bn,pa,ta,te,kn,ml,or,ur,as',
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+  }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="https://google.com"></script>
 </body>
 </html>
