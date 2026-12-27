@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Certificate Generator - Karan Education</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .nav-bar {
+            background-color: #2563eb;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            border-top: 4px solid #2563eb;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #1e3a8a;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .btn {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn:hover { background-color: #1e40af; }
+        .download-btn {
+            background-color: #16a34a;
+            margin-top: 15px;
+        }
+        .download-btn:hover { background-color: #15803d; }
+        .canvas-wrapper {
+            text-align: center;
+            overflow-x: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #cbd5e1;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #1e3a8a;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏆 Online Quiz Certificate Generator</h1>
+    <p>अपना नाम और स्कोर दर्ज करें और Karan Education का आधिकारिक सर्टिफिकेट डाउनलोड करें</p>
+</header>
+
+<div class="nav-bar">
+    <a href="index.html">🏠 मुख्य पेज (Home)</a>
+    <a href="cet-exam.html">📝 All State CET</a>
+    <a href="ncert-gk.html">🌍 NCERT GK Quiz</a>
+    <a href="pyq.html">📚 PYQ Papers</a>
+</div>
+
+<div class="container">
+    <div class="form-box">
+        <h2 style="margin-top: 0; color: #1e3a8a;">सर्टिफिकेट के लिए विवरण भरें:</h2>
+        <div class="form-group">
+            <label for="studentName">छात्र का पूरा नाम (Student Name):</label>
+            <input type="text" id="studentName" placeholder="उदाहरण: राहुल शर्मा" value="Karan Student">
+        </div>
+        <div class="form-group">
+            <label for="examName">परीक्षा / क्विज़ का नाम (Exam / Quiz Name):</label>
+            <select id="examName">
+                <option value="All State CET Mock Test">All State CET Mock Test</option>
+                <option value="SSC & Railway General Knowledge Quiz">SSC & Railway General Knowledge Quiz</option>
+                <option value="NCERT Class 6th-12th GK Challenge">NCERT Class 6th-12th GK Challenge</option>
+                <option value="State Police Constable Practice Test">State Police Constable Practice Test</option>
+                <option value="Daily Current Affairs Quiz">Daily Current Affairs Quiz</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="scoreText">प्राप्तांक / स्कोर (Score):</label>
+            <input type="text" id="scoreText" placeholder="उदाहरण: 9 / 10 (90%)" value="9 / 10 (Excellent)">
+        </div>
+        <button class="btn" onclick="drawCertificate()">✨ सर्टिफिकेट तैयार करें (Generate Certificate)</button>
+    </div>
+
+    <div class="canvas-wrapper">
+        <canvas id="certCanvas" width="900" height="620"></canvas>
+        <button class="btn download-btn" onclick="downloadCertificate()">⬇️ सर्टिफिकेट डाउनलोड करें (Download PNG)</button>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Karan Education - Knowledge & Skills (karaneducation.com)</p>
+</footer>
+
+<script>
+    const canvas = document.getElementById('certCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function drawCertificate() {
+        const name = document.getElementById('studentName').value.trim() || "Student Name";
+        const exam = document.getElementById('examName').value;
+        const score = document.getElementById('scoreText').value.trim() || "10 / 10";
+        const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+        // Background
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Outer Navy Blue Border
+        ctx.strokeStyle = "#1e3a8a";
+        ctx.lineWidth = 18;
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+        // Inner Gold Border
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 5;
+        ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+
+        // Header Brand
+        ctx.fillStyle = "#1e3a8a";
+        ctx.font = "bold 36px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("KARAN EDUCATION", canvas.width / 2, 105);
+
+        ctx.fillStyle = "#2563eb";
+        ctx.font = "bold 16px Arial";
+        ctx.fillText("Knowledge & Skills  |  karaneducation.com", canvas.width / 2, 132);
+
+        // Certificate Title
+        ctx.fillStyle = "#d97706";
+        ctx.font = "bold 40px Georgia";
+        ctx.fillText("CERTIFICATE OF ACHIEVEMENT", canvas.width / 2, 195);
+
+        // Subtext
+        ctx.fillStyle = "#475569";
+        ctx.font = "20px Arial";
+        ctx.fillText("This certificate is proudly presented to", canvas.width / 2, 245);
+
+        // Student Name
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold italic 44px Georgia";
+        ctx.fillText(name, canvas.width / 2, 305);
+
+        // Underline below name
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(220, 320);
+        ctx.lineTo(680, 320);
+        ctx.stroke();
+
+        // Description
+        ctx.fillStyle = "#334155";
+        ctx.font = "20px Arial";
+        ctx.fillText("for successfully completing the online test", canvas.width / 2, 365);
+
+        ctx.fillStyle = "#1e3a8a";
+        ctx.font = "bold 24px Arial";
+        ctx.fillText(exam, canvas.width / 2, 405);
+
+        ctx.fillStyle = "#16a34a";
+        ctx.font = "bold 22px Arial";
+        ctx.fillText("Score Achieved: " + score, canvas.width / 2, 445);
+
+        // Footer Date & Signature
+        ctx.fillStyle = "#475569";
+        ctx.font = "18px Arial";
+        ctx.textAlign = "left";
+        ctx.fillText("Date: " + today, 100, 535);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#1e3a8a";
+        ctx.font = "bold italic 20px Georgia";
+        ctx.fillText("Karan Education Team", 800, 520);
+        ctx.fillStyle = "#475569";
+        ctx.font = "16px Arial";
+        ctx.fillText("Authorized Signatory", 800, 545);
+    }
+
+    function downloadCertificate() {
+        drawCertificate();
+        const link = document.createElement('a');
+        link.download = 'Karan-Education-Certificate.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+
+    // Load default preview
+    drawCertificate();
+</script>
+
+</body>
+</html>
