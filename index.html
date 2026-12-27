@@ -155,6 +155,95 @@ footer{text-align:center;padding:25px;color:#65738a}
 </a>
   </div>
 </div>
+<!-- Daily Study Streak & Shareable Card -->
+<div id="streak-box" style="background: linear-gradient(135deg, #fff8e1, #ffecb3); border: 2px solid #ff9800; border-radius: 12px; padding: 15px; margin: 15px auto; max-width: 600px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.08);">
+  <div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid #ffe082;">
+    <span style="font-size: 16px; font-weight: bold; color: #e65100;">🔥 आपकी Study Streak:</span>
+    <span id="streak-count" style="font-size: 18px; font-weight: bold; color: #ffffff; background: #ff6f00; padding: 4px 12px; border-radius: 20px;">1 दिन</span>
+  </div>
+
+  <p id="streak-msg" style="font-size: 13px; color: #5d4037; margin: 10px 0;">
+    शानदार! रोज़ ऐप खोलें और अपनी पढ़ाई की लय (Streak) बनाए रखें।
+  </p>
+
+  <!-- आज का बोनस सवाल -->
+  <div style="background: #ffffff; padding: 12px; border-radius: 8px; text-align: left; border: 1px dashed #ffa000; margin-top: 8px;">
+    <div style="font-size: 12px; font-weight: bold; color: #ff6f00; margin-bottom: 4px;">⚡ आज का बोनस सवाल (Streak बढ़ाने के लिए):</div>
+    <div id="daily-q-text" style="font-size: 14px; font-weight: bold; color: #222; margin-bottom: 8px;">लोड हो रहा है...</div>
+    <div id="daily-q-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;"></div>
+    <div id="daily-q-result" style="font-size: 13px; font-weight: bold; margin-top: 8px; display: none;"></div>
+  </div>
+
+  <!-- WhatsApp पर कार्ड शेयर करें -->
+  <button onclick="shareStreakCard()" style="margin-top: 12px; background-color: #25D366; color: white; border: none; padding: 10px 18px; font-size: 14px; font-weight: bold; border-radius: 6px; cursor: pointer; width: 100%; box-shadow: 0 2px 5px rgba(0,0,0,0.15);">
+    📲 अपना Study Streak कार्ड WhatsApp पर शेयर करें
+  </button>
+</div>
+
+<script>
+(function() {
+  const today = new Date().toDateString();
+  const lastVisit = localStorage.getItem('ke_last_visit');
+  let streak = parseInt(localStorage.getItem('ke_streak') || '0', 10);
+
+  if (lastVisit !== today) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    if (lastVisit === yesterday.toDateString()) {
+      streak += 1;
+    } else {
+      streak = 1;
+    }
+    localStorage.setItem('ke_streak', streak);
+    localStorage.setItem('ke_last_visit', today);
+  }
+
+  document.getElementById('streak-count').innerText = streak + (streak === 1 ? ' दिन 🔥' : ' दिन लगातार 🔥');
+
+  const questions = [
+    { q: "भारत के संविधान का जनक किसे कहा जाता है?", opts: ["डॉ. राजेंद्र प्रसाद", "डॉ. भीमराव अंबेडकर", "महात्मा गांधी", "जवाहरलाल नेहरू"], ans: 1 },
+    { q: "भारत की सबसे लंबी नदी कौन-सी है?", opts: ["यमुना", "गोदावरी", "गंगा", "ब्रह्मपुत्र"], ans: 2 },
+    { q: "वायुमंडल में सबसे अधिक कौन-सी गैस पाई जाती है?", opts: ["ऑक्सीजन", "नाइट्रोजन", "कार्बन डाइऑक्साइड", "हाइड्रोजन"], ans: 1 },
+    { q: "प्रसिद्ध 'गदर पार्टी' की स्थापना किसने की थी?", opts: ["लाला हरदयाल", "भगत सिंह", "सुभाष चंद्र बोस", "चंद्रशेखर आजाद"], ans: 0 },
+    { q: "कंप्यूटर का मस्तिष्क (Brain) किसे कहा जाता है?", opts: ["RAM", "Monitor", "CPU", "Keyboard"], ans: 2 },
+    { q: "मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?", opts: ["थायरॉयड", "यकृत (Liver)", "अग्न्याशय", "पीयूष ग्रंथि"], ans: 1 },
+    { q: "अंतरराष्ट्रीय योग दिवस कब मनाया जाता है?", opts: ["5 जून", "21 जून", "15 अगस्त", "2 अक्टूबर"], ans: 1 }
+  ];
+
+  const dayIndex = new Date().getDay();
+  const currentQ = questions[dayIndex];
+  document.getElementById('daily-q-text').innerText = currentQ.q;
+
+  const optsDiv = document.getElementById('daily-q-options');
+  currentQ.opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.innerText = opt;
+    btn.style.cssText = "padding: 7px; font-size: 13px; border: 1px solid #ccc; border-radius: 5px; background: #f9f9f9; cursor: pointer; text-align: center;";
+    btn.onclick = function() {
+      const resDiv = document.getElementById('daily-q-result');
+      resDiv.style.display = 'block';
+      if (idx === currentQ.ans) {
+        btn.style.background = '#c8e6c9';
+        btn.style.borderColor = '#2e7d32';
+        resDiv.style.color = '#2e7d32';
+        resDiv.innerText = "✅ बिल्कुल सही जवाब! शाबाश, आपकी आज की हाज़िरी पक्की हो गई।";
+      } else {
+        btn.style.background = '#ffcdd2';
+        btn.style.borderColor = '#c62828';
+        resDiv.style.color = '#c62828';
+        resDiv.innerText = "❌ गलत जवाब! सही उत्तर है: " + currentQ.opts[currentQ.ans];
+      }
+    };
+    optsDiv.appendChild(btn);
+  });
+
+  window.shareStreakCard = function() {
+    const currentStreak = localStorage.getItem('ke_streak') || '1';
+    const text = `🔥 *मेरी Karan Education Study Streak: ${currentStreak} दिन लगातार!* 📚\n\nमैं रोज़ *Karan Education App* पर फ्री मॉक टेस्ट और GK की तैयारी कर रहा हूँ। आप भी आज ही जुड़ें और अपनी तैयारी परखें:\n👉 https://karaneducation.com`;
+    window.open('https://whatsapp.com' + encodeURIComponent(text), '_blank');
+  };
+})();
+</script>  
 
 <!-- SSC Exams Popup Modal -->
 <div id="sscModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
