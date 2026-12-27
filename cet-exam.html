@@ -211,6 +211,7 @@
             <button class="filter-btn" onclick="loadTest('raj', this)">🏰 Rajasthan CET Special</button>
             <button class="filter-btn" onclick="loadTest('har', this)">🌾 Haryana HSSC CET Special</button>
             <button class="filter-btn" onclick="loadTest('mah', this)">🎓 Maharashtra MHT-CET (Science)</button>
+            <button class="filter-btn" onclick="loadTest('up', this)">🏛️ UPSSSC PET Special (10 Qs)</button>
         </div>
 
         <div class="quiz-header">
@@ -241,6 +242,30 @@
             { q: "9. 'पर्यावरण दिवस' (World Environment Day) कब मनाया जाता है?", opts: ["5 जून", "22 अप्रैल", "16 सितंबर", "8 मार्च"], ans: 0 },
             { q: "10. Choose the correct synonym of 'Brave':", opts: ["Coward", "Courageous", "Weak", "Timid"], ans: 1 }
         ],
+        mah: [
+            { q: "1. What is the SI unit of Force (बल)?", opts: ["Joule", "Newton", "Watt", "Pascal"], ans: 1 },
+            { q: "2. Which gas is known as Laughing Gas?", opts: ["Nitrous Oxide (N2O)", "Carbon Dioxide", "Methane", "Ammonia"], ans: 0 },
+            { q: "3. Derivative of sin(x) with respect to x is:", opts: ["-cos(x)", "cos(x)", "tan(x)", "-sin(x)"], ans: 1 },
+            { q: "4. Powerhouse of the cell is:", opts: ["Ribosome", "Nucleus", "Mitochondria", "Golgi body"], ans: 2 },
+            { q: "5. What is the chemical formula of Sulphuric Acid?", opts: ["HCl", "HNO3", "H2SO4", "NaOH"], ans: 2 },
+            { q: "6. Who is known as the Father of the Indian Constitution?", opts: ["Mahatma Gandhi", "Dr. B. R. Ambedkar", "Jawaharlal Nehru", "Sardar Patel"], ans: 1 },
+            { q: "7. Ajanta and Ellora caves are located in which district of Maharashtra?", opts: ["Pune", "Nashik", "Chhatrapati Sambhajinagar", "Nagpur"], ans: 2 },
+            { q: "8. What is the value of sin²(45°) + cos²(45°)?", opts: ["0", "0.5", "1", "2"], ans: 2 },
+            { q: "9. Which lens is used to correct Myopia (निकट दृष्टि दोष)?", opts: ["Convex Lens", "Concave Lens", "Cylindrical Lens", "Bifocal Lens"], ans: 1 },
+            { q: "10. What is the pH value of human blood?", opts: ["6.4", "7.4", "8.4", "5.5"], ans: 1 }
+        ],
+        up: [
+            { q: "1. उत्तर प्रदेश का राजकीय वृक्ष कौन-सा है?", opts: ["बरगद", "पीपल", "अशोक", "नीम"], ans: 2 },
+            { q: "2. प्रसिद्ध 'काकोरी ट्रेन एक्शन' किस वर्ष हुआ था?", opts: ["1920", "1922", "1925", "1930"], ans: 2 },
+            { q: "3. उत्तर प्रदेश में कुल कितने जिले (Districts) हैं?", opts: ["70", "72", "75", "80"], ans: 2 },
+            { q: "4. 'नवाबों का शहर' उत्तर प्रदेश के किस शहर को कहा जाता है?", opts: ["कानपुर", "आगरा", "लखनऊ", "वाराणसी"], ans: 2 },
+            { q: "5. भारत में 'श्वेत क्रांति' (दुग्ध उत्पादन) का जनक किसे कहा जाता है?", opts: ["एम. एस. स्वामीनाथन", "डॉ. वर्गीज कुरियन", "सैम पित्रोदा", "हीरालाल चौधरी"], ans: 1 },
+            { q: "6. 'अमृत' (Amrit) का पर्यायवाची शब्द कौन-सा नहीं है?", opts: ["सुधा", "पीयूष", "अमी", "अनिल"], ans: 3 },
+            { q: "7. उत्तर प्रदेश का सबसे बड़ा वन्यजीव विहार कौन-सा है?", opts: ["दुधवा राष्ट्रीय उद्यान", "हस्तिनापुर वन्यजीव विहार", "चंद्रप्रभा", "किशनपुर"], ans: 1 },
+            { q: "8. गौतम बुद्ध ने अपना पहला उपदेश (धर्मचक्रप्रवर्तन) कहाँ दिया था?", opts: ["बोधगया", "लुंबिनी", "सारनाथ", "कुशीनगर"], ans: 2 },
+            { q: "9. यदि 12 पेन का क्रय मूल्य 10 पेन के विक्रय मूल्य के बराबर है, तो लाभ % क्या है?", opts: ["10%", "15%", "20%", "25%"], ans: 2 },
+            { q: "10. 'डिस्कवरी ऑफ इंडिया' (भारत एक खोज) पुस्तक के लेखक कौन हैं?", opts: ["महात्मा गांधी", "जवाहरलाल नेहरू", "सुभाष चंद्र बोस", "सरदार पटेल"], ans: 1 }
+        ],
         raj: [
             { q: "1. राजस्थान का राज्य वृक्ष कौन-सा है?", opts: ["रोहिड़ा", "खेजड़ी", "नीम", "पीपल"], ans: 1 },
             { q: "2. हल्दीघाटी का युद्ध किस वर्ष लड़ा गया था?", opts: ["1526", "1576", "1582", "1676"], ans: 1 },
@@ -254,13 +279,6 @@
             { q: "3. हरियाणा केसरी के नाम से किसे जाना जाता है?", opts: ["चौधरी देवीलाल", "पंडित नेकीराम शर्मा", "बंसीलाल", "भजनलाल"], ans: 1 },
             { q: "4. कुरुक्षेत्र का प्रसिद्ध युद्ध कितने दिनों तक चला था?", opts: ["14 दिन", "18 दिन", "21 दिन", "10 दिन"], ans: 1 },
             { q: "5. हरियाणा में 'धान का कटोरा' किस जिले को कहा जाता है?", opts: ["रोहतक", "करनाल", "अंबाला", "सिरसा"], ans: 1 }
-        ],
-        mah: [
-            { q: "1. What is the SI unit of Force (बल)?", opts: ["Joule", "Newton", "Watt", "Pascal"], ans: 1 },
-            { q: "2. Which gas is known as Laughing Gas?", opts: ["Nitrous Oxide (N2O)", "Carbon Dioxide", "Methane", "Ammonia"], ans: 0 },
-            { q: "3. Derivative of sin(x) with respect to x is:", opts: ["-cos(x)", "cos(x)", "tan(x)", "-sin(x)"], ans: 1 },
-            { q: "4. Powerhouse of the cell is:", opts: ["Ribosome", "Nucleus", "Mitochondria", "Golgi body"], ans: 2 },
-            { q: "5. What is the chemical formula of Sulphuric Acid?", opts: ["HCl", "HNO3", "H2SO4", "NaOH"], ans: 2 }
         ]
     };
 
