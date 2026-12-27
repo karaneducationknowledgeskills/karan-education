@@ -1,1 +1,192 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCERT सामान्य ज्ञान क्विज़ (Class 6-10) - Karan Education</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .nav-bar {
+            background-color: #2563eb;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+        .quiz-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 5px solid #2563eb;
+        }
+        .quiz-card h3 {
+            margin-top: 0;
+            color: #1e3a8a;
+            font-size: 18px;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        @media (max-width: 600px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+        .option-btn {
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #e2e8f0;
+        }
+        .correct {
+            background-color: #16a34a !important;
+            color: white !important;
+            border-color: #15803d !important;
+            font-weight: bold;
+        }
+        .wrong {
+            background-color: #dc2626 !important;
+            color: white !important;
+            border-color: #b91c1c !important;
+        }
+        .score-box {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #1e3a8a;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
 
+<header>
+    <h1>🌍 NCERT सामान्य ज्ञान क्विज़ (कक्षा 6 से 10)</h1>
+    <p>विज्ञान, इतिहास और भूगोल के महत्वपूर्ण प्रश्न</p>
+</header>
+
+<div class="nav-bar">
+    <a href="school.html">⬅️ वापस School Zone</a>
+    <a href="index.html">🏠 मुख्य पेज (Home)</a>
+</div>
+
+<div class="container">
+    <div class="score-box">
+        आपका स्कोर: <span id="score">0</span> / 15
+    </div>
+
+    <div id="quiz-container"></div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Karan Education - Knowledge & Skills</p>
+</footer>
+
+<script>
+    const questions = [
+        { q: "1. मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?", opts: ["अग्न्याशय", "यकृत (Liver)", "पीयूष ग्रंथि", "थायरॉइड"], ans: 1 },
+        { q: "2. भारत का सबसे बड़ा मरुस्थल (रेगिस्तान) कौन-सा है?", opts: ["सहारा", "गोबी", "थार", "कच्छ"], ans: 2 },
+        { q: "3. प्रकाश वर्ष (Light Year) किसका मात्रक है?", opts: ["समय का", "दूरी का", "प्रकाश की तीव्रता का", "द्रव्यमान का"], ans: 1 },
+        { q: "4. 'करो या मरो' का नारा किसने दिया था?", opts: ["सुभाष चंद्र बोस", "भगत सिंह", "महात्मा गांधी", "जवाहरलाल नेहरू"], ans: 2 },
+        { q: "5. पौधों में भोजन का परिवहन किस ऊतक द्वारा होता है?", opts: ["जाइलम", "फ्लोएम", "कॉर्टेक्स", "एपिडर्मिस"], ans: 1 },
+        { q: "6. पृथ्वी के सबसे नजदीक कौन-सा ग्रह है?", opts: ["मंगल", "बुध", "शुक्र", "बृहस्पति"], ans: 2 },
+        { q: "7. हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", opts: ["1921", "1922", "1930", "1942"], ans: 0 },
+        { q: "8. विद्युत धारा (Electric Current) मापने का यंत्र कौन-सा है?", opts: ["वोल्टमीटर", "बैरोमीटर", "अमीटर", "थर्मामीटर"], ans: 2 },
+        { q: "9. भारत की सबसे लंबी नदी कौन-सी है?", opts: ["यमुना", "गोदावरी", "ब्रह्मपुत्र", "गंगा"], ans: 3 },
+        { q: "10. संविधान सभा की प्रारूप समिति के अध्यक्ष कौन थे?", opts: ["डॉ. राजेंद्र प्रसाद", "डॉ. बी. आर. अंबेडकर", "सरदार पटेल", "पं. नेहरू"], ans: 1 },
+        { q: "11. कोशिका का 'पावर हाउस' (ऊर्जा गृह) किसे कहा जाता है?", opts: ["राइबोसोम", "लाइसोसोम", "माइटोकॉन्ड्रिया", "केंद्रक"], ans: 2 },
+        { q: "12. वायुमंडल में सबसे अधिक मात्रा में कौन-सी गैस पाई जाती है?", opts: ["ऑक्सीजन", "कार्बन डाइऑक्साइड", "नाइट्रोजन", "आर्गन"], ans: 2 },
+        { q: "13. पानीपत का प्रथम युद्ध कब लड़ा गया था?", opts: ["1526", "1556", "1761", "1576"], ans: 0 },
+        { q: "14. शुद्ध जल का pH मान कितना होता है?", opts: ["5", "7", "9", "14"], ans: 1 },
+        { q: "15. कर्क रेखा भारत के कितने राज्यों से होकर गुजरती है?", opts: ["6", "7", "8", "9"], ans: 2 }
+    ];
+
+    let score = 0;
+    const container = document.getElementById('quiz-container');
+
+    questions.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+        
+        const title = document.createElement('h3');
+        title.innerText = item.q;
+        card.appendChild(title);
+
+        const optDiv = document.createElement('div');
+        optDiv.className = 'options';
+
+        item.opts.forEach((opt, oIndex) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(btn, oIndex, item.ans, optDiv);
+            optDiv.appendChild(btn);
+        });
+
+        card.appendChild(optDiv);
+        container.appendChild(card);
+    });
+
+    function checkAnswer(selectedBtn, selectedIndex, correctIndex, optDiv) {
+        const buttons = optDiv.querySelectorAll('.option-btn');
+        buttons.forEach(b => b.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            selectedBtn.classList.add('correct');
+            score++;
+            document.getElementById('score').innerText = score;
+        } else {
+            selectedBtn.classList.add('wrong');
+            buttons[correctIndex].classList.add('correct');
+        }
+    }
+</script>
+
+</body>
+</html>
