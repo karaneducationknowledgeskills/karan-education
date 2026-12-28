@@ -108,7 +108,29 @@ footer{text-align:center;padding:25px;color:#65738a}
 <main>
 <div style="max-width: 900px; margin: 15px auto; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 15px 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); text-align: center; font-family: Arial, sans-serif;">
     <div style="font-size: 14px; background: #facc15; color: #000; display: inline-block; padding: 3px 12px; border-radius: 20px; font-weight: bold; margin-bottom: 8px;">
-        🕒 LIVE STUDY CLOCK & UPDATES
+    <!-- Search Bar Section Start -->
+<div style="max-width: 600px; margin: 15px auto; padding: 0 15px;">
+  <div style="display: flex; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-radius: 25px; overflow: hidden; border: 2px solid #0056b3; background: #fff;">
+    <input 
+      type="text" 
+      id="siteSearchInput" 
+      onkeyup="searchWebsite()" 
+      placeholder="यहाँ खोजें (जैसे: Mock Test, Admit Card, Railway, Result...)" 
+      style="flex: 1; padding: 12px 18px; border: none; outline: none; font-size: 15px;"
+    >
+    <button 
+      onclick="searchWebsite()" 
+      style="background: #0056b3; color: white; border: none; padding: 0 20px; cursor: pointer; font-weight: bold; font-size: 15px;">
+      खोजें
+    </button>
+  </div>
+  
+  <!-- सर्च रिजल्ट दिखाने के लिए बॉक्स -->
+  <div id="searchResultsBox" style="display: none; background: #fff; border: 1px solid #ddd; border-radius: 8px; margin-top: 8px; max-height: 250px; overflow-y: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: left;">
+  </div>
+</div>
+<!-- Search Bar Section End -->    
+      🕒 LIVE STUDY CLOCK & UPDATES
     </div>
     <div id="live-date" style="font-size: 18px; font-weight: bold; margin: 5px 0;">
         तारीख लोड हो रही है...
@@ -915,6 +937,60 @@ document.getElementById("content").scrollIntoView({behavior:"smooth"});
     </div>
     <p>© 2026 Karan Education | Founded & Owned by <strong>Karan Fating</strong></p>
 </footer>
+<script>
+function searchWebsite() {
+  let input = document.getElementById('siteSearchInput').value.toLowerCase().trim();
+  let resultsBox = document.getElementById('searchResultsBox');
+  resultsBox.innerHTML = '';
 
+  if (input.length < 2) {
+    resultsBox.style.display = 'none';
+    return;
+  }
+
+  // पेज के सभी लिंक (<a> tags) को ढूँढना
+  let links = document.querySelectorAll('a');
+  let foundCount = 0;
+
+  links.forEach(link => {
+    let text = link.innerText.trim();
+    let href = link.getAttribute('href');
+
+    if (text && href && text.toLowerCase().includes(input)) {
+      foundCount++;
+      let item = document.createElement('a');
+      item.href = href;
+      item.innerText = "🔍 " + text;
+      item.style.display = "block";
+      item.style.padding = "10px 15px";
+      item.style.borderBottom = "1px solid #eee";
+      item.style.color = "#0056b3";
+      item.style.textDecoration = "none";
+      item.style.fontWeight = "500";
+      
+      // माउस ले जाने पर रंग बदलना
+      item.onmouseover = function() { this.style.backgroundColor = "#f0f7ff"; };
+      item.onmouseout = function() { this.style.backgroundColor = "#fff"; };
+      
+      resultsBox.appendChild(item);
+    }
+  });
+
+  if (foundCount === 0) {
+    resultsBox.innerHTML = '<div style="padding: 12px 15px; color: #666;">कोई परिणाम नहीं मिला। कृपया कुछ और लिखकर खोजें।</div>';
+  }
+
+  resultsBox.style.display = 'block';
+}
+
+// बाहर क्लिक करने पर सर्च रिजल्ट बंद करना
+document.addEventListener('click', function(e) {
+  let searchContainer = document.getElementById('siteSearchInput');
+  let resultsBox = document.getElementById('searchResultsBox');
+  if (e.target !== searchContainer && e.target !== resultsBox) {
+    resultsBox.style.display = 'none';
+  }
+});
+</script>
 </body>
 </html>
