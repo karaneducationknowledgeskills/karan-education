@@ -1460,14 +1460,19 @@ function googleTranslateElementInit() {
   document.body.appendChild(s);
 })();
 </script>
-  <script>
-  const startTime = new Date("2027-01-03T10:00:00+05:30").getTime();
-  const endTime = new Date("2027-01-03T11:00:00+05:30").getTime();
-  const now = new Date().getTime();
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const examType = urlParams.get('exam');
 
-  if (now < startTime || now > endTime) {
-    alert("⏳ यह टेस्ट केवल रविवार, 03/01/2027 को सुबह 10:00 AM से 11:00 AM के बीच ही खुलेगा!");
-    window.location.href = "index.html";
+  if (examType === 'sunday-mega' || !examType) {
+    const startTime = new Date("2027-01-03T10:00:00+05:30").getTime();
+    const endTime = new Date("2027-01-03T11:00:00+05:30").getTime();
+    const now = new Date().getTime();
+
+    if (now < startTime || now > endTime) {
+      alert("⏳ यह Mega Sunday Mock Test केवल रविवार, 03/01/2027 को सुबह 10:00 AM से 11:00 AM के बीच ही खुलेगा!");
+      window.location.href = "index.html";
+    }
   }
 </script>
 </body>
