@@ -1013,11 +1013,8 @@ document.addEventListener('click', function(e) {
 </script>
  <script>
 function startTest() {
-  // टेस्ट शुरू होने का समय: 3 जनवरी 2027, सुबह 10:00 बजे (IST)
   const startTime = new Date("2027-01-03T10:00:00+05:30").getTime();
-  // टेस्ट खत्म होने का समय: 3 जनवरी 2027, सुबह 11:00 बजे (IST)
   const endTime = new Date("2027-01-03T11:00:00+05:30").getTime();
-  // अभी का समय
   const now = new Date().getTime();
 
   if (now < startTime) {
@@ -1025,10 +1022,9 @@ function startTest() {
   } else if (now > endTime) {
     alert("⛔ इस लाइव मॉक टेस्ट का समय (10:00 AM - 11:00 AM) समाप्त हो चुका है!");
   } else {
-    // ठीक 10:00 से 11:00 के बीच आपका टेस्ट पेज खुलेगा
-    window.location.href = "mock-test.html"; 
+    window.location.href = "mock-test.html?exam=sunday-mega"; 
   }
 }
-</script> 
+</script>
 </body>
 </html>
