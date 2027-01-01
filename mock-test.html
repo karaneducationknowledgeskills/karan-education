@@ -1476,10 +1476,11 @@ const currentTest = testData[exam] || testData['ssc-gd'];
       testSubmitted = true;
       clearInterval(timerInterval);
 
-      // परीक्षा के अनुसार नेगेटिव मार्किंग तय करें (Railway = 1/3, SSC = 0.25)
-      const isRailway = exam.startsWith('rrb-');
-      const negMark = isRailway ? (1 / 3) : 0.25;
-      const negLabel = isRailway ? '1/3 (0.33)' : '0.25';
+      // परीक्षा के अनुसार नेगेटिव मार्किंग तय करें (Sunday Mega = 0, Railway = 1/3, SSC = 0.25)
+  const isSundayMega = (exam === 'sunday-mega');
+  const isRailway = exam.startsWith('rrb-');
+  const negMark = isSundayMega ? 0 : (isRailway ? (1 / 3) : 0.25);
+  const negLabel = isSundayMega ? '0 (No Negative Marking)' : (isRailway ? '1/3 (0.33)' : '0.25');
 
       let correctCount = 0;
       let wrongCount = 0;
@@ -1545,6 +1546,28 @@ const currentTest = testData[exam] || testData['ssc-gd'];
         </div>
       `;
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    // --- Sunday Mega Mock Test का रिजल्ट सीधे Admin ईमेल पर भेजें ---
+  if (exam === 'sunday-mega') {
+    const studentName = prompt("🏆 बधाई हो! आपका टेस्ट पूरा हो गया है।\n\nकैश प्राइज (₹2000 / ₹1000 / ₹500) रैंकिंग के लिए अपना पूरा नाम दर्ज करें:") || "Unknown Student";
+    const studentMobile = prompt("📱 अपना WhatsApp / मोबाइल नंबर दर्ज करें (ताकि जीतने पर आपसे संपर्क किया जा सके):") || "Not Provided";
+
+    const finalScoreVal = (typeof finalScore !== 'undefined') ? finalScore : correctCount;
+
+    fetch("https://web3forms.com",{
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: "c7eee856-c797-4de2-810e-a6468a2dc137",
+        subject: "🏆 Mega Sunday Test Result: " + studentName + " (Score: " + finalScoreVal + "/100)",
+        Student_Name: studentName,
+        Mobile_Number: studentMobile,
+        Final_Score: finalScoreVal + " / 100",
+        Correct_Answers: correctCount,
+        Wrong_Answers: wrongCount,
+        Submitted_Time_IST: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
+      })
+    }).catch(err => console.log("Submission error:", err));
+  }
     }
   
 </script>
